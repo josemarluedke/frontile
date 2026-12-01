@@ -1,11 +1,13 @@
 import Component from '@glimmer/component';
-import { cached } from '@glimmer/tracking';
+import { cached, tracked } from '@glimmer/tracking';
 import { guidFor } from '@ember/object/internals';
 import { service } from '@ember/service';
 import { registerDestructor } from '@ember/destroyable';
+import { waitForPromise } from '@ember/test-waiters';
 import { modifier } from 'ember-modifier';
 import { useStyles } from '@frontile/theme';
 import Drawer from '../overlays/drawer';
+import { prefersReducedMotion } from '../../utils/prefers-reduced-motion';
 import { AppLayoutState } from './app-layout-state';
 import { layoutVariants, type AppLayoutContext } from './context';
 import type { AppLayoutVariants } from '@frontile/theme';
@@ -44,6 +46,24 @@ interface AsideArgs {
   region?: string;
 
   /**
+   * Where the drawer opens from below `lg`. `side` is the side the aside sits
+   * on; `bottom` is a sheet from the bottom edge. Without it the drawer is a
+   * `bottom` sheet on phones, below the layout's `@breakpoint` (where
+   * `BottomNav` shows), and a `side` drawer between that and `lg`. Has no
+   * effect from `lg` up, where the aside is a column.
+   */
+  drawerPlacement?: 'side' | 'bottom';
+
+  /**
+   * Whether the column from `lg` up animates in and out. Set `false` to have
+   * it appear and disappear at once. The motion is also off under
+   * `prefers-reduced-motion: reduce`. The drawer below `lg` is not affected.
+   *
+   * @defaultValue true
+   */
+  animated?: boolean;
+
+  /**
    * Supplied by `AppLayout`. Not part of the public API.
    *
    * @internal
@@ -59,9 +79,10 @@ interface AsideSignature {
 
 /**
  * A panel beside `Main`, shown while `asideOpen` is true. From `lg` (64rem)
- * up it is an in-flow column that narrows `Main`; below `lg` the same block
- * renders in a `Drawer` from the same side, whatever the layout's
- * `@breakpoint` is.
+ * up it is an in-flow column that narrows `Main`, kept mounted while it
+ * animates out and carrying `data-state` (`open` or `closed`). Below `lg` the
+ * same block renders in a `Drawer`: from the bottom on phones (below the
+ * layout's `@breakpoint`), from the aside's side otherwise.
  * Open it with `AsideToggle`. Outside an `AppLayout` it needs `@state` and
  * is always inline.
  */
@@ -137,12 +158,83 @@ class Aside extends Component<AsideSignature> {
    * `sidebarSide="end"`. `Drawer` placements are physical, so that side is
    * resolved against the layout's direction.
    */
-  get placement(): 'left' | 'right' {
+  get sidePlacement(): 'left' | 'right' {
     const layout = this.args.layout;
     const atStart = layout?.config.sidebarSide === 'end';
     const rtl = layout?.isRtl() ?? false;
     return atStart !== rtl ? 'left' : 'right';
   }
+
+  get placement(): 'left' | 'right' | 'bottom' {
+    const mode =
+      this.args.drawerPlacement ??
+      (this.args.layout?.belowBreakpoint ? 'bottom' : 'side');
+    return mode === 'bottom' ? 'bottom' : this.sidePlacement;
+  }
+
+  /**
+   * Whether the column stays mounted: while open, and while its exit
+   * animation runs after it closes.
+   */
+  @tracked present = false;
+
+  get renderColumn(): boolean {
+    return this.isOpen || this.present;
+  }
+
+  get animated(): boolean {
+    return this.args.animated !== false;
+  }
+
+  get dataState(): 'open' | 'closed' {
+    return this.isOpen ? 'open' : 'closed';
+  }
+
+  #seen = new WeakSet<HTMLElement>();
+
+  /**
+   * Keeps the column mounted after `isOpen` goes false until its animations
+   * end, then unmounts it. With no motion (`@animated={{false}}`, reduced
+   * motion, or nothing animating) it goes at once. A column that is first
+   * rendered closed, such as one coming back from the drawer, never
+   * animates out. Reopening during the exit cancels it.
+   */
+  presence = modifier(
+    (element: HTMLElement, [open, animated]: [boolean, boolean]) => {
+      const first = !this.#seen.has(element);
+      this.#seen.add(element);
+
+      if (open) {
+        this.present = true;
+        return;
+      }
+
+      let cancelled = false;
+      const finish = (): void => {
+        if (!cancelled && !this.isDestroying) {
+          this.present = false;
+        }
+      };
+
+      if (
+        first ||
+        !animated ||
+        prefersReducedMotion() ||
+        typeof element.getAnimations !== 'function'
+      ) {
+        finish();
+        return;
+      }
+
+      waitForPromise(
+        Promise.allSettled(element.getAnimations().map((a) => a.finished))
+      ).then(finish, finish);
+
+      return () => {
+        cancelled = true;
+      };
+    }
+  );
 
   closeDrawer = (): void => {
     this.state.closeAside();
@@ -217,11 +309,14 @@ class Aside extends Component<AsideSignature> {
           {{#unless this.region}}{{yield}}{{/unless}}
         </aside>
       </Drawer>
-    {{else if this.isOpen}}
+    {{else if this.renderColumn}}
       <aside
         id={{this.id}}
         aria-label={{this.label}}
         data-part="aside"
+        data-state={{this.dataState}}
+        data-animated={{if this.animated "true" "false"}}
+        {{this.presence this.isOpen this.animated}}
         class={{this.classNames}}
         {{this.registerTarget}}
         ...attributes

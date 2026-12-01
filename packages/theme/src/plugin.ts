@@ -24,6 +24,13 @@ function frontile(config: PluginConfig = {}): ReturnType<typeof plugin> {
           from: { opacity: '0' },
           to: { opacity: '1' }
         },
+        // The aside column grows in from, and shrinks out to, nothing.
+        '@keyframes frontile-aside-in': {
+          from: { width: '0', paddingInline: '0', opacity: '0' }
+        },
+        '@keyframes frontile-aside-out': {
+          to: { width: '0', paddingInline: '0', opacity: '0' }
+        },
         ':root': {
           '--divider-sketch': `url("${svgToDataUri(dividerSketchIcon)}")`
         }

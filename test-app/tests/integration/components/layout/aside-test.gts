@@ -5,11 +5,13 @@ import {
   find,
   click,
   settled,
+  waitFor,
   triggerKeyEvent
 } from '@ember/test-helpers';
 import { cell } from 'ember-resources';
 import { tv } from 'tailwind-variants';
 import { AppLayout, AppLayoutState, AsideToggle } from 'frontile';
+import { setPrefersReducedMotion } from 'frontile/test-support';
 import {
   mockMatchMedia,
   type MatchMediaMock
@@ -17,7 +19,17 @@ import {
 import { useCustomStyles } from 'test-app/tests/helpers/scoped-styles';
 
 const MOBILE = 500;
+const TABLET = 900;
 const DESKTOP = 1200;
+
+/** Waits out the column's enter animation, so it is measured at rest. */
+async function animationsDone(selector: string): Promise<void> {
+  await Promise.allSettled(
+    find(selector)!
+      .getAnimations()
+      .map((a) => a.finished)
+  );
+}
 
 function width(selector: string): number {
   return find(selector)!.getBoundingClientRect().width;
@@ -51,6 +63,7 @@ module('Integration | Component | Aside | frontile/layout', function (hooks) {
 
     state.asideOpen = true;
     await settled();
+    await animationsDone('[data-part="aside"]');
 
     assert.dom('[data-part="aside"]').exists({ count: 1 });
     assert.dom('[role="dialog"]').doesNotExist('no drawer at lg and up');
@@ -69,7 +82,7 @@ module('Integration | Component | Aside | frontile/layout', function (hooks) {
   });
 
   test('below lg it renders in a right Drawer, once', async function (assert) {
-    media = mockMatchMedia(MOBILE);
+    media = mockMatchMedia(TABLET);
     const state = new AppLayoutState({ asideOpen: true });
     await render(
       <template>
@@ -101,7 +114,7 @@ module('Integration | Component | Aside | frontile/layout', function (hooks) {
     ['end', 'rtl', 'right']
   ] as const) {
     test(`below lg the drawer opens from the ${expected} with sidebarSide=${side} in ${dir}`, async function (assert) {
-      media = mockMatchMedia(MOBILE);
+      media = mockMatchMedia(TABLET);
       const state = new AppLayoutState({ asideOpen: true });
       await render(
         <template>
@@ -390,6 +403,167 @@ module('Integration | Component | Aside | frontile/layout', function (hooks) {
     shown.current = true;
     await settled();
     assert.dom('[data-part="aside-toggle"]').exists('back with it');
+  });
+
+  module('drawer placement', function () {
+    test('opens from the bottom on phones, below the layout breakpoint', async function (assert) {
+      media = mockMatchMedia(MOBILE);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside>Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[role="dialog"]').hasClass('drawer--vertical-xs');
+    });
+
+    test('opens from the side between the breakpoint and lg', async function (assert) {
+      media = mockMatchMedia(TABLET);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside>Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[role="dialog"]').hasClass('drawer--horizontal-xs');
+    });
+
+    test('@drawerPlacement overrides it either way', async function (assert) {
+      media = mockMatchMedia(MOBILE);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside @drawerPlacement="side">Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[role="dialog"]').hasClass('drawer--horizontal-xs');
+    });
+
+    test('@drawerPlacement="bottom" holds between the breakpoint and lg', async function (assert) {
+      media = mockMatchMedia(TABLET);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside @drawerPlacement="bottom">Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[role="dialog"]').hasClass('drawer--vertical-xs');
+    });
+  });
+
+  module('column motion', function (hooks) {
+    // A real 100ms animation on the column, so the exit has something to wait
+    // for whatever stylesheet the test app carries.
+    hooks.beforeEach(function () {
+      setPrefersReducedMotion(false);
+    });
+    hooks.afterEach(function () {
+      setPrefersReducedMotion(undefined);
+    });
+    const css = `
+      @keyframes test-aside-out { to { opacity: 0; } }
+      .test-aside[data-animated="true"][data-state="closed"] {
+        animation: test-aside-out 100ms forwards;
+      }`;
+
+    test('stays mounted as data-state=closed until the exit ends', async function (assert) {
+      media = mockMatchMedia(DESKTOP);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          {{! template-lint-disable no-forbidden-elements }}
+          <style>{{css}}</style>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside class="test-aside">Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[data-part="aside"]').hasAttribute('data-state', 'open');
+
+      state.asideOpen = false;
+      await waitFor('[data-part="aside"][data-state="closed"]');
+      assert.dom('[data-part="aside"]').exists('still mounted while exiting');
+
+      await settled();
+      assert.dom('[data-part="aside"]').doesNotExist('gone once it ends');
+    });
+
+    test('reopening during the exit keeps it', async function (assert) {
+      media = mockMatchMedia(DESKTOP);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          {{! template-lint-disable no-forbidden-elements }}
+          <style>{{css}}</style>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside class="test-aside">Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      state.asideOpen = false;
+      await waitFor('[data-part="aside"][data-state="closed"]');
+      state.asideOpen = true;
+      await settled();
+      assert.dom('[data-part="aside"]').hasAttribute('data-state', 'open');
+    });
+
+    test('@animated={{false}} removes it at once', async function (assert) {
+      media = mockMatchMedia(DESKTOP);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          {{! template-lint-disable no-forbidden-elements }}
+          <style>{{css}}</style>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside
+              class="test-aside"
+              @animated={{false}}
+            >Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      state.asideOpen = false;
+      await settled();
+      assert.dom('[data-part="aside"]').doesNotExist();
+    });
+
+    test('reduced motion removes it at once', async function (assert) {
+      media = mockMatchMedia(DESKTOP);
+      setPrefersReducedMotion(true);
+      try {
+        const state = new AppLayoutState({ asideOpen: true });
+        await render(
+          <template>
+            {{! template-lint-disable no-forbidden-elements }}
+            <style>{{css}}</style>
+            <AppLayout @state={{state}} as |layout|>
+              <layout.Main>Content</layout.Main>
+              <layout.Aside class="test-aside">Details</layout.Aside>
+            </AppLayout>
+          </template>
+        );
+        state.asideOpen = false;
+        await settled();
+        assert.dom('[data-part="aside"]').doesNotExist();
+      } finally {
+        setPrefersReducedMotion(undefined);
+      }
+    });
   });
 
   test('a standalone AsideToggle still renders', async function (assert) {
