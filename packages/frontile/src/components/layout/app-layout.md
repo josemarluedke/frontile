@@ -666,6 +666,15 @@ renders nothing while the layout has no `Aside`, so a page without one shows
 no toggle. From `lg` (64rem) up it is a column and `Main` narrows; below `lg`
 the same block opens as a drawer.
 
+On phones, below the layout's `@breakpoint` (where `BottomNav` shows), the
+drawer is a sheet from the bottom. Between `@breakpoint` and `lg` it opens from
+the side the aside sits on. `@drawerPlacement='side'` or `'bottom'` overrides
+it.
+
+The column animates in and out. It stays mounted until the exit ends and
+carries `data-state` (`open` or `closed`) for your own styles. The motion is off
+under `prefers-reduced-motion: reduce`, or with `@animated={{false}}`.
+
 The drawer only opens when asked to. If the window narrows while the aside is
 open, it closes, and `@defaultAsideOpen` applies from `lg` up, so a page loaded
 on a narrow screen starts with the drawer closed.
