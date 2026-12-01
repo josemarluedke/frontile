@@ -46,6 +46,11 @@ inside scales with it:
 | Plain box | 12  | 14  | 16  | 20  | 24  | 32  | 40  | 44  | 48  | 56  |
 | Icon      | 8   | 10  | 12  | 16  | 20  | 28  | 32  | 40  | 48  | 56  |
 
+The icon is the `svg` inside, and `Icon` controls its size: it wins over any
+size the glyph brings. Whatever renders the `svg`, whether an icon library such
+as Font Awesome (`<FaIcon>`), another component or a plain inline `svg`, needs
+no size of its own. Leave it off and set `@size` on the `Icon`.
+
 All values are in pixels. These sizes are fixed and do not follow the text
 size, unlike the icon inside a Button.
 
