@@ -474,6 +474,8 @@ export default class DrawerPlacements extends Component {
 
 Control the drawer size with the `@size` argument.
 
+Left/right drawers have fixed widths. Top/bottom drawers take a share of the screen height (`xs` 25%, `sm` 40%, `md` 55%, `lg` 70%, `xl` 85%), kept between a minimum and a maximum, so each size stays distinct on a phone and doesn't grow huge on a tall screen. See [CSS variables](/docs/theming/configuration/css-variables) to adjust either scale.
+
 ```gts preview collapsible
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';

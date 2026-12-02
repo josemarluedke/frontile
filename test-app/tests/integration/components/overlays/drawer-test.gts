@@ -1437,4 +1437,60 @@ module('Integration | Component | @frontile/overlays/Drawer', function (hooks) {
       assert.dom(drawer).doesNotHaveClass('h-auto');
     });
   });
+
+  test('every top/bottom size renders at a distinct height', async function (assert) {
+    // Top/bottom drawers have their own scale (`--drawer-vertical-*`, a share
+    // of the screen height). With the side-panel widths (up to 80rem), the
+    // larger sizes all hit the viewport cap on any ordinary screen and render
+    // identically. Checked against the real theme: this module's stubbed
+    // styles carry none of the size classes' CSS.
+    const previousDrawerStyles = useStyles().drawer;
+    const previousOverlayStyles = useStyles().overlay;
+    registerCustomStyles({
+      drawer: realStyles.drawer,
+      overlay: realStyles.overlay
+    });
+
+    try {
+      // `full` is unchanged and stays a percentage (`calc(100% - 1rem)`), so
+      // it doesn't resolve to px here; the bug was the sizes below it.
+      const sizes = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+      const heights: number[] = [];
+
+      for (const size of sizes) {
+        await render(
+          <template>
+            <Drawer
+              @isOpen={{true}}
+              @placement="bottom"
+              @size={{size}}
+              @disableTransitions={{true}}
+              data-test-id="drawer"
+              as |m|
+            >
+              <m.Body>{{size}}</m.Body>
+            </Drawer>
+          </template>
+        );
+
+        // `getComputedStyle()` resolves `min()`/`clamp()` and viewport units
+        // to px, unaffected by the test container's `zoom`.
+        const drawer = find('[data-test-id="drawer"]') as HTMLElement;
+        heights.push(parseFloat(getComputedStyle(drawer).maxHeight));
+        await clearRender();
+      }
+
+      for (let i = 1; i < sizes.length; i++) {
+        assert.true(
+          heights[i]! > heights[i - 1]!,
+          `${sizes[i]} (${heights[i]}px) is taller than ${sizes[i - 1]} (${heights[i - 1]}px)`
+        );
+      }
+    } finally {
+      registerCustomStyles({
+        drawer: previousDrawerStyles,
+        overlay: previousOverlayStyles
+      });
+    }
+  });
 });
