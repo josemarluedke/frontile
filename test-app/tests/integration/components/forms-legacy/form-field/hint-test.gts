@@ -19,7 +19,7 @@ const stubStyles = {
     defaultVariants: {
       size: 'md'
     }
-  }) as never
+  })
 };
 
 module(

@@ -1,4 +1,8 @@
-import { registerCustomStyles, useStyles } from '@frontile/theme';
+import {
+  registerCustomStyles,
+  useStyles,
+  type CustomStyles
+} from '@frontile/theme';
 import { realStyles } from './real-theme-styles';
 
 type Styles = ReturnType<typeof useStyles>;
@@ -32,7 +36,7 @@ type StyleKey = keyof Styles;
  */
 export function useCustomStyles(
   hooks: NestedHooks,
-  styles: Partial<Styles>
+  styles: CustomStyles
 ): void {
   let previous: Partial<Styles> | undefined;
 

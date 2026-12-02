@@ -66,7 +66,7 @@ module(
     });
 
     useCustomStyles(hooks, {
-      backdrop: tv({ base: 'overlay__backdrop' }) as never,
+      backdrop: tv({ base: 'overlay__backdrop' }),
       overlay: tv({
         base: 'overlay__content',
         variants: {
@@ -74,7 +74,7 @@ module(
             true: 'overlay--in-place'
           }
         }
-      }) as never
+      })
     });
 
     test('it works with trigger and opening content', async function (assert) {

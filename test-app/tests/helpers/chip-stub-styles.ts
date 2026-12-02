@@ -1,4 +1,4 @@
-import type { useStyles } from '@frontile/theme';
+import type { CustomStyles } from '@frontile/theme';
 import { tv } from 'tailwind-variants';
 
 /**
@@ -11,7 +11,7 @@ import { tv } from 'tailwind-variants';
  * having run first. `ember-exam` splits the suite across jobs, so which
  * files share a run is not something a test can assume.
  */
-export const chipStubStyles: ReturnType<typeof useStyles>['chip'] = tv({
+export const chipStubStyles: NonNullable<CustomStyles['chip']> = tv({
   slots: {
     base: ['chip'],
     content: ['chip-content'],
@@ -47,4 +47,4 @@ export const chipStubStyles: ReturnType<typeof useStyles>['chip'] = tv({
     size: 'xs',
     color: 'primary'
   }
-}) as never;
+});

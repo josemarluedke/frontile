@@ -1271,7 +1271,7 @@ module(
             defaultVariants: {
               color: 'neutral'
             }
-          }) as never,
+          }),
           listboxItem: tv({
             slots: {
               base: ['listboxItem'],
@@ -1325,7 +1325,7 @@ module(
               variant: 'solid',
               color: 'neutral'
             }
-          }) as never
+          })
         });
       }
 
