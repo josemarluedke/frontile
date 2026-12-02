@@ -9,6 +9,7 @@ import {
   triggerKeyEvent
 } from '@ember/test-helpers';
 import { cell } from 'ember-resources';
+import { hash } from '@ember/helper';
 import { tv } from 'tailwind-variants';
 import { AppLayout, AppLayoutState, AsideToggle } from 'frontile';
 import { setPrefersReducedMotion } from 'frontile/test-support';
@@ -417,7 +418,7 @@ module('Integration | Component | Aside | frontile/layout', function (hooks) {
           </AppLayout>
         </template>
       );
-      assert.dom('[role="dialog"]').hasClass('drawer--vertical-xs');
+      assert.dom('[role="dialog"]').hasClass('drawer--vertical-full');
     });
 
     test('opens from the side between the breakpoint and lg', async function (assert) {
@@ -459,7 +460,259 @@ module('Integration | Component | Aside | frontile/layout', function (hooks) {
           </AppLayout>
         </template>
       );
-      assert.dom('[role="dialog"]').hasClass('drawer--vertical-xs');
+      assert.dom('[role="dialog"]').hasClass('drawer--vertical-full');
+    });
+  });
+
+  module('drawer options', function () {
+    function dialog(): HTMLElement {
+      return find('[role="dialog"]') as HTMLElement;
+    }
+
+    // The `full` cap is `calc(100% - 1rem)` of the drawer's containing block.
+    function cap(): number {
+      return (dialog().offsetParent as HTMLElement).clientHeight - 16;
+    }
+
+    test('the drawer shows its own close button by default', async function (assert) {
+      media = mockMatchMedia(TABLET);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside>Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[data-part="close-button"]').exists({ count: 1 });
+    });
+
+    test('@drawerArgs allowCloseButton=false removes it, on either placement', async function (assert) {
+      const state = new AppLayoutState({ asideOpen: true });
+      for (const width of [TABLET, MOBILE]) {
+        media?.restore();
+        media = mockMatchMedia(width);
+        await render(
+          <template>
+            <AppLayout @state={{state}} as |layout|>
+              <layout.Main>Content</layout.Main>
+              <layout.Aside
+                @drawerArgs={{hash allowCloseButton=false}}
+              >Details</layout.Aside>
+            </AppLayout>
+          </template>
+        );
+        assert.dom('[role="dialog"]').exists();
+        assert.dom('[data-part="close-button"]').doesNotExist(`${width}px`);
+      }
+    });
+
+    test('closeButtonSize reaches the drawer close button', async function (assert) {
+      media = mockMatchMedia(TABLET);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside>Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      const defaultClass = find('[data-part="close-button"]')!.className;
+
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside
+              @drawerArgs={{hash closeButtonSize="xs"}}
+            >Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.notStrictEqual(
+        find('[data-part="close-button"]')!.className,
+        defaultClass
+      );
+    });
+
+    test('allowClosing=false removes the close button and Escape does not close', async function (assert) {
+      media = mockMatchMedia(TABLET);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside @drawerArgs={{hash allowClosing=false}}><button
+                type="button"
+                id="in"
+              >x</button></layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[data-part="close-button"]').doesNotExist();
+      await triggerKeyEvent('#in', 'keydown', 'Escape');
+      assert.true(state.asideOpen);
+    });
+
+    test('variant, classes and a passed size reach the drawer', async function (assert) {
+      media = mockMatchMedia(TABLET);
+      const state = new AppLayoutState({ asideOpen: true });
+      const classes = { base: 'my-drawer-base' };
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside
+              @drawerArgs={{hash variant="sectioned" classes=classes size="lg"}}
+            >Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[role="dialog"]').hasClass('my-drawer-base');
+      assert.dom('[role="dialog"]').hasClass('drawer--horizontal-lg');
+      assert.dom('[role="dialog"]').doesNotHaveClass('drawer--horizontal-xs');
+      assert.dom('[role="dialog"]').hasClass('bg-surface-drawer');
+    });
+
+    test('the default variant is flat', async function (assert) {
+      media = mockMatchMedia(TABLET);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside>Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[role="dialog"]').hasClass('bg-surface-modal');
+    });
+
+    test('drag-to-close can be turned off for the bottom sheet', async function (assert) {
+      media = mockMatchMedia(MOBILE);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside>Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[data-part="drag-handle"]').exists();
+
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside
+              @drawerArgs={{hash allowDragToClose=false}}
+            >Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[data-part="drag-handle"]').doesNotExist();
+    });
+
+    test('the side drawer keeps the xs size by default', async function (assert) {
+      media = mockMatchMedia(TABLET);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside>Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[role="dialog"]').hasClass('drawer--horizontal-xs');
+      assert.dom('[role="dialog"]').hasClass('w-full');
+    });
+
+    test('a phone sheet defaults to the full cap and is content-sized', async function (assert) {
+      media = mockMatchMedia(MOBILE);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside>Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[role="dialog"]').hasClass('drawer--vertical-full');
+      assert.dom('[role="dialog"]').doesNotHaveClass('drawer--vertical-xs');
+      assert.dom('[role="dialog"]').hasClass('h-auto');
+      assert.dom('[role="dialog"]').doesNotHaveClass('h-full');
+    });
+
+    test('a passed size on a phone sheet wins and sizes it as a plain Drawer', async function (assert) {
+      media = mockMatchMedia(MOBILE);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside @drawerArgs={{hash size="sm"}}>Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[role="dialog"]').hasClass('drawer--vertical-sm');
+      assert.dom('[role="dialog"]').hasClass('h-full');
+      assert.dom('[role="dialog"]').doesNotHaveClass('h-auto');
+    });
+
+    test('short content makes the sheet shorter than the cap', async function (assert) {
+      media = mockMatchMedia(MOBILE);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside>Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.true(cap() > 200, `cap resolves (${cap()})`);
+      assert.true(
+        dialog().offsetHeight < cap() / 2,
+        `short sheet ${dialog().offsetHeight} is well under the cap ${cap()}`
+      );
+    });
+
+    test('long content reaches the cap, scrolls, and keeps the footer in view', async function (assert) {
+      media = mockMatchMedia(MOBILE);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside>
+              <div id="cart" class="flex min-h-0 flex-1 flex-col">
+                <div id="cart-header">Cart</div>
+                <div id="cart-body" class="min-h-0 flex-1 overflow-y-auto"><div
+                    style="height: 3000px"
+                  >Lines</div></div>
+                <div id="cart-footer">Checkout</div>
+              </div>
+            </layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.true(
+        Math.abs(dialog().offsetHeight - cap()) <= 1,
+        `sheet ${dialog().offsetHeight} reaches the cap ${cap()}`
+      );
+      const body = find('#cart-body') as HTMLElement;
+      assert.true(body.scrollHeight > body.clientHeight, 'the body scrolls');
+      const sheet = dialog().getBoundingClientRect();
+      const footer = find('#cart-footer')!.getBoundingClientRect();
+      assert.true(
+        footer.bottom <= sheet.bottom + 0.5 && footer.height > 0,
+        'the footer stays inside the sheet'
+      );
     });
   });
 

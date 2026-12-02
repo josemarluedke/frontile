@@ -6,13 +6,19 @@ import { registerDestructor } from '@ember/destroyable';
 import { waitForPromise } from '@ember/test-waiters';
 import { modifier } from 'ember-modifier';
 import { useStyles } from '@frontile/theme';
-import Drawer from '../overlays/drawer';
+import Drawer, { type DrawerArgs } from '../overlays/drawer';
 import { prefersReducedMotion } from '../../utils/prefers-reduced-motion';
 import { AppLayoutState } from './app-layout-state';
 import { layoutVariants, type AppLayoutContext } from './context';
 import type { AppLayoutVariants } from '@frontile/theme';
 import type FrontileLayoutRegionsService from '../../services/frontile-layout-regions';
 import type Owner from '@ember/owner';
+
+/** The `Drawer` options an `Aside` lets its consumer set. */
+type AsideDrawerArgs = Omit<
+  DrawerArgs,
+  'isOpen' | 'onOpen' | 'onClose' | 'didClose' | 'placement'
+>;
 
 interface AsideArgs {
   /**
@@ -53,6 +59,21 @@ interface AsideArgs {
    * effect from `lg` up, where the aside is a column.
    */
   drawerPlacement?: 'side' | 'bottom';
+
+  /**
+   * Options for the `Drawer` the aside renders below `lg`: `size`,
+   * `allowClosing`, `allowCloseButton`, `closeButtonSize`, `variant`,
+   * `allowDragToClose`, `classes` and the rest of `Drawer`'s arguments. Set
+   * `allowCloseButton` to `false` when the content has its own header and
+   * close button. `isOpen`, `onClose`, `didClose`, `onOpen` and `placement`
+   * belong to the aside (see `@drawerPlacement`) and cannot be set here. Has
+   * no effect from `lg` up, where there is no drawer.
+   *
+   * Without `size`, a bottom drawer is as tall as its content, up to the full
+   * viewport height, and a side drawer is `xs`. With `size`, the drawer is
+   * sized as a plain `Drawer` of that size.
+   */
+  drawerArgs?: AsideDrawerArgs;
 
   /**
    * Whether the column from `lg` up animates in and out. Set `false` to have
@@ -170,6 +191,43 @@ class Aside extends Component<AsideSignature> {
       this.args.drawerPlacement ??
       (this.args.layout?.belowBreakpoint ? 'bottom' : 'side');
     return mode === 'bottom' ? 'bottom' : this.sidePlacement;
+  }
+
+  get drawerArgs(): AsideDrawerArgs {
+    return this.args.drawerArgs ?? {};
+  }
+
+  get drawerVariant(): NonNullable<AsideDrawerArgs['variant']> {
+    return this.drawerArgs.variant ?? 'flat';
+  }
+
+  /**
+   * The drawer's size. A phone sheet defaults to `full`, which with
+   * `drawerClasses` makes it content-sized up to the full height; the side
+   * drawer defaults to `xs`.
+   */
+  get drawerSize(): NonNullable<AsideDrawerArgs['size']> {
+    return (
+      this.drawerArgs.size ?? (this.placement === 'bottom' ? 'full' : 'xs')
+    );
+  }
+
+  /**
+   * With no size passed, a bottom sheet is content-sized: `h-auto` replaces
+   * the drawer's `h-full`, and the `full` size is only its `max-height`.
+   */
+  @cached
+  get drawerClasses(): AsideDrawerArgs['classes'] {
+    const classes = this.drawerArgs.classes;
+    if (this.drawerArgs.size !== undefined || this.placement !== 'bottom') {
+      return classes;
+    }
+    return {
+      ...classes,
+      base: this.styles.mobileSheet({
+        class: [this.args.layout?.classes?.mobileSheet, classes?.base]
+      })
+    };
   }
 
   /**
@@ -293,8 +351,26 @@ class Aside extends Component<AsideSignature> {
         @onClose={{this.closeDrawer}}
         @didClose={{this.didCloseDrawer}}
         @placement={{this.placement}}
-        @size="xs"
-        @variant="flat"
+        @size={{this.drawerSize}}
+        @variant={{this.drawerVariant}}
+        @classes={{this.drawerClasses}}
+        @allowClosing={{this.drawerArgs.allowClosing}}
+        @allowCloseButton={{this.drawerArgs.allowCloseButton}}
+        @closeButtonSize={{this.drawerArgs.closeButtonSize}}
+        @allowDragToClose={{this.drawerArgs.allowDragToClose}}
+        @transition={{this.drawerArgs.transition}}
+        @transitionDuration={{this.drawerArgs.transitionDuration}}
+        @disableTransitions={{this.drawerArgs.disableTransitions}}
+        @animateOnMount={{this.drawerArgs.animateOnMount}}
+        @backdrop={{this.drawerArgs.backdrop}}
+        @backdropTransition={{this.drawerArgs.backdropTransition}}
+        @closeOnOutsideClick={{this.drawerArgs.closeOnOutsideClick}}
+        @closeOnEscapeKey={{this.drawerArgs.closeOnEscapeKey}}
+        @disableFocusTrap={{this.drawerArgs.disableFocusTrap}}
+        @focusTrapOptions={{this.drawerArgs.focusTrapOptions}}
+        @preventAutoFocus={{this.drawerArgs.preventAutoFocus}}
+        @renderInPlace={{this.drawerArgs.renderInPlace}}
+        @target={{this.drawerArgs.target}}
         id={{@layout.asideDrawerId}}
         aria-label={{this.label}}
       >
@@ -327,5 +403,5 @@ class Aside extends Component<AsideSignature> {
   </template>
 }
 
-export { Aside, type AsideSignature, type AsideArgs };
+export { Aside, type AsideSignature, type AsideArgs, type AsideDrawerArgs };
 export default Aside;

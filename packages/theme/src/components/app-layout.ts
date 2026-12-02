@@ -352,7 +352,16 @@ const appLayout = tv({
       'motion-reduce:animate-none'
     ],
     // The aside's `aside` element inside the drawer: as tall as the drawer.
-    mobileAside: 'min-h-0 flex-1 overflow-y-auto p-4 font-body text-body-sm',
+    // A flex column, so a single child that is itself a column (header,
+    // scrolling body, footer) can take the aside's height with
+    // `min-h-0 flex-1`. A percentage height would not resolve here: the sheet
+    // is content-sized.
+    mobileAside:
+      'flex min-h-0 flex-1 flex-col overflow-y-auto p-4 font-body text-body-sm',
+    // Added to the aside's bottom `Drawer` when no size is passed, so the sheet
+    // is as tall as its content (up to the drawer's `full` cap) instead of
+    // filling the cap. Overrides the drawer's `h-full`.
+    mobileSheet: 'h-auto',
     asideToggle: iconButton,
     // A `layout.Region`: its children lay out as children of its parent.
     region: 'contents',
