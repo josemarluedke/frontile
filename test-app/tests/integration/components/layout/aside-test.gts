@@ -463,6 +463,65 @@ module('Integration | Component | Aside | frontile/layout', function (hooks) {
     });
   });
 
+  module('drawer close button', function () {
+    test('the drawer shows its own close button by default', async function (assert) {
+      media = mockMatchMedia(TABLET);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside>Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[data-part="close-button"]').exists({ count: 1 });
+    });
+
+    test('@allowCloseButton={{false}} removes it below lg', async function (assert) {
+      media = mockMatchMedia(TABLET);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside @allowCloseButton={{false}}>Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.dom('[role="dialog"]').exists();
+      assert.dom('[data-part="close-button"]').doesNotExist();
+    });
+
+    test('@closeButtonSize reaches the drawer close button', async function (assert) {
+      media = mockMatchMedia(TABLET);
+      const state = new AppLayoutState({ asideOpen: true });
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside>Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      const defaultClass = find('[data-part="close-button"]')!.className;
+
+      await render(
+        <template>
+          <AppLayout @state={{state}} as |layout|>
+            <layout.Main>Content</layout.Main>
+            <layout.Aside @closeButtonSize="xs">Details</layout.Aside>
+          </AppLayout>
+        </template>
+      );
+      assert.notStrictEqual(
+        find('[data-part="close-button"]')!.className,
+        defaultClass,
+        'a different size changes the button'
+      );
+    });
+  });
+
   module('column motion', function (hooks) {
     // A real 100ms animation on the column, so the exit has something to wait
     // for whatever stylesheet the test app carries.

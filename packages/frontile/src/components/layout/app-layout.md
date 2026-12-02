@@ -671,6 +671,12 @@ drawer is a sheet from the bottom. Between `@breakpoint` and `lg` it opens from
 the side the aside sits on. `@drawerPlacement='side'` or `'bottom'` overrides
 it.
 
+The drawer draws a close button in its corner. If the content has its own
+header and close button, set `@allowCloseButton={{false}}` on `Aside` so the
+drawer shows only yours; `@closeButtonSize` sizes the drawer's button
+otherwise. From `lg` up there is no drawer, so keep your own button for the
+column.
+
 The column animates in and out. It stays mounted until the exit ends and
 carries `data-state` (`open` or `closed`) for your own styles. The motion is off
 under `prefers-reduced-motion: reduce`, or with `@animated={{false}}`.

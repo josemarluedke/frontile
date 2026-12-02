@@ -55,6 +55,22 @@ interface AsideArgs {
   drawerPlacement?: 'side' | 'bottom';
 
   /**
+   * Whether the drawer below `lg` draws its own close button in the corner.
+   * Set `false` when the content has its own header and close button. Has no
+   * effect from `lg` up, where there is no drawer.
+   *
+   * @defaultValue true
+   */
+  allowCloseButton?: boolean;
+
+  /**
+   * The size of the drawer's close button below `lg`.
+   *
+   * @defaultValue 'lg'
+   */
+  closeButtonSize?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+
+  /**
    * Whether the column from `lg` up animates in and out. Set `false` to have
    * it appear and disappear at once. The motion is also off under
    * `prefers-reduced-motion: reduce`. The drawer below `lg` is not affected.
@@ -295,6 +311,8 @@ class Aside extends Component<AsideSignature> {
         @placement={{this.placement}}
         @size="xs"
         @variant="flat"
+        @allowCloseButton={{@allowCloseButton}}
+        @closeButtonSize={{@closeButtonSize}}
         id={{@layout.asideDrawerId}}
         aria-label={{this.label}}
       >
