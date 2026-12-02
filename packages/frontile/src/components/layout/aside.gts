@@ -403,10 +403,5 @@ class Aside extends Component<AsideSignature> {
   </template>
 }
 
-export {
-  Aside,
-  type AsideSignature,
-  type AsideArgs,
-  type AsideDrawerArgs
-};
+export { Aside, type AsideSignature, type AsideArgs, type AsideDrawerArgs };
 export default Aside;
