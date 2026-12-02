@@ -20,7 +20,7 @@ import {
 import { realStyles } from 'test-app/tests/helpers/real-theme-styles';
 import { warn } from '@ember/debug';
 import { ownParts } from 'frontile/test-support';
-import { useCustomStyles } from '../../../helpers/scoped-styles';
+import { useCustomStyles, useRealStyles } from '../../../helpers/scoped-styles';
 
 module('Integration | Component | @frontile/overlays/Drawer', function (hooks) {
   setupRenderingTest(hooks);
@@ -1390,5 +1390,51 @@ module('Integration | Component | @frontile/overlays/Drawer', function (hooks) {
       1,
       'exactly one close-button part renders (no duplicate from the default close button, since @allowCloseButton={{false}})'
     );
+  });
+
+  module('defaults with the shipped theme', function (hooks) {
+    useRealStyles(hooks, ['drawer', 'overlay']);
+
+    test('a bare Drawer keeps its default size, sizing and close button', async function (assert) {
+      await render(
+        <template>
+          <Drawer
+            @isOpen={{true}}
+            @disableTransitions={{true}}
+            aria-label="Plain"
+          >
+            Content
+          </Drawer>
+        </template>
+      );
+
+      const drawer = find('[role="dialog"]')!;
+      assert.dom(drawer).hasClass('drawer--horizontal-md', 'md, on the right');
+      assert.dom(drawer).hasClass('w-full', 'w-full with the size as a cap');
+      assert.dom(drawer).doesNotHaveClass('h-auto');
+      assert
+        .dom('[data-part="close-button"]')
+        .exists({ count: 1 }, 'the standalone close button');
+    });
+
+    test('a bare bottom Drawer keeps h-full and its size as the cap', async function (assert) {
+      await render(
+        <template>
+          <Drawer
+            @isOpen={{true}}
+            @placement="bottom"
+            @disableTransitions={{true}}
+            aria-label="Plain"
+          >
+            Content
+          </Drawer>
+        </template>
+      );
+
+      const drawer = find('[role="dialog"]')!;
+      assert.dom(drawer).hasClass('drawer--vertical-md');
+      assert.dom(drawer).hasClass('h-full');
+      assert.dom(drawer).doesNotHaveClass('h-auto');
+    });
   });
 });

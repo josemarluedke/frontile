@@ -671,11 +671,29 @@ drawer is a sheet from the bottom. Between `@breakpoint` and `lg` it opens from
 the side the aside sits on. `@drawerPlacement='side'` or `'bottom'` overrides
 it.
 
+On phones the sheet is as tall as its content and grows up to the full
+viewport height, then scrolls. A side drawer is `xs` wide.
+
+`@drawerArgs` sets options on the drawer: `size`, `variant`, `allowClosing`,
+`allowCloseButton`, `closeButtonSize`, `allowDragToClose`, `classes`, and the
+rest of `Drawer`'s arguments. Pass `size` and the drawer is a plain `Drawer`
+of that size in both placements. `isOpen`, `onClose`, `didClose`, `onOpen` and
+`placement` belong to the aside. `@drawerArgs` has no effect from `lg` up.
+
 The drawer draws a close button in its corner. If the content has its own
-header and close button, set `@allowCloseButton={{false}}` on `Aside` so the
-drawer shows only yours; `@closeButtonSize` sizes the drawer's button
-otherwise. From `lg` up there is no drawer, so keep your own button for the
-column.
+header and close button, pass `allowCloseButton=false` so the drawer shows only
+yours. From `lg` up there is no drawer, so keep your own button for the column.
+
+```hbs
+<layout.Aside @drawerArgs={{hash allowCloseButton=false}}>
+  <Cart />
+</layout.Aside>
+```
+
+The aside is a flex column inside the drawer. Content with its own header,
+scrolling body and footer takes the sheet's height with `min-h-0 flex-1` on its
+root, and the body scrolls (`min-h-0 flex-1 overflow-y-auto`) while the footer
+stays in view.
 
 The column animates in and out. It stays mounted until the exit ends and
 carries `data-state` (`open` or `closed`) for your own styles. The motion is off
