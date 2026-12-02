@@ -800,7 +800,7 @@ module(
             enableFlexContent: { true: 'overlay--flex-content' },
             inPlace: { true: 'overlay--in-place' }
           }
-        }) as never
+        })
       });
 
       test('it renders as a positioned overlay with a styled panel', async function (assert) {

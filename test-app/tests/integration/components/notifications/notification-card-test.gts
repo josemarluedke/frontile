@@ -62,7 +62,7 @@ const stubStyles = {
       variant: 'surface',
       hasDescription: false
     }
-  }) as never
+  })
 };
 
 module(

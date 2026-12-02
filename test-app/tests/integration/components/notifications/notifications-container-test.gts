@@ -61,7 +61,7 @@ const stubStyles = {
       }
     },
     defaultVariants: { placement: 'bottom-right' }
-  }) as never
+  })
 };
 
 module(

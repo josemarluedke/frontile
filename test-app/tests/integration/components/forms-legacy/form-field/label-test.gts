@@ -22,7 +22,7 @@ const stubStyles = {
     defaultVariants: {
       size: 'md'
     }
-  }) as never
+  })
 };
 module(
   'Integration | Component | @frontile/forms-legacy/FormField::Label',

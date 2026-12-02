@@ -22,7 +22,7 @@ module(
     setupRenderingTest(hooks);
 
     useCustomStyles(hooks, {
-      backdrop: tv({ base: 'overlay__backdrop' }) as never,
+      backdrop: tv({ base: 'overlay__backdrop' }),
       overlay: tv({
         base: 'overlay__content',
         variants: {
@@ -30,7 +30,7 @@ module(
             true: 'overlay--in-place'
           }
         }
-      }) as never
+      })
     });
 
     test('Trigger accepts @variant without deprecating', async function (assert) {

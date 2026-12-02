@@ -21,7 +21,7 @@ module('Integration | Component | @frontile/overlays/modal', function (hooks) {
   setupRenderingTest(hooks);
 
   useCustomStyles(hooks, {
-    backdrop: tv({ base: 'overlay__backdrop' }) as never,
+    backdrop: tv({ base: 'overlay__backdrop' }),
     overlay: tv({
       base: 'overlay__content',
       variants: {
@@ -29,7 +29,7 @@ module('Integration | Component | @frontile/overlays/modal', function (hooks) {
           true: 'overlay--in-place'
         }
       }
-    }) as never,
+    }),
     modal: tv({
       slots: {
         base: '',
@@ -51,7 +51,7 @@ module('Integration | Component | @frontile/overlays/modal', function (hooks) {
           true: 'modal--centered'
         }
       }
-    }) as never
+    })
   });
 
   test('it renders, header, body, footer, and close-btn', async function (assert) {

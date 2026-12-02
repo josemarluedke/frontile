@@ -26,7 +26,7 @@ module('Integration | Component | @frontile/overlays/Drawer', function (hooks) {
   setupRenderingTest(hooks);
 
   useCustomStyles(hooks, {
-    backdrop: tv({ base: 'overlay__backdrop' }) as never,
+    backdrop: tv({ base: 'overlay__backdrop' }),
     overlay: tv({
       base: 'overlay__content',
       variants: {
@@ -34,7 +34,7 @@ module('Integration | Component | @frontile/overlays/Drawer', function (hooks) {
           true: 'overlay--in-place'
         }
       }
-    }) as never,
+    }),
     drawer: tv({
       slots: {
         base: '',

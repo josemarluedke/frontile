@@ -301,7 +301,7 @@ module('Integration | Component | Aside | frontile/layout', function (hooks) {
   module('backdrop', function (hooks) {
     // A marker class to click; the shipped backdrop has no selector of its own.
     useCustomStyles(hooks, {
-      backdrop: tv({ base: 'overlay__backdrop' }) as never
+      backdrop: tv({ base: 'overlay__backdrop' })
     });
 
     test('closing the drawer by its backdrop sets asideOpen false', async function (assert) {
