@@ -205,8 +205,17 @@ These variables are used by specific Frontile components and should be defined i
   --drawer-lg: 64rem;
   --drawer-xl: 80rem;
   --drawer-full: 100%;
+
+  /* Top/bottom drawers: a share of the screen height, between a min and a max */
+  --drawer-vertical-xs: clamp(12rem, 25svh, 22rem);
+  --drawer-vertical-sm: clamp(16rem, 40svh, 30rem);
+  --drawer-vertical-md: clamp(20rem, 55svh, 48rem);
+  --drawer-vertical-lg: clamp(24rem, 70svh, 64rem);
+  --drawer-vertical-xl: clamp(28rem, 85svh, 80rem);
 }
 ```
+
+`--drawer-*` set the width of left/right drawers. Top/bottom drawers use `--drawer-vertical-*` for their height, because the side-panel widths are taller than a phone screen. `--drawer-full` is used for both.
 
 ## Color Variables
 

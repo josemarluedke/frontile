@@ -154,6 +154,16 @@
   --drawer-xl: 80rem;
   --drawer-full: 100%;
 
+  /* Bottom/top drawer sizes: a share of the screen height, kept between a
+     minimum (so content stays visible on short screens) and a maximum (so it
+     doesn't grow huge on tall ones). svh is the height with mobile browser
+     toolbars shown, so an open drawer doesn't resize as they hide/show. */
+  --drawer-vertical-xs: clamp(12rem, 25svh, 22rem);
+  --drawer-vertical-sm: clamp(16rem, 40svh, 30rem);
+  --drawer-vertical-md: clamp(20rem, 55svh, 48rem);
+  --drawer-vertical-lg: clamp(24rem, 70svh, 64rem);
+  --drawer-vertical-xl: clamp(28rem, 85svh, 80rem);
+
   /* Modal Sizes */
   --modal-xs: 22rem;
   --modal-sm: 30rem;
