@@ -747,6 +747,7 @@ class Menu extends Component<MenuSignature> {
         }}
         @type="menu"
         @autoActivateMode={{this.autoActivateMode}}
+        @class={{@class}}
         id={{@menuId}}
         ...attributes
         as |l|

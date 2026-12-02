@@ -92,6 +92,30 @@ module(
       assert.deepEqual(clickedOn, ['profile']);
     });
 
+    test('Menu applies @class to the menu list', async function (assert) {
+      await render(
+        <template>
+          <Dropdown as |d|>
+            <d.Trigger>Dropdown</d.Trigger>
+
+            <d.Menu
+              @class="custom-menu-class"
+              @disableTransitions={{true}}
+              as |Item|
+            >
+              <Item @key="profile">My Profile</Item>
+            </d.Menu>
+          </Dropdown>
+        </template>
+      );
+
+      await click('[data-test-id="dropdown-trigger"]');
+
+      // `class` is part of Menu's declared args (picked from Listbox's), so it
+      // has to reach the Listbox it renders rather than being dropped.
+      assert.dom('[data-component="listbox"]').hasClass('custom-menu-class');
+    });
+
     test('it renders accessibility attributes', async function (assert) {
       await render(
         <template>
