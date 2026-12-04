@@ -279,7 +279,18 @@ class NotificationsContainer extends Component<NotificationsContainerSignature> 
       return;
     }
 
-    this.collapse();
+    // Dismissing a toast removes its focused close button while Glimmer
+    // renders, and the browser fires `focusout` right then. Collapsing there
+    // writes `isHovered`, which that render has already read for the stack
+    // style, so it waits a runloop turn, and stays expanded if the focus has
+    // come back inside by then.
+    deferWhileAlive(this, () => {
+      if (container.contains(document.activeElement)) {
+        return;
+      }
+
+      this.collapse();
+    });
   };
 
   /**
