@@ -6,6 +6,7 @@ import { isDestroyed, isDestroying } from '@ember/destroyable';
 import { schedule } from '@ember/runloop';
 import { modifier } from 'ember-modifier';
 import { rovingFocus, type RovingFocus } from '../../../utils/roving-focus';
+import { deferredWork } from '../../../utils/deferred-work';
 import { useStyles, type SlotsToClasses } from '@frontile/theme';
 import { CollapseMenu } from './collapse-menu';
 import StepperList from './list';
@@ -501,11 +502,17 @@ class Stepper<T> extends Component<StepperSignature<T>> {
     };
     measure();
 
-    const observer = new ResizeObserver(measure);
+    // Measured a frame later rather than inside the observer callback: even
+    // deferred to `afterRender`, a write scheduled from there renders in a
+    // microtask of the browser's resize-observation step, which can raise
+    // "ResizeObserver loop completed with undelivered notifications".
+    const resize = deferredWork('@frontile/navigation:stepper:resize');
+    const observer = new ResizeObserver(() => resize.schedule(measure));
     observer.observe(root);
 
     return (): void => {
       observer.disconnect();
+      resize.cancel();
     };
   });
 

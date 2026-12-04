@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
-import { render, click, clearRender, settled } from '@ember/test-helpers';
+import { render, click, clearRender, settled, find } from '@ember/test-helpers';
 import { NotificationCard } from 'frontile';
 import {
   Notification,
@@ -12,6 +12,10 @@ import { cell } from 'ember-resources';
 import { ownParts } from 'frontile/test-support';
 import { useCustomStyles } from '../../../helpers/scoped-styles';
 import { realStyles } from '../../../helpers/real-theme-styles';
+import {
+  useResizeObserverStub,
+  flushMicrotasks
+} from '../../../helpers/resize-observer';
 
 // The *real* production tv() function, for the direct, unmocked assertions
 // later in this file (this module swaps `notificationCard` for a stub via
@@ -723,6 +727,55 @@ module(
       // and a plain `[data-component="notification-card"] [data-part="icon"]`
       // descendant selector would also match that, unrelated element.
       assert.strictEqual(ownParts(root, 'icon').length, 0);
+    });
+  }
+);
+
+module(
+  'Integration | Component | NotificationCard | resize observer timing',
+  function (hooks) {
+    setupRenderingTest(hooks);
+    const resizeObserver = useResizeObserverStub(hooks);
+
+    // See #694: `onMeasure` writes tracked state in the container, so calling
+    // it from the ResizeObserver callback renders inside the browser's
+    // resize-observation step.
+    test('a resize notification does not report inside the observer step', async function (assert) {
+      const notification = new Notification({}, 'My message');
+      const onMeasure = sinon.spy();
+
+      await render(
+        <template>
+          <NotificationCard
+            @placement="top-right"
+            @notification={{notification}}
+            @onMeasure={{onMeasure}}
+          />
+        </template>
+      );
+
+      assert.strictEqual(onMeasure.callCount, 1, 'measured on install');
+
+      const inner = find('[data-part="inner"]') as HTMLElement;
+      const before = inner.offsetHeight;
+      inner.style.minHeight = `${before + 40}px`;
+      resizeObserver.notify(inner);
+      await flushMicrotasks();
+
+      assert.strictEqual(
+        onMeasure.callCount,
+        1,
+        'nothing reported during the observer step'
+      );
+
+      await settled();
+
+      assert.strictEqual(onMeasure.callCount, 2, 'reported once settled');
+      assert.strictEqual(
+        onMeasure.lastCall.args[0],
+        (onMeasure.firstCall.args[0] as number) + 40,
+        'reports the new height'
+      );
     });
   }
 );

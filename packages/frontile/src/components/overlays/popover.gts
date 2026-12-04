@@ -15,6 +15,7 @@ import type { WithBoundArgs } from '@glint/template';
 import type { Signature as VelcroSignature } from 'ember-velcro/modifiers/velcro';
 import type { MiddlewareArguments } from '@floating-ui/dom';
 import { hasKey } from '../../utils/keyboard-event';
+import { deferredWork } from '../../utils/deferred-work';
 
 interface PopoverSignature {
   Args: {
@@ -219,6 +220,18 @@ class Popover extends Component<PopoverSignature> {
    */
   @tracked isHoverTrigger = false;
   @tracked triggerWidth?: number;
+
+  /**
+   * Measures `el` into `triggerWidth`, skipping the write when the rounded
+   * width has not changed: `@tracked` does not compare values, so an equal
+   * write would still schedule a render.
+   */
+  setTriggerWidth(el: HTMLElement): void {
+    const width = Math.round(el.offsetWidth);
+    if (width !== this.triggerWidth) {
+      this.triggerWidth = width;
+    }
+  }
 
   /**
    * The arrow element, once `Content` has rendered one. Tracked because the
@@ -462,21 +475,25 @@ class Popover extends Component<PopoverSignature> {
       // order.
       requestAnimationFrame(() => {
         if (!this.widthEl) {
-          this.triggerWidth = Math.round(el.offsetWidth);
+          this.setTriggerWidth(el);
         }
       });
 
+      // The width is not written from inside the observer callback. Ember
+      // would render in a microtask of the browser's resize-observation step,
+      // and the portaled content -- shallower than the trigger -- resizing in
+      // that same step makes Chrome report "ResizeObserver loop completed with
+      // undelivered notifications". Deferring to the next frame also keeps
+      // `settled()` waiting for the write.
+      const resize = deferredWork('@frontile/overlays:popover:trigger-resize');
       let observer: ResizeObserver;
       if (eventType !== 'hover') {
-        observer = new ResizeObserver((entries) => {
-          for (const entry of entries) {
-            if (this.widthEl) {
-              continue;
+        observer = new ResizeObserver(() => {
+          resize.schedule(() => {
+            if (!this.widthEl) {
+              this.setTriggerWidth(el);
             }
-            this.triggerWidth = Math.round(
-              (entry.target as HTMLElement).offsetWidth
-            );
-          }
+          });
         });
         observer.observe(el);
       }
@@ -588,6 +605,7 @@ class Popover extends Component<PopoverSignature> {
         if (observer) {
           observer.disconnect();
         }
+        resize.cancel();
       };
     }
   );
@@ -610,24 +628,27 @@ class Popover extends Component<PopoverSignature> {
 
     requestAnimationFrame(() => {
       if (this.widthEl === el) {
-        this.triggerWidth = Math.round(el.offsetWidth);
+        this.setTriggerWidth(el);
       }
     });
 
-    const observer = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        if (this.widthEl !== el) {
-          continue;
+    // Deferred out of the observer callback for the same reason as in
+    // `trigger`.
+    const resize = deferredWork(
+      '@frontile/overlays:popover:measure-width-resize'
+    );
+    const observer = new ResizeObserver(() => {
+      resize.schedule(() => {
+        if (this.widthEl === el) {
+          this.setTriggerWidth(el);
         }
-        this.triggerWidth = Math.round(
-          (entry.target as HTMLElement).offsetWidth
-        );
-      }
+      });
     });
     observer.observe(el);
 
     return () => {
       observer.disconnect();
+      resize.cancel();
       if (this.widthEl === el) {
         this.widthEl = undefined;
       }
