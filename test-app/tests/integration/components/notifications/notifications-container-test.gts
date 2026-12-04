@@ -1,6 +1,7 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import {
+  click,
   render,
   rerender,
   find,
@@ -784,6 +785,36 @@ module(
           'data-expanded',
           'false',
           'the stack collapses once focus actually leaves the container'
+        );
+    });
+
+    test('dismissing a toast with its focused close button does not throw', async function (assert) {
+      // A press focuses the close button, and the container expands on that
+      // `focusin`. Dismissing the toast then removes the focused button while
+      // Glimmer renders, and the browser fires `focusout` right there. The
+      // collapse it led to wrote `isHovered`, which the same render had already
+      // read for the stack style: an autotracking assertion.
+      const service = this.owner.lookup(
+        'service:notifications'
+      ) as NotificationsService;
+
+      await render(<template><NotificationsContainer /></template>);
+      service.add('Please verify your email address.', { preserve: true });
+      await settledAfterEnter();
+
+      await click(
+        '[data-component="notification-card"] [data-part="close-button"]'
+      );
+
+      assert
+        .dom('[data-component="notification-card"]')
+        .doesNotExist('the toast is dismissed');
+      assert
+        .dom('.notifications-container__stack')
+        .hasAttribute(
+          'data-expanded',
+          'false',
+          'the stack collapses once its focused button is gone'
         );
     });
 
