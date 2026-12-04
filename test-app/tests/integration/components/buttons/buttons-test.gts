@@ -618,6 +618,10 @@ module(
           const enable = () => setDisabled(false);
           const unset = () => setDisabled(undefined);
           const stopLoading = () => (state.isLoading = false);
+          const disableAndStop = () => {
+            state.disabled = true;
+            state.isLoading = false;
+          };
 
           await render(
             <template>
@@ -646,6 +650,11 @@ module(
                 data-test-id="stop"
                 {{on "click" stopLoading}}
               >stop</button>
+              <button
+                type="button"
+                data-test-id="disable-and-stop"
+                {{on "click" disableAndStop}}
+              >disable and stop</button>
             </template>
           );
         }
@@ -686,6 +695,13 @@ module(
 
           await click('[data-test-id="stop"]');
           assert.dom('[data-test-id="button"]').isNotDisabled();
+        });
+
+        test('false -> true in the same render that loading ends: the button stays disabled', async function (assert) {
+          await renderWith(new State(false));
+
+          await click('[data-test-id="disable-and-stop"]');
+          assert.dom('[data-test-id="button"]').isDisabled();
         });
 
         test('a change after loading ends is applied as normal', async function (assert) {

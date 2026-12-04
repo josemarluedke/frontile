@@ -22,8 +22,12 @@ import { renamedArgValue } from '../../-private/deprecated-args';
  * loading button (true → false), and a false → true change would be
  * invisible, since the element is already disabled, and lost when loading
  * ends. So while loading, both writes are shadowed on the instance: they
- * record what the consumer wants instead of touching the element, and
+ * record what the binding wants instead of touching the element, and
  * teardown applies the latest recorded value.
+ *
+ * Only those two writes are intercepted, since they are the only ones Glimmer
+ * makes for a button's `disabled`. Imperative code calling `setAttribute` or
+ * `toggleAttribute('disabled')` mid-load is not recorded.
  */
 const disableWhile = modifier((el: HTMLButtonElement, [loading]: [boolean]) => {
   if (!loading) {
@@ -38,28 +42,38 @@ const disableWhile = modifier((el: HTMLButtonElement, [loading]: [boolean]) => {
   let wanted = el.disabled;
   el.disabled = true;
 
+  const setDisabled = (value: unknown) => {
+    wanted = Boolean(value);
+  };
   Object.defineProperty(el, 'disabled', {
     configurable: true,
     get() {
       return nativeDisabled.get!.call(el) as boolean;
     },
-    set(value: unknown) {
-      wanted = Boolean(value);
-    }
+    set: setDisabled
   });
 
   const removeAttribute = el.removeAttribute;
-  el.removeAttribute = function (this: HTMLButtonElement, name: string) {
-    if (name.toLowerCase() === 'disabled') {
+  const shadowRemoveAttribute = function (
+    this: HTMLButtonElement,
+    name: string
+  ) {
+    if (String(name).toLowerCase() === 'disabled') {
       wanted = false;
       return;
     }
     removeAttribute.call(this, name);
   };
+  el.removeAttribute = shadowRemoveAttribute;
 
   return () => {
-    delete (el as { disabled?: boolean }).disabled;
-    delete (el as { removeAttribute?: unknown }).removeAttribute;
+    // Remove only our own shadows, in case something replaced them since.
+    if (Object.getOwnPropertyDescriptor(el, 'disabled')?.set === setDisabled) {
+      delete (el as { disabled?: boolean }).disabled;
+    }
+    if (el.removeAttribute === shadowRemoveAttribute) {
+      delete (el as { removeAttribute?: unknown }).removeAttribute;
+    }
     el.disabled = wanted;
   };
 });
