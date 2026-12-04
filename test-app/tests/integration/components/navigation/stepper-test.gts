@@ -16,6 +16,10 @@ import { fn } from '@ember/helper';
 import { cell } from 'ember-resources';
 import { Stepper } from 'frontile';
 import type { TOC } from '@ember/component/template-only';
+import {
+  useResizeObserverStub,
+  flushMicrotasks
+} from '../../../helpers/resize-observer';
 
 module(
   'Integration | Component | Stepper | container tokens',
@@ -1355,3 +1359,52 @@ module('Integration | Component | Stepper | collapse menu', function (hooks) {
     assert.dom('[data-part="trigger"]').includesText('Schritt 2 von 4');
   });
 });
+
+module(
+  'Integration | Component | Stepper | resize observer timing',
+  function (hooks) {
+    setupRenderingTest(hooks);
+    const resizeObserver = useResizeObserverStub(hooks);
+
+    // See #694: a tracked write scheduled from a ResizeObserver callback renders
+    // inside the browser's resize-observation step.
+    const Fixture: TOC<{ Args: { style: string } }> = <template>
+      <div data-test-wrapper style={{@style}}>
+        <Stepper @defaultValue="b" as |S|>
+          <S.List @label="Checkout">
+            <S.Step @value="a" @title="Account" />
+            <S.Step @value="b" @title="Billing" />
+            <S.Step @value="c" @title="Review" />
+            <S.Step @value="d" @title="Confirm" />
+          </S.List>
+        </Stepper>
+      </div>
+    </template>;
+
+    test('a resize notification does not render inside the observer step', async function (assert) {
+      await render(<template><Fixture @style="width: 44rem" /></template>);
+
+      const root = find('[data-component="stepper"]') as HTMLElement;
+      assert.dom(root).hasAttribute('data-collapsed', 'false');
+
+      // Narrow the wrapper without a render, the way a layout change would.
+      (find('[data-test-wrapper]') as HTMLElement).style.width = '20rem';
+      resizeObserver.notify(root);
+      await flushMicrotasks();
+
+      assert
+        .dom(root)
+        .hasAttribute(
+          'data-collapsed',
+          'false',
+          'nothing rendered during the observer step'
+        );
+
+      await settled();
+
+      assert
+        .dom(root)
+        .hasAttribute('data-collapsed', 'true', 'collapses once settled');
+    });
+  }
+);

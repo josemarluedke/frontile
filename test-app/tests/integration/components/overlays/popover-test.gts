@@ -18,6 +18,10 @@ import { on } from '@ember/modifier';
 import { cell } from 'ember-resources';
 import { useCustomStyles, useRealStyles } from '../../../helpers/scoped-styles';
 import { keylessKeydown } from '../../../helpers/keyless-keydown';
+import {
+  useResizeObserverStub,
+  flushMicrotasks
+} from '../../../helpers/resize-observer';
 
 /**
  * `Popover` measures width inside a `requestAnimationFrame`, which does not
@@ -1764,6 +1768,112 @@ module(
         ).getBoundingClientRect().left,
         0,
         'with no padding the content sits against the viewport edge'
+      );
+    });
+  }
+);
+
+module(
+  'Integration | Component | Popover | resize observer timing',
+  function (hooks) {
+    setupRenderingTest(hooks);
+    const resizeObserver = useResizeObserverStub(hooks);
+
+    // A tracked write from inside a ResizeObserver callback makes Ember render
+    // in a microtask of the browser's resize-observation step. The content is
+    // portaled near <body>, shallower than the trigger, so when it resizes in
+    // that same step Chrome reports "ResizeObserver loop completed with
+    // undelivered notifications". See #694.
+    test('a trigger resize notification does not render inside the observer step', async function (assert) {
+      await render(
+        <template>
+          <div style="width: 400px">
+            <Popover as |p|>
+              <button
+                data-test-id="trigger"
+                type="button"
+                style="width: 120px"
+                {{p.trigger}}
+                {{p.anchor}}
+              >
+                Trigger
+              </button>
+              <p.Content data-test-id="content" @size="trigger">
+                Content here
+              </p.Content>
+            </Popover>
+          </div>
+        </template>
+      );
+
+      await click('[data-test-id="trigger"]');
+      const content = find('[data-test-id="content"]') as HTMLElement;
+      await waitForTriggerWidth(content, '120px');
+
+      const trigger = find('[data-test-id="trigger"]') as HTMLElement;
+      trigger.style.width = '200px';
+      resizeObserver.notify(trigger);
+      await flushMicrotasks();
+
+      assert.strictEqual(
+        content.style.getPropertyValue('--trigger-width'),
+        '120px',
+        'nothing rendered during the observer step'
+      );
+
+      await settled();
+
+      assert.strictEqual(
+        content.style.getPropertyValue('--trigger-width'),
+        '200px',
+        'the new width lands once settled'
+      );
+    });
+
+    test('a measureWidth resize notification does not render inside the observer step', async function (assert) {
+      await render(
+        <template>
+          <div style="width: 400px">
+            <Popover as |p|>
+              <div data-test-id="field" {{p.measureWidth}} style="width: 300px">
+                <button
+                  data-test-id="trigger"
+                  type="button"
+                  {{p.trigger}}
+                  {{p.anchor}}
+                >
+                  Trigger
+                </button>
+              </div>
+              <p.Content data-test-id="content" @size="trigger">
+                Content here
+              </p.Content>
+            </Popover>
+          </div>
+        </template>
+      );
+
+      await click('[data-test-id="trigger"]');
+      const content = find('[data-test-id="content"]') as HTMLElement;
+      await waitForTriggerWidth(content, '300px');
+
+      const field = find('[data-test-id="field"]') as HTMLElement;
+      field.style.width = '250px';
+      resizeObserver.notify(field);
+      await flushMicrotasks();
+
+      assert.strictEqual(
+        content.style.getPropertyValue('--trigger-width'),
+        '300px',
+        'nothing rendered during the observer step'
+      );
+
+      await settled();
+
+      assert.strictEqual(
+        content.style.getPropertyValue('--trigger-width'),
+        '250px',
+        'the new width lands once settled'
       );
     });
   }
