@@ -12,6 +12,7 @@ const COLORS = [
   'secondary',
   'tertiary',
   'success',
+  'warning',
   'danger'
 ] as const;
 const SIZES = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
@@ -320,6 +321,40 @@ module('Integration | Component | Badge | @frontile/status', function (hooks) {
 
       assert.true(base.includes('border-current'));
       assert.true(base.includes('text-danger-strong'));
+    });
+
+    test('warning is styled like the other status colors in every variant', function (assert) {
+      const solid = realStyles
+        .badge({ variant: 'solid', color: 'warning' })
+        .base()
+        .split(' ');
+      assert.true(solid.includes('bg-warning'), 'solid fill');
+      assert.true(solid.includes('text-on-warning'), 'solid text');
+
+      const soft = realStyles
+        .badge({ variant: 'soft', color: 'warning' })
+        .base()
+        .split(' ');
+      assert.true(soft.includes('bg-warning-muted'), 'soft fill');
+      assert.true(soft.includes('text-on-warning-muted'), 'soft text');
+
+      const outline = realStyles
+        .badge({ variant: 'outline', color: 'warning' })
+        .base()
+        .split(' ');
+      assert.true(outline.includes('border-current'), 'outline border');
+      assert.true(outline.includes('text-warning-strong'), 'outline text');
+
+      for (const variant of ['soft', 'outline'] as const) {
+        assert.true(
+          realStyles
+            .badge({ variant, color: 'warning' })
+            .dot()
+            .split(' ')
+            .includes('bg-warning'),
+          `${variant} dot`
+        );
+      }
     });
 
     test('the value is bold with tabular figures', function (assert) {
