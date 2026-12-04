@@ -10,6 +10,11 @@ import {
   find
 } from '@ember/test-helpers';
 import { Overlay } from 'frontile/overlays';
+import {
+  NotificationsContainer,
+  type NotificationsService
+} from 'frontile/notifications';
+import sinon from 'sinon';
 import { tv } from 'tailwind-variants';
 import { cell } from 'ember-resources';
 import { useCustomStyles } from '../../../helpers/scoped-styles';
@@ -855,6 +860,157 @@ module(
       await triggerKeyEvent('[data-test-id="inside"]', 'keydown', 'Tab');
 
       assert.dom('[data-test-id="nested-overlay"]').isFocused();
+    });
+
+    module('a press on a notification', function (hooks) {
+      // The notifications container renders as a sibling of the overlay's
+      // portal, so every press on a toast is "outside" the overlay. A toast
+      // is not part of the page behind the overlay, though: dismissing one,
+      // or pressing its action, must leave the overlay open. Only toasts with
+      // `role="alert"` (warning, danger) used to be ignored; the default
+      // statuses render `role="status"` and closed the overlay.
+      let notifications: NotificationsService;
+
+      hooks.beforeEach(function () {
+        notifications = this.owner.lookup(
+          'service:notifications'
+        ) as NotificationsService;
+      });
+
+      hooks.afterEach(function () {
+        notifications.removeAll();
+      });
+
+      async function renderOverlay(onClose: () => void): Promise<void> {
+        await render(
+          <template>
+            <Overlay
+              @isOpen={{true}}
+              @onClose={{onClose}}
+              @disableTransitions={{true}}
+              data-test-id="overlay"
+            >
+              <button type="button">Something focusable</button>
+            </Overlay>
+            <NotificationsContainer />
+          </template>
+        );
+      }
+
+      for (const status of [
+        undefined,
+        'neutral',
+        'primary',
+        'success',
+        'warning',
+        'danger'
+      ] as const) {
+        test(`closing a ${status ?? 'default'} toast keeps the overlay open`, async function (assert) {
+          const onClose = sinon.spy();
+          await renderOverlay(onClose);
+
+          notifications.add('Please verify your email address.', {
+            status,
+            preserve: true
+          });
+          await settled();
+
+          await click(
+            '[data-component="notification-card"] [data-part="close-button"]'
+          );
+
+          assert.strictEqual(onClose.callCount, 0, 'onClose is not called');
+          assert.dom('[data-test-id="overlay"]').exists();
+          assert
+            .dom('[data-component="notification-card"]')
+            .doesNotExist('the toast is dismissed');
+        });
+      }
+
+      test('pressing a toast action keeps the overlay open', async function (assert) {
+        const onClose = sinon.spy();
+        const onAction = sinon.spy();
+        await renderOverlay(onClose);
+
+        notifications.add('Please verify your email address.', {
+          customActions: [{ label: 'Resend verification', onClick: onAction }],
+          preserve: true
+        });
+        await settled();
+
+        await click('[data-part="custom-action-button"]');
+
+        assert.strictEqual(onAction.callCount, 1, 'the action runs');
+        assert.strictEqual(onClose.callCount, 0, 'onClose is not called');
+        assert.dom('[data-test-id="overlay"]').exists();
+      });
+
+      test('a press on the card itself keeps the overlay open', async function (assert) {
+        const onClose = sinon.spy();
+        await renderOverlay(onClose);
+
+        notifications.add('Saved', { preserve: true });
+        await settled();
+
+        await click('[data-component="notification-card"]');
+
+        assert.strictEqual(onClose.callCount, 0, 'onClose is not called');
+      });
+
+      test('a press on a toast keeps the focus trap active', async function (assert) {
+        // The trap deactivates on an outside press and sends the focus back to
+        // where it was before the overlay opened, behind the overlay. A toast
+        // press must not do that either.
+        const isOpen = cell(false);
+        await render(
+          <template>
+            <button type="button" data-test-id="opener">Open</button>
+            <Overlay @isOpen={{isOpen.current}} @disableTransitions={{true}}>
+              <input data-test-id="field" />
+            </Overlay>
+            <NotificationsContainer />
+          </template>
+        );
+        notifications.add('Saved', { preserve: true });
+
+        await focus('[data-test-id="opener"]');
+        isOpen.current = true;
+        await settled();
+        await focus('[data-test-id="field"]');
+        await triggerEvent(
+          '[data-component="notification-card"] [data-part="close-button"]',
+          'mousedown'
+        );
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        await settled();
+
+        assert
+          .dom('[data-test-id="field"]')
+          .isFocused('the field keeps the focus');
+      });
+
+      test('a press outside both still closes the overlay', async function (assert) {
+        const onClose = sinon.spy();
+        await render(
+          <template>
+            <div id="outside-target">outside</div>
+            <Overlay
+              @isOpen={{true}}
+              @onClose={{onClose}}
+              @disableTransitions={{true}}
+            >
+              <button type="button">Something focusable</button>
+            </Overlay>
+            <NotificationsContainer />
+          </template>
+        );
+        notifications.add('Saved', { preserve: true });
+        await settled();
+
+        await click('#outside-target');
+
+        assert.strictEqual(onClose.callCount, 1, 'onClose is called');
+      });
     });
   }
 );
