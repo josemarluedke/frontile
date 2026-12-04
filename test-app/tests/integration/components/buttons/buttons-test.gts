@@ -598,63 +598,124 @@ module(
           .isDisabled('the consumer disable is restored, not cleared');
       });
 
-      test('known limitation: a consumer disable applied mid-load is lost when loading ends', async function (assert) {
-        // Pins the fail-open direction documented on `disableWhile` in
-        // button.gts: the modifier snapshots `previous = el.disabled` only
-        // when it installs (when `loading` becomes true). A `disabled`
-        // binding that flips false -> true *after* that, while loading is
-        // still in flight, does not cause the modifier to re-run (it only
-        // reacts to `loading` changing), so `previous` stays stale at
-        // `false`. When loading ends, teardown restores that stale
-        // `previous`, silently discarding the consumer's disable.
-        //
-        // A literal `disabled={{true}}` would NOT reproduce this: Glimmer
-        // writes attributes before modifiers run, so `previous` would
-        // already be `true` at install time (see the passing
-        // 'a consumer disabled={{true}} survives @isLoading toggling off'
-        // test above). This test uses a tracked binding that changes only
-        // after the modifier has installed, which is the case that goes
-        // stale.
+      module('a consumer disabled binding that changes mid-load', function () {
+        // A literal `disabled={{true}}` is covered above. These use a tracked
+        // binding that changes only after `disableWhile` has installed, so the
+        // change arrives while the button is already loading.
         class State {
           @tracked isLoading = true;
-          @tracked disabled = false;
+          @tracked disabled: boolean | undefined;
+
+          constructor(disabled: boolean | undefined) {
+            this.disabled = disabled;
+          }
         }
-        const state = new State();
-        const disableButton = () => (state.disabled = true);
-        const stopLoading = () => (state.isLoading = false);
 
-        await render(
-          <template>
-            <Button
-              @isLoading={{state.isLoading}}
-              disabled={{state.disabled}}
-              data-test-id="button"
-            >Save</Button>
-            <button
-              type="button"
-              data-test-id="disable"
-              {{on "click" disableButton}}
-            >disable</button>
-            <button
-              type="button"
-              data-test-id="stop"
-              {{on "click" stopLoading}}
-            >stop</button>
-          </template>
-        );
+        async function renderWith(state: State) {
+          const setDisabled = (value: boolean | undefined) =>
+            (state.disabled = value);
+          const disable = () => setDisabled(true);
+          const enable = () => setDisabled(false);
+          const unset = () => setDisabled(undefined);
+          const stopLoading = () => (state.isLoading = false);
+          const disableAndStop = () => {
+            state.disabled = true;
+            state.isLoading = false;
+          };
 
-        // Modifier installed with `previous = false`. Flip the consumer's
-        // own `disabled` binding to `true` while loading is still active —
-        // `loading` itself does not change, so the modifier does not re-run.
-        await click('[data-test-id="disable"]');
-
-        await click('[data-test-id="stop"]');
-
-        assert
-          .dom('[data-test-id="button"]')
-          .isNotDisabled(
-            "known limitation: the consumer's disabled={{true}} is lost because the modifier's stale `previous` snapshot wins on teardown"
+          await render(
+            <template>
+              <Button
+                @isLoading={{state.isLoading}}
+                disabled={{state.disabled}}
+                data-test-id="button"
+              >Save</Button>
+              <button
+                type="button"
+                data-test-id="disable"
+                {{on "click" disable}}
+              >disable</button>
+              <button
+                type="button"
+                data-test-id="enable"
+                {{on "click" enable}}
+              >enable</button>
+              <button
+                type="button"
+                data-test-id="unset"
+                {{on "click" unset}}
+              >unset</button>
+              <button
+                type="button"
+                data-test-id="stop"
+                {{on "click" stopLoading}}
+              >stop</button>
+              <button
+                type="button"
+                data-test-id="disable-and-stop"
+                {{on "click" disableAndStop}}
+              >disable and stop</button>
+            </template>
           );
+        }
+
+        test('false -> true while loading: the button stays disabled after loading ends', async function (assert) {
+          await renderWith(new State(false));
+
+          await click('[data-test-id="disable"]');
+          assert.dom('[data-test-id="button"]').isDisabled('still loading');
+
+          await click('[data-test-id="stop"]');
+          assert
+            .dom('[data-test-id="button"]')
+            .isDisabled("the consumer's mid-load disable is kept");
+        });
+
+        test('true -> false while loading: the button stays disabled until loading ends, then enables', async function (assert) {
+          await renderWith(new State(true));
+
+          await click('[data-test-id="enable"]');
+          assert
+            .dom('[data-test-id="button"]')
+            .isDisabled('loading still disables the button');
+
+          await click('[data-test-id="stop"]');
+          assert
+            .dom('[data-test-id="button"]')
+            .isNotDisabled("the consumer's mid-load enable is kept");
+        });
+
+        test('true -> undefined while loading: the button stays disabled until loading ends, then enables', async function (assert) {
+          await renderWith(new State(true));
+
+          await click('[data-test-id="unset"]');
+          assert
+            .dom('[data-test-id="button"]')
+            .isDisabled('loading still disables the button');
+
+          await click('[data-test-id="stop"]');
+          assert.dom('[data-test-id="button"]').isNotDisabled();
+        });
+
+        test('false -> true in the same render that loading ends: the button stays disabled', async function (assert) {
+          await renderWith(new State(false));
+
+          await click('[data-test-id="disable-and-stop"]');
+          assert.dom('[data-test-id="button"]').isDisabled();
+        });
+
+        test('a change after loading ends is applied as normal', async function (assert) {
+          await renderWith(new State(false));
+
+          await click('[data-test-id="stop"]');
+          assert.dom('[data-test-id="button"]').isNotDisabled();
+
+          await click('[data-test-id="disable"]');
+          assert.dom('[data-test-id="button"]').isDisabled();
+
+          await click('[data-test-id="enable"]');
+          assert.dom('[data-test-id="button"]').isNotDisabled();
+        });
       });
 
       test('@onPress does not fire while loading', async function (assert) {
