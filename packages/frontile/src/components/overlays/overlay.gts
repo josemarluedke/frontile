@@ -170,6 +170,13 @@ function isWithinNonOutsideLayer(target: EventTarget | null): boolean {
   );
 }
 
+function isWithinNotifications(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    target.closest('[data-component="notifications-container"]') !== null
+  );
+}
+
 interface Args extends Pick<
   PortalSignature['Args'],
   'renderInPlace' | 'target'
@@ -226,8 +233,7 @@ interface Args extends Pick<
    * Focus trap options
    *
    * @defaultValue { clickOutsideDeactivates: true, allowOutsideClick: true },
-   * except that a press in a notification or a dropdown wormhole does not
-   * deactivate the trap
+   * except that a press in a notification does not deactivate the trap
    */
   focusTrapOptions?: FocusTrapOptions;
 
@@ -541,11 +547,13 @@ class Overlay extends Component<OverlaySignature> {
    */
   get focusTrapOptions(): FocusTrapOptions {
     return {
-      // A press in a toast or a dropdown wormhole doesn't close the overlay,
-      // so it mustn't drop the trap either, which would send the focus back
-      // behind the overlay. `allowOutsideClick` still lets the press through.
+      // A press in a toast doesn't close the overlay, so it mustn't drop the
+      // trap either, which would send the focus back behind the overlay.
+      // `allowOutsideClick` still lets the press through. Only toasts: a
+      // field in the dropdown wormhole has to take the focus, and an active
+      // trap would pull it back.
       clickOutsideDeactivates: (event: MouseEvent | TouchEvent) =>
-        !isWithinNonOutsideLayer(event.target),
+        !isWithinNotifications(event.target),
       allowOutsideClick: true,
       ...this.args.focusTrapOptions
     };

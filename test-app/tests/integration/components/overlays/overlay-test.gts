@@ -862,6 +862,26 @@ module(
       assert.dom('[data-test-id="nested-overlay"]').isFocused();
     });
 
+    test('a field in the dropdown wormhole can take the focus', async function (assert) {
+      // A press there isn't an outside click, but unlike a toast press it
+      // still has to drop the focus trap, or the trap pulls the focus back.
+      await render(
+        <template>
+          <Overlay @isOpen={{true}} @disableTransitions={{true}}>
+            <input data-test-id="field" />
+          </Overlay>
+          <div id="ember-basic-dropdown-wormhole"><input
+              data-test-id="wormhole-input"
+            /></div>
+        </template>
+      );
+      await focus('[data-test-id="field"]');
+      await click('[data-test-id="wormhole-input"]');
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      await settled();
+      assert.dom('[data-test-id="wormhole-input"]').isFocused();
+    });
+
     module('a press on a notification', function (hooks) {
       // The notifications container renders as a sibling of the overlay's
       // portal, so every press on a toast is "outside" the overlay. A toast
