@@ -8,45 +8,59 @@ import { Spinner } from '../utilities/spinner';
 import { renamedArgValue } from '../../-private/deprecated-args';
 
 /**
- * Sets `disabled` on the element while `loading` is true, restoring whatever
- * the consumer had before. This is a modifier rather than a plain attribute
+ * Keeps the element disabled while `loading` is true, then hands `disabled`
+ * back to the consumer. This is a modifier rather than a plain attribute
  * because splattributes are applied last: `disabled={{@isLoading}}` written
  * before `...attributes` is clobbered by a consumer's own `disabled`, and
  * written after it a consumer's `disabled={{false}}` would erase ours.
  * Modifiers run after attributes, so neither ordering problem applies.
  *
- * Known limitation: this re-runs only when `loading` changes, so `previous`
- * is a snapshot taken once at install time — it goes stale if the consumer's
- * own `disabled` binding changes while loading is already in flight, in
- * either direction:
- *
- * - true → false: Glimmer rewrites the attribute to `false`, we do not
- *   re-run, so the button stays disabled (from our own `el.disabled = true`)
- *   until loading ends and teardown restores the stale `previous` (`false`),
- *   which happens to match — net: the button goes live at the same moment,
- *   with the disabling outliving the intent for no visible reason.
- * - false → true: Glimmer rewrites the attribute to `true`, we do not
- *   re-run, so `previous` is left holding the stale `false`. When loading
- *   ends, teardown restores `previous` and sets `disabled = false` — the
- *   button ends up enabled even though the consumer's binding says
- *   `disabled={{true}}`. This is a fail-open: the consumer's disable is
- *   silently and indefinitely lost. See the
- *   `'known limitation: a consumer disable applied mid-load is lost when
- *   loading ends'` test in buttons-test.gts, which pins this exact case.
- *
- * Closing this would need a MutationObserver watching `disabled` for a case
- * nobody has hit; the project has decided not to add one.
+ * The consumer's `disabled` binding can change while loading is in flight,
+ * and this modifier re-runs only when `loading` changes. Glimmer applies such
+ * a change as `el.disabled = value` (followed by `removeAttribute('disabled')`
+ * when the value is null or undefined). Left alone, that write would enable a
+ * loading button (true → false), and a false → true change would be
+ * invisible, since the element is already disabled, and lost when loading
+ * ends. So while loading, both writes are shadowed on the instance: they
+ * record what the consumer wants instead of touching the element, and
+ * teardown applies the latest recorded value.
  */
 const disableWhile = modifier((el: HTMLButtonElement, [loading]: [boolean]) => {
   if (!loading) {
     return;
   }
 
-  const previous = el.disabled;
+  // Looked up here rather than at module scope, which also runs during SSR.
+  const nativeDisabled = Object.getOwnPropertyDescriptor(
+    HTMLButtonElement.prototype,
+    'disabled'
+  )!;
+  let wanted = el.disabled;
   el.disabled = true;
 
+  Object.defineProperty(el, 'disabled', {
+    configurable: true,
+    get() {
+      return nativeDisabled.get!.call(el) as boolean;
+    },
+    set(value: unknown) {
+      wanted = Boolean(value);
+    }
+  });
+
+  const removeAttribute = el.removeAttribute;
+  el.removeAttribute = function (this: HTMLButtonElement, name: string) {
+    if (name.toLowerCase() === 'disabled') {
+      wanted = false;
+      return;
+    }
+    removeAttribute.call(this, name);
+  };
+
   return () => {
-    el.disabled = previous;
+    delete (el as { disabled?: boolean }).disabled;
+    delete (el as { removeAttribute?: unknown }).removeAttribute;
+    el.disabled = wanted;
   };
 });
 
