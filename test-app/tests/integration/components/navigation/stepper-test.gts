@@ -1368,21 +1368,21 @@ module(
 
     // See #694: a tracked write scheduled from a ResizeObserver callback renders
     // inside the browser's resize-observation step.
+    const Fixture: TOC<{ Args: { style: string } }> = <template>
+      <div data-test-wrapper style={{@style}}>
+        <Stepper @defaultValue="b" as |S|>
+          <S.List @label="Checkout">
+            <S.Step @value="a" @title="Account" />
+            <S.Step @value="b" @title="Billing" />
+            <S.Step @value="c" @title="Review" />
+            <S.Step @value="d" @title="Confirm" />
+          </S.List>
+        </Stepper>
+      </div>
+    </template>;
+
     test('a resize notification does not render inside the observer step', async function (assert) {
-      await render(
-        <template>
-          <div data-test-wrapper style="width: 44rem">
-            <Stepper @defaultValue="b" as |S|>
-              <S.List @label="Checkout">
-                <S.Step @value="a" @title="Account" />
-                <S.Step @value="b" @title="Billing" />
-                <S.Step @value="c" @title="Review" />
-                <S.Step @value="d" @title="Confirm" />
-              </S.List>
-            </Stepper>
-          </div>
-        </template>
-      );
+      await render(<template><Fixture @style="width: 44rem" /></template>);
 
       const root = find('[data-component="stepper"]') as HTMLElement;
       assert.dom(root).hasAttribute('data-collapsed', 'false');
