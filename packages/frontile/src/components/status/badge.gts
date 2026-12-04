@@ -17,7 +17,13 @@ interface BadgeSignature {
      * @defaultValue 'neutral'
      */
     color?:
-      'neutral' | 'primary' | 'secondary' | 'tertiary' | 'success' | 'danger';
+      | 'neutral'
+      | 'primary'
+      | 'secondary'
+      | 'tertiary'
+      | 'success'
+      | 'warning'
+      | 'danger';
 
     /**
      * The size of the badge. Uses Button's size names and text size: the same

@@ -58,6 +58,7 @@ const colors = [
   'secondary',
   'tertiary',
   'success',
+  'warning',
   'danger'
 ];
 
@@ -168,6 +169,7 @@ const colors = [
   'secondary',
   'tertiary',
   'success',
+  'warning',
   'danger'
 ];
 

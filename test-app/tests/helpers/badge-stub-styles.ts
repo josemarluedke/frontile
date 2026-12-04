@@ -29,6 +29,7 @@ export const badgeStubStyles: NonNullable<CustomStyles['badge']> = tv({
       secondary: 'badge-secondary',
       tertiary: 'badge-tertiary',
       success: 'badge-success',
+      warning: 'badge-warning',
       danger: 'badge-danger'
     },
     size: {
