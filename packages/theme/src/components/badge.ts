@@ -35,6 +35,9 @@ const badge = tv({
       success: {
         dot: 'bg-success'
       },
+      warning: {
+        dot: 'bg-warning'
+      },
       danger: {
         dot: 'bg-danger'
       }
@@ -132,6 +135,13 @@ const badge = tv({
     },
     {
       variant: 'solid',
+      color: 'warning',
+      class: {
+        base: 'bg-warning text-on-warning'
+      }
+    },
+    {
+      variant: 'solid',
       color: 'danger',
       class: {
         base: 'bg-danger text-on-danger'
@@ -176,6 +186,13 @@ const badge = tv({
     },
     {
       variant: 'soft',
+      color: 'warning',
+      class: {
+        base: 'bg-warning-muted text-on-warning-muted'
+      }
+    },
+    {
+      variant: 'soft',
       color: 'danger',
       class: {
         base: 'bg-danger-muted text-on-danger-muted'
@@ -216,6 +233,13 @@ const badge = tv({
       color: 'success',
       class: {
         base: 'border border-current text-success-strong'
+      }
+    },
+    {
+      variant: 'outline',
+      color: 'warning',
+      class: {
+        base: 'border border-current text-warning-strong'
       }
     },
     {
