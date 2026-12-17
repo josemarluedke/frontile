@@ -22,12 +22,17 @@ export interface CommandKbdSignature {
  * A keycap, for the footer's hints. A thin binding over `Kbd` so the palette
  * and the rest of the library render the same keycap.
  */
+function kbdClass(classes?: SlotsToClasses<CommandSlots>): string {
+  const { command } = useStyles();
+  return command().kbd({ class: classes?.kbd });
+}
+
 const CommandKbd: TOC<CommandKbdSignature> = <template>
   {{#if (has-block)}}
     <Kbd
       @size="sm"
       @variant="outline"
-      @classes={{hash key=@classes.kbd}}
+      @classes={{hash key=(kbdClass @classes)}}
       data-part="kbd"
       ...attributes
     >{{yield}}</Kbd>
@@ -36,7 +41,7 @@ const CommandKbd: TOC<CommandKbdSignature> = <template>
       @keys={{@keys}}
       @size="sm"
       @variant="outline"
-      @classes={{hash key=@classes.kbd}}
+      @classes={{hash key=(kbdClass @classes)}}
       data-part="kbd"
       ...attributes
     />
