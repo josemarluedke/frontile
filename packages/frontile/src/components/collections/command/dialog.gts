@@ -66,7 +66,7 @@ function isTypingInField(target: EventTarget | null): boolean {
 }
 
 export interface CommandDialogSignature<T> {
-  Args: CommandSignature<T>['Args'] & {
+  Args: Omit<CommandSignature<T>['Args'], 'onCancel'> & {
     isOpen: boolean;
     onClose?: () => void;
 
@@ -173,6 +173,7 @@ class CommandDialog<T = unknown> extends Component<CommandDialogSignature<T>> {
             @label={{@label}}
             @placeholder={{@placeholder}}
             @size={{@size}}
+            @onCancel={{@onClose}}
             @class={{@class}}
             @classes={{@classes}}
             ...attributes
