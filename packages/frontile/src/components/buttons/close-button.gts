@@ -24,9 +24,11 @@ interface CloseButtonSignature {
     size?: CloseButtonVariants['size'];
 
     /**
-     * @defaultValue 'ghost'
+     * The button's look. `transparent` and `subtle` are deprecated aliases of
+     * `ghost` and `soft`.
      *
-     * `transparent` and `subtle` are @deprecated — use `ghost` and `soft` instead.
+     * @defaultValue 'ghost'
+     * @deprecatedValues transparent=ghost subtle=soft
      */
     variant?: 'ghost' | 'soft' | 'transparent' | 'subtle';
 

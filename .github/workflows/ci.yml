@@ -29,6 +29,16 @@ jobs:
         run: pnpm lint:css
       - name: Build V2 Addons
         run: pnpm build
+      # The build regenerates frontile's manifest.json. A diff means an arg,
+      # variant or default changed without the committed manifest following.
+      - name: Check component manifest is current
+        run: |
+          git diff --exit-code -- packages/frontile/manifest.json || {
+            echo "::error file=packages/frontile/manifest.json::manifest.json is stale. Run 'pnpm --filter \"frontile...\" build' and commit packages/frontile/manifest.json."
+            exit 1
+          }
+      - name: Test frontile scripts (node:test)
+        run: pnpm --filter frontile test:node
       - name: Test site (node:test)
         run: pnpm --filter site test:node
 

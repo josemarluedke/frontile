@@ -25,6 +25,25 @@ function emitComponentInventoryJson() {
   };
 }
 
+// The `frontile` package's component manifest, served as the latest copy at
+// /component-manifest.json. The copy in each npm release is the version-exact
+// one; this is for readers that have no install to look in. Named apart from
+// `manifest.json` so it is not mistaken for a web app manifest.
+function emitComponentManifestJson() {
+  return {
+    name: 'emit-component-manifest-json',
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'component-manifest.json',
+        source: readFileSync(
+          new URL('../packages/frontile/manifest.json', import.meta.url),
+        ),
+      });
+    },
+  };
+}
+
 // Two builds from one config:
 //
 //   vite build                        -> dist/      browser bundle + shell
@@ -108,7 +127,9 @@ export default defineConfig(({ isSsrBuild }) => ({
 
     // The component inventory JSON belongs to dist/, which the client build
     // owns, same as staticExport above.
-    ...(isSsrBuild ? [] : [emitComponentInventoryJson()]),
+    ...(isSsrBuild
+      ? []
+      : [emitComponentInventoryJson(), emitComponentManifestJson()]),
 
     // Nothing serves CSS out of the Node bundle.
     ...(isSsrBuild ? [] : [tailwindcss()]),

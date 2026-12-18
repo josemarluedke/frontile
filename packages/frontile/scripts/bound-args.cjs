@@ -18,7 +18,7 @@ const ts = require('typescript');
 /** Type helpers that take `[target, boundArgNames]` and pre-bind named args. */
 const BOUND_ARG_HELPERS = new Set([
   'WithBoundArgs',
-  'WithBoundArgsForSignature',
+  'WithBoundArgsForSignature'
 ]);
 
 const MAX_DEPTH = 24;
@@ -157,7 +157,7 @@ class Declarations {
         aliases: new Map(),
         interfaces: new Map(),
         imports: new Map(),
-        reexports: [],
+        reexports: []
       };
 
       sourceFile.forEachChild((stmt) => {
@@ -191,7 +191,7 @@ class Declarations {
               ? new Map(
                   stmt.exportClause.elements.map((element) => [
                     element.name.text,
-                    (element.propertyName || element.name).text,
+                    (element.propertyName || element.name).text
                   ])
                 )
               : undefined;
@@ -318,7 +318,7 @@ class Declarations {
         target: friendlyComponentName(typeNode.typeArguments[0]),
         args: typeNode.typeArguments[1]
           ? boundArgNames(typeNode.typeArguments[1])
-          : [],
+          : []
       };
     }
 
@@ -426,7 +426,7 @@ class Declarations {
       if (ts.isInterfaceDeclaration(found.declaration)) {
         return found.declaration.members.map((member) => ({
           member,
-          index: found.index,
+          index: found.index
         }));
       }
       return this.membersOf(found.declaration.type, found.index, depth + 1);
@@ -474,7 +474,7 @@ function collectBlocks(blockMembers, declarations) {
           replacements.push({
             start: elementType.getStart(),
             end: elementType.getEnd(),
-            text: positional[position],
+            text: positional[position]
           });
         }
         return;
@@ -493,7 +493,7 @@ function collectBlocks(blockMembers, declarations) {
           replacements.push({
             start: entry.member.type.getStart(),
             end: entry.member.type.getEnd(),
-            text: params[name],
+            text: params[name]
           });
         }
       }
@@ -505,7 +505,7 @@ function collectBlocks(blockMembers, declarations) {
           ? printWithReplacements(tuple, replacements)
           : undefined,
         params,
-        positional,
+        positional
       });
     }
   }
@@ -547,7 +547,7 @@ function componentSignatureNode(stmt) {
       ) {
         return {
           name: declaration.name.text,
-          signature: type.typeArguments[0],
+          signature: type.typeArguments[0]
         };
       }
     }
