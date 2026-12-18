@@ -1,6 +1,6 @@
 {
   "name": "frontile",
-  "version": "0.18.18",
+  "version": "0.18.19",
   "description": "Component Library for Ember Octane apps",
   "keywords": [
     "ember-addon",
@@ -80,7 +80,8 @@
     "addon-main.js",
     "declarations",
     "dist",
-    "manifest.json"
+    "manifest.json",
+    "skills"
   ],
   "scripts": {
     "build": "rollup --config && node scripts/generate-manifest.mjs",
@@ -90,7 +91,7 @@
     "lint:js": "eslint . --cache",
     "lint:js:fix": "eslint . --fix",
     "lint:types": "ember-tsc --noEmit",
-    "prepack": "concurrently 'npm:build'",
+    "prepack": "concurrently 'npm:build' && node scripts/copy-skills.mjs",
     "start": "concurrently 'npm:start:*'",
     "start:js": "rollup --config --watch --no-watch.clearScreen",
     "start:types": "glint -d --watch",

@@ -50,3 +50,6 @@ docs/superpowers/
 
 # Impeccable question-server scratch output
 .impeccable/
+
+# Copied from /skills/frontile at prepack (scripts/copy-skills.mjs)
+/packages/frontile/skills/
