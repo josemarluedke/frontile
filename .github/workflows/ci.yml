@@ -29,6 +29,13 @@ jobs:
         run: pnpm lint:css
       - name: Build V2 Addons
         run: pnpm build
+      # The theme build regenerates the static tokens (`packages/theme/tokens/`)
+      # and the DESIGN.md frontmatter. They are committed so every value change
+      # shows up as a token diff in review; fail if the build changed them.
+      - name: Check generated tokens are committed
+        run: git diff --exit-code -- packages/theme/tokens DESIGN.md
+      - name: Test theme tokens (node:test)
+        run: pnpm --filter @frontile/theme test
       - name: Test site (node:test)
         run: pnpm --filter site test:node
 
