@@ -13,7 +13,31 @@ jobs:
     name: Draft Release
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The Exports section diffs against the previous tag: it needs the
+          # tags and the history between them.
+          fetch-depth: 0
+      # What changed in the committed tokens, component manifest and skill
+      # since the previous v* tag (site/lib/release/exports-diff.mjs). It goes
+      # in the draft's footer, so it is there when the draft is published.
+      - name: Diff the exports against the previous tag
+        id: exports
+        run: |
+          {
+            echo 'footer<<FRONTILE_EXPORTS_EOF'
+            echo
+            echo '***'
+            echo
+            # A failure here must not stop the draft from updating.
+            node site/lib/release/exports-diff.mjs --to "$GITHUB_SHA" || {
+              echo "::warning::The exports diff failed; the draft has no Exports section this run." >&2
+              printf '## Exports\n\nThe exports diff could not be generated; see the Release Drafter run log.\n'
+            }
+            echo 'FRONTILE_EXPORTS_EOF'
+          } >> "$GITHUB_OUTPUT"
       - name: Draft Release
         uses: release-drafter/release-drafter@v6
+        with:
+          footer: ${{ steps.exports.outputs.footer }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
