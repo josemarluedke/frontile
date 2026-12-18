@@ -37,6 +37,7 @@ export interface CommandApi<T> {
     | 'activeDescendant'
     | 'classes'
     | 'setup'
+    | 'onCancel'
   >;
   Footer: WithBoundArgs<typeof CommandFooter, 'classes'>;
   List: WithBoundArgs<
@@ -154,6 +155,13 @@ export interface CommandSignature<T> {
 
     /** Draw the palette's own surface, for use outside a dialog. */
     isBordered?: boolean;
+
+    /**
+     * Shows a plain "Cancel" button after the search field below the `sm`
+     * breakpoint and calls this when it is pressed. `CommandDialog` sets it to
+     * its `@onClose`; leave it unset for an inline palette.
+     */
+    onCancel?: () => void;
 
     class?: string;
     classes?: SlotsToClasses<CommandSlots>;
@@ -474,6 +482,7 @@ class Command<T = unknown> extends Component<CommandSignature<T>> {
             hasResults=this.hasResults
             activeDescendant=this.activeDescendant
             setup=this.inputRef.setup
+            onCancel=@onCancel
             label=@label
             placeholder=@placeholder
             classes=@classes

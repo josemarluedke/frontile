@@ -71,7 +71,10 @@ const BY_VARIANT = {
 // A circle that centers an icon, sized from the design artifact: the circle
 // diameter, the icon inside it, and for `plain` a tighter box with no circle.
 // The icon is the `svg` the block contains, so it needs no size class of its
-// own. These are the artifact's pixel values, not the `size-icon-*` ramp, which
+// own. Its size is important: a Font Awesome glyph gets an unlayered
+// `.svg-inline--fa { width; height }` from the library, which beats any layered
+// utility, so without `!` the glyph would keep Font Awesome's size.
+// These are the artifact's pixel values, not the `size-icon-*` ramp, which
 // follows the label text. Outline draws its ring as an inset shadow in the
 // icon color, 0.5px at 4xs up to 2.5px at 3xl.
 //
@@ -82,16 +85,16 @@ const icon = tv({
   base: 'box-border inline-flex shrink-0 items-center justify-center rounded-full align-middle',
   variants: {
     size: {
-      '4xs': 'size-4 [&_svg]:size-[8px]',
-      '3xs': 'size-5 [&_svg]:size-[10px]',
-      '2xs': 'size-6 [&_svg]:size-[12px]',
-      xs: 'size-8 [&_svg]:size-[16px]',
-      sm: 'size-10 [&_svg]:size-[20px]',
-      md: 'size-12 [&_svg]:size-[28px]',
-      lg: 'size-16 [&_svg]:size-[32px]',
-      xl: 'size-18 [&_svg]:size-[40px]',
-      '2xl': 'size-20 [&_svg]:size-[48px]',
-      '3xl': 'size-24 [&_svg]:size-[56px]'
+      '4xs': 'size-4 [&_svg]:size-[8px]!',
+      '3xs': 'size-5 [&_svg]:size-[10px]!',
+      '2xs': 'size-6 [&_svg]:size-[12px]!',
+      xs: 'size-8 [&_svg]:size-[16px]!',
+      sm: 'size-10 [&_svg]:size-[20px]!',
+      md: 'size-12 [&_svg]:size-[28px]!',
+      lg: 'size-16 [&_svg]:size-[32px]!',
+      xl: 'size-18 [&_svg]:size-[40px]!',
+      '2xl': 'size-20 [&_svg]:size-[48px]!',
+      '3xl': 'size-24 [&_svg]:size-[56px]!'
     },
     color: {
       neutral: '',

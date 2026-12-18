@@ -1,4 +1,4 @@
-import type { useStyles } from '@frontile/theme';
+import type { CustomStyles } from '@frontile/theme';
 import { tv } from 'tailwind-variants';
 
 /**
@@ -11,29 +11,28 @@ import { tv } from 'tailwind-variants';
  * `registerCustomStyles` is one slot shared by the whole run and `ember-exam`
  * decides which files share a run.
  */
-export const closeButtonStubStyles: ReturnType<
-  typeof useStyles
->['closeButton'] = tv({
-  slots: {
-    base: 'close-button',
-    icon: 'close-button__icon'
-  },
-
-  variants: {
-    size: {
-      xs: 'close-button--xs',
-      sm: 'close-button--sm',
-      md: 'close-button--md',
-      lg: 'close-button--lg',
-      xl: 'close-button--xl'
+export const closeButtonStubStyles: NonNullable<CustomStyles['closeButton']> =
+  tv({
+    slots: {
+      base: 'close-button',
+      icon: 'close-button__icon'
     },
-    variant: {
-      ghost: 'close-button-ghost',
-      soft: 'close-button-soft'
+
+    variants: {
+      size: {
+        xs: 'close-button--xs',
+        sm: 'close-button--sm',
+        md: 'close-button--md',
+        lg: 'close-button--lg',
+        xl: 'close-button--xl'
+      },
+      variant: {
+        ghost: 'close-button-ghost',
+        soft: 'close-button-soft'
+      }
+    },
+    defaultVariants: {
+      size: 'md',
+      variant: 'ghost'
     }
-  },
-  defaultVariants: {
-    size: 'md',
-    variant: 'ghost'
-  }
-} as never);
+  });

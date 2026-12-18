@@ -2,6 +2,7 @@ import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import {
   click,
+  find,
   render,
   rerender,
   triggerKeyEvent,
@@ -24,7 +25,7 @@ module(
     setupRenderingTest(hooks);
 
     useCustomStyles(hooks, {
-      backdrop: tv({ base: 'overlay__backdrop' }) as never,
+      backdrop: tv({ base: 'overlay__backdrop' }),
       overlay: tv({
         base: 'overlay__content',
         variants: {
@@ -32,7 +33,7 @@ module(
             true: 'overlay--in-place'
           }
         }
-      }) as never
+      })
     });
 
     test('Trigger accepts @variant without deprecating', async function (assert) {
@@ -245,6 +246,30 @@ module(
       await click('[data-key="profile"]');
 
       assert.deepEqual(clickedOn, ['profile']);
+    });
+
+    test('Menu applies @class to the menu list', async function (assert) {
+      await render(
+        <template>
+          <Dropdown as |d|>
+            <d.Trigger>Dropdown</d.Trigger>
+
+            <d.Menu
+              @class="custom-menu-class"
+              @disableTransitions={{true}}
+              as |Item|
+            >
+              <Item @key="profile">My Profile</Item>
+            </d.Menu>
+          </Dropdown>
+        </template>
+      );
+
+      await click('[data-test-id="dropdown-trigger"]');
+
+      // `class` is part of Menu's declared args (picked from Listbox's), so it
+      // has to reach the Listbox it renders rather than being dropped.
+      assert.dom('[data-component="listbox"]').hasClass('custom-menu-class');
     });
 
     test('it renders accessibility attributes', async function (assert) {
@@ -1764,6 +1789,71 @@ module(
       assert.dom('[data-key="work-email"]').doesNotExist('depth 2 closed');
       assert.dom('[data-key="whatsapp"]').exists('depth 1 survived');
       assert.dom('[data-key="copy-link"]').exists('the root survived');
+    });
+
+    module('Menu @popoverSize', function () {
+      // The popover content is the menu list's parent element.
+      const menuWidth = () =>
+        (find('[data-component="listbox"]')!.parentElement as HTMLElement)
+          .offsetWidth;
+
+      test('without @popoverSize the menu keeps the popover default width', async function (assert) {
+        await render(
+          <template>
+            <Dropdown as |d|>
+              <d.Trigger>Dropdown</d.Trigger>
+              <d.Menu @disableTransitions={{true}} as |Item|>
+                <Item @key="a">A</Item>
+              </d.Menu>
+            </Dropdown>
+          </template>
+        );
+
+        await click('[data-test-id="dropdown-trigger"]');
+
+        assert.strictEqual(menuWidth(), 256, "the popover's md width");
+      });
+
+      test('@popoverSize reaches the popover', async function (assert) {
+        await render(
+          <template>
+            <Dropdown as |d|>
+              <d.Trigger>Dropdown</d.Trigger>
+              <d.Menu @popoverSize="sm" @disableTransitions={{true}} as |Item|>
+                <Item @key="a">A</Item>
+              </d.Menu>
+            </Dropdown>
+          </template>
+        );
+
+        await click('[data-test-id="dropdown-trigger"]');
+
+        assert.strictEqual(menuWidth(), 160, "the popover's sm width");
+      });
+
+      test('@popoverSize="auto" fits the menu to its items', async function (assert) {
+        await render(
+          <template>
+            <Dropdown as |d|>
+              <d.Trigger>Dropdown</d.Trigger>
+              <d.Menu
+                @popoverSize="auto"
+                @disableTransitions={{true}}
+                as |Item|
+              >
+                <Item @key="a">A</Item>
+              </d.Menu>
+            </Dropdown>
+          </template>
+        );
+
+        await click('[data-test-id="dropdown-trigger"]');
+
+        assert.true(
+          menuWidth() < 160,
+          `a one-letter menu is narrower than the smallest fixed size (got ${menuWidth()}px)`
+        );
+      });
     });
 
     module('triggerModifier', function () {

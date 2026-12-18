@@ -341,6 +341,37 @@ export default class MenuPositioning extends Component {
 }
 ```
 
+### Menu Width
+
+The menu is as wide as a medium popover by default. Set `@popoverSize` on `d.Menu`
+(the same argument `Select` and `Autocomplete` take) to pick another width — `sm`,
+`md`, `lg`, `xl`, `trigger` (as wide as the trigger) — or `auto` to fit the menu to
+its items. On a nested `s.Menu`, `@popoverSize` sets that level's width only.
+
+```gts preview
+import { Dropdown } from 'frontile';
+
+<template>
+  <div class='flex gap-4'>
+    <Dropdown as |d|>
+      <d.Trigger @size='sm'>Default</d.Trigger>
+      <d.Menu as |Item|>
+        <Item @key='favourite'>Favourite</Item>
+        <Item @key='hide'>Hide</Item>
+      </d.Menu>
+    </Dropdown>
+
+    <Dropdown as |d|>
+      <d.Trigger @size='sm'>Fit to items</d.Trigger>
+      <d.Menu @popoverSize='auto' as |Item|>
+        <Item @key='favourite'>Favourite</Item>
+        <Item @key='hide'>Hide</Item>
+      </d.Menu>
+    </Dropdown>
+  </div>
+</template>
+```
+
 ### Disabled Items
 
 Disable specific menu items.

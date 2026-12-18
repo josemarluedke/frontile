@@ -608,6 +608,48 @@ module('Integration | Component | @frontile/utilities/Icon', function (hooks) {
     });
   });
 
+  module('Font Awesome glyph', function (hooks) {
+    // Font Awesome injects this rule unlayered (`.svg-inline--fa`), and
+    // unlayered CSS beats Tailwind's layered utilities whatever the
+    // specificity. `@fortawesome/ember-fontawesome` is not a dependency here,
+    // so the rule is written out and put on a plain svg.
+    const FA_CSS = `.svg-inline--fa { height: 1em; width: var(--fa-width, 1.25em); display: inline-block; box-sizing: content-box; overflow: visible; vertical-align: -0.125em; }`;
+    let sheet: HTMLStyleElement;
+
+    hooks.beforeEach(function () {
+      sheet = document.createElement('style');
+      sheet.textContent = FA_CSS;
+      document.head.appendChild(sheet);
+    });
+    hooks.afterEach(function () {
+      sheet.remove();
+    });
+
+    const Glyph = <template>
+      <svg
+        class="svg-inline--fa fa-cart-shopping"
+        viewBox="0 0 24 24"
+        data-test-svg
+      ><path d="M0 0h24v24H0z" /></svg>
+    </template>;
+
+    for (const [size, , , glyph] of SIZES.filter(([s]) =>
+      ['2xs', 'xl'].includes(s)
+    )) {
+      for (const variant of ['plain', 'outline', 'soft', 'subtle', 'solid']) {
+        test(`@size=${size} sizes the glyph at ${glyph}px, @variant=${variant}`, async function (assert) {
+          await render(
+            <template>
+              <Icon @variant={{variant}} @size={{size}}><Glyph /></Icon>
+            </template>
+          );
+          assert.strictEqual(px(style('[data-test-svg]').width), glyph);
+          assert.strictEqual(px(style('[data-test-svg]').height), glyph);
+        });
+      }
+    }
+  });
+
   module('customizing', function () {
     test('...attributes land on the root span', async function (assert) {
       await render(
