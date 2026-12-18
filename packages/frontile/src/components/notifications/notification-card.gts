@@ -18,6 +18,7 @@ import { useStyles } from '@frontile/theme';
 import type NotificationsService from '../../services/notifications';
 import type Notification from '../../-private/notification';
 import { isTopPlacement } from '../../-private/notification-stack';
+import { deferredWork } from '../../utils/deferred-work';
 import type { CardGeometry } from '../../-private/notification-stack';
 import type {
   CustomAction,
@@ -242,12 +243,23 @@ class NotificationCard extends Component<NotificationCardSignature> {
       onMeasure(element.offsetHeight + outerBorder);
     };
 
-    const observer = new ResizeObserver(report);
+    // `onMeasure` writes tracked state, so it is not called from inside the
+    // observer callback: Ember would render in a microtask of the browser's
+    // resize-observation step, which can raise "ResizeObserver loop completed
+    // with undelivered notifications". The next frame is soon enough, and the
+    // deferral keeps `settled()` waiting for the report.
+    const resize = deferredWork(
+      '@frontile/notifications:notification-card:resize'
+    );
+    const observer = new ResizeObserver(() => resize.schedule(report));
 
     report();
     observer.observe(element);
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      resize.cancel();
+    };
   });
 
   remove = () => {

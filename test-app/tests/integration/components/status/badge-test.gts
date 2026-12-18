@@ -12,6 +12,7 @@ const COLORS = [
   'secondary',
   'tertiary',
   'success',
+  'warning',
   'danger'
 ] as const;
 const SIZES = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
@@ -182,14 +183,14 @@ module('Integration | Component | Badge | @frontile/status', function (hooks) {
   });
 
   module('Style classes', () => {
-    test('variant defaults to soft', async function (assert) {
+    test('variant defaults to solid', async function (assert) {
       await render(
         <template>
           <Badge data-test-id="badge">Paid</Badge>
         </template>
       );
 
-      assert.dom('[data-test-id="badge"]').hasClass('badge-soft');
+      assert.dom('[data-test-id="badge"]').hasClass('badge-solid');
       assert.dom('[data-test-id="badge"]').doesNotHaveClass('badge-outline');
     });
 
@@ -201,7 +202,7 @@ module('Integration | Component | Badge | @frontile/status', function (hooks) {
       );
 
       assert.dom('[data-test-id="badge"]').hasClass('badge-outline');
-      assert.dom('[data-test-id="badge"]').doesNotHaveClass('badge-soft');
+      assert.dom('[data-test-id="badge"]').doesNotHaveClass('badge-solid');
     });
 
     test('color defaults to neutral', async function (assert) {
@@ -281,6 +282,29 @@ module('Integration | Component | Badge | @frontile/status', function (hooks) {
       }
     });
 
+    test('solid fills with the DEFAULT level; neutral steps up to -bolder', function (assert) {
+      const primary = realStyles
+        .badge({ variant: 'solid', color: 'primary' })
+        .base();
+      assert.true(primary.includes('bg-primary'));
+      assert.true(primary.includes('text-on-primary'));
+      assert.false(primary.includes('bg-primary-muted'));
+
+      const neutral = realStyles
+        .badge({ variant: 'solid', color: 'neutral' })
+        .base();
+      assert.true(neutral.includes('bg-neutral-bolder'));
+      assert.true(neutral.includes('text-on-neutral-bolder'));
+    });
+
+    test('solid dot follows the text color', function (assert) {
+      const dot = realStyles
+        .badge({ variant: 'solid', color: 'success' })
+        .dot();
+      assert.true(dot.includes('bg-current'));
+      assert.false(dot.includes('bg-success'));
+    });
+
     test('soft fill is -muted with on-muted text', function (assert) {
       const base = realStyles
         .badge({ variant: 'soft', color: 'primary' })
@@ -299,6 +323,40 @@ module('Integration | Component | Badge | @frontile/status', function (hooks) {
       assert.true(base.includes('text-danger-strong'));
     });
 
+    test('warning is styled like the other status colors in every variant', function (assert) {
+      const solid = realStyles
+        .badge({ variant: 'solid', color: 'warning' })
+        .base()
+        .split(' ');
+      assert.true(solid.includes('bg-warning'), 'solid fill');
+      assert.true(solid.includes('text-on-warning'), 'solid text');
+
+      const soft = realStyles
+        .badge({ variant: 'soft', color: 'warning' })
+        .base()
+        .split(' ');
+      assert.true(soft.includes('bg-warning-muted'), 'soft fill');
+      assert.true(soft.includes('text-on-warning-muted'), 'soft text');
+
+      const outline = realStyles
+        .badge({ variant: 'outline', color: 'warning' })
+        .base()
+        .split(' ');
+      assert.true(outline.includes('border-current'), 'outline border');
+      assert.true(outline.includes('text-warning-strong'), 'outline text');
+
+      for (const variant of ['soft', 'outline'] as const) {
+        assert.true(
+          realStyles
+            .badge({ variant, color: 'warning' })
+            .dot()
+            .split(' ')
+            .includes('bg-warning'),
+          `${variant} dot`
+        );
+      }
+    });
+
     test('the value is bold with tabular figures', function (assert) {
       const value = realStyles.badge({}).value().split(' ');
 
@@ -308,7 +366,10 @@ module('Integration | Component | Badge | @frontile/status', function (hooks) {
 
     test('the dot is a colored circle that scales with size', function (assert) {
       assert.true(
-        realStyles.badge({ color: 'success' }).dot().includes('bg-success')
+        realStyles
+          .badge({ variant: 'soft', color: 'success' })
+          .dot()
+          .includes('bg-success')
       );
       assert.true(realStyles.badge({}).dot().includes('rounded-full'));
       assert.true(realStyles.badge({ size: 'md' }).dot().includes('size-2'));
@@ -361,17 +422,17 @@ module('Integration | Component | Badge | @frontile/status', function (hooks) {
       );
     });
 
-    test('defaults to xs soft neutral and offers 2xs plus Button sizes', function (assert) {
+    test('defaults to xs solid neutral and offers 2xs plus Button sizes', function (assert) {
       assert.strictEqual(
         realStyles.badge({}).base(),
         realStyles
-          .badge({ size: 'xs', variant: 'soft', color: 'neutral' })
+          .badge({ size: 'xs', variant: 'solid', color: 'neutral' })
           .base()
       );
       const sizes = Object.keys(realStyles.badge.variants.size);
       assert.deepEqual(sizes, ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl']);
       const variants = Object.keys(realStyles.badge.variants.variant);
-      assert.deepEqual(variants, ['soft', 'outline']);
+      assert.deepEqual(variants, ['solid', 'soft', 'outline']);
     });
   });
 });

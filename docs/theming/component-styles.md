@@ -211,6 +211,30 @@ In this example:
 
 Use global customization when you want consistency across your entire application for a particular component.
 
+#### TypeScript
+
+`registerCustomStyles` accepts any override that can stand in for the style it
+replaces: callable with that component's variant props, and returning the same
+shape (a class string, or one function per slot). The class strings themselves
+are not checked, so the `extend` pattern above type-checks without a cast:
+
+```ts
+import { useStyles, registerCustomStyles, tv } from '@frontile/theme';
+
+const components = useStyles();
+
+registerCustomStyles({
+  popover: tv({
+    extend: components.popover,
+    base: 'shadow-lg'
+  })
+});
+```
+
+An override that drops a variant value or a slot the component uses is still an
+error. To type a style override you build elsewhere, use the exported
+`CustomStyles` type, e.g. `NonNullable<CustomStyles['popover']>`.
+
 ### Local Customization with Component Arguments
 
 If you only need to customize the styles of a specific component instance, use arguments like `class` or `classes`, depending on the component. Frontile uses Tailwind Variants with `tw-merge` to merge Tailwind classes, so any class passed locally overwrites the default styles.

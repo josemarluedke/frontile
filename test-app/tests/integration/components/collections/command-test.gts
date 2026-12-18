@@ -800,7 +800,7 @@ module(
             enableFlexContent: { true: 'overlay--flex-content' },
             inPlace: { true: 'overlay--in-place' }
           }
-        }) as never
+        })
       });
 
       test('it renders as a positioned overlay with a styled panel', async function (assert) {
@@ -848,6 +848,117 @@ module(
         assert
           .dom('[data-part="footer"]')
           .exists('the footer is yielded in the dialog too');
+      });
+
+      test('it is laid out to the v27 geometry at a desktop width', async function (assert) {
+        // Media queries answer for the real window, which a test cannot
+        // resize, so the phone layout is covered by the theme's unit tests.
+        if (!window.matchMedia('(min-width: 640px)').matches) {
+          assert.true(true, 'skipped: the test window is narrower than sm');
+          return;
+        }
+
+        await render(
+          <template>
+            <CommandDialog
+              @isOpen={{true}}
+              @items={{DOCS}}
+              @disableTransitions={{true}}
+              as |c|
+            >
+              <c.Input />
+              <c.List>
+                <:item as |ctx|>
+                  <ctx.Item @key={{ctx.key}}>{{ctx.label}}</ctx.Item>
+                </:item>
+              </c.List>
+              <c.Footer />
+            </CommandDialog>
+          </template>
+        );
+
+        // `getComputedStyle()` reports resolved CSS lengths, which the test
+        // harness's `zoom` does not rescale (see the Drawer tests).
+        const style = (selector: string) =>
+          getComputedStyle(document.querySelector(selector) as HTMLElement);
+
+        const panel = style('[data-part="panel"]');
+        assert.strictEqual(panel.width, '560px', 'the panel is 560px wide');
+        assert.strictEqual(panel.borderTopLeftRadius, '24px', '24px radius');
+        assert.strictEqual(panel.borderTopWidth, '0px', 'no border');
+
+        const base = style('[data-component="command-dialog"]');
+        assert.strictEqual(base.marginTop, '72px', '72px from the top');
+        assert.strictEqual(base.marginBottom, '24px', '24px at the bottom');
+        assert.strictEqual(base.paddingLeft, '24px', '24px side gutters');
+
+        assert.strictEqual(
+          style('[data-part="input"]').height,
+          '48px',
+          'the input is 48px tall'
+        );
+        assert.strictEqual(
+          style('[data-part="input-wrapper"]').borderBottomWidth,
+          '1px',
+          'a divider under the bar'
+        );
+        assert.strictEqual(
+          style('[data-component="listbox-item"]').minHeight,
+          '40px',
+          'rows are 40px tall'
+        );
+        assert.notStrictEqual(
+          style('[data-part="footer"]').display,
+          'none',
+          'the footer shows from sm up'
+        );
+        assert
+          .dom('[data-part="cancel-button"]')
+          .doesNotExist('no Cancel button without a way to close');
+      });
+
+      test('Cancel closes the dialog, and Clear empties the field', async function (assert) {
+        const isOpen = cell(true);
+        const close = () => (isOpen.current = false);
+
+        await render(
+          <template>
+            <CommandDialog
+              @isOpen={{isOpen.current}}
+              @onClose={{close}}
+              @items={{DOCS}}
+              @disableTransitions={{true}}
+              as |c|
+            >
+              <c.Input />
+              <c.List>
+                <:item as |ctx|>
+                  <ctx.Item @key={{ctx.key}}>{{ctx.label}}</ctx.Item>
+                </:item>
+              </c.List>
+            </CommandDialog>
+          </template>
+        );
+
+        assert
+          .dom('[data-part="clear-button"]')
+          .doesNotExist('nothing to clear yet');
+
+        await fillIn('[data-part="input"]', 'cal');
+        assert.dom('[data-part="clear-button"]').exists();
+
+        await click('[data-part="clear-button"]');
+        assert.dom('[data-part="input"]').hasValue('');
+        assert
+          .dom('[data-part="input"]')
+          .isFocused('focus returns to the field');
+        assert.dom('[data-part="clear-button"]').doesNotExist();
+
+        assert
+          .dom('[data-part="cancel-button"]')
+          .hasText('Cancel', 'the dialog offers a Cancel button');
+        await click('[data-part="cancel-button"]');
+        assert.dom('[data-component="command-dialog"]').doesNotExist();
       });
 
       test('it opens on its shortcut and closes on Escape', async function (assert) {
