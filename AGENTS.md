@@ -309,7 +309,9 @@ distinction has to stay legible in their `description` fields:
   else's Ember app installs. It deliberately carries no argument lists — it routes to
   `node_modules/frontile/declarations/**/*.d.ts` (version-exact for whoever installed it)
   and to the `.md` mirrors on frontile.dev. Adding an argument table here would go stale
-  on the next release and would be wrong for anyone not on latest.
+  on the next release and would be wrong for anyone not on latest. It also ships inside
+  the `frontile` npm package: `prepack` copies it to `packages/frontile/skills/`
+  (gitignored, via `scripts/copy-skills.mjs`), so edit the root `skills/frontile/` only.
 - **`.claude/skills/frontile-contributor-docs/`** is for work *inside this repo* — writing
   the co-located component `.md` files. It never leaves the repo in practice.
 

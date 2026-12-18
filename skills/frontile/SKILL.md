@@ -34,6 +34,17 @@ appearance?: 'default' | 'soft' | 'outlined' | 'minimal' | 'tonal' | 'custom';
 
 An argument whose JSDoc starts with `@deprecated` must not be used in new code.
 
+Two more files ship beside the declarations, version-exact for the same reason:
+
+- `node_modules/frontile/manifest.json` — every component's arguments, variants, slots, yielded
+  blocks, and deprecations as one JSON document. Read it to scan or compare across
+  components (which ones take `@size`, which arguments are deprecated) without opening a
+  `.d.ts` per component.
+- `node_modules/@frontile/theme/tokens/tokens.dtcg.json` — the resolved value of every design
+  token (colors per light and dark scheme, fonts, radii, shadows), in the W3C DTCG format. Read
+  it when you need an actual value, such as the hex behind `bg-primary-firm`. The
+  same values as CSS custom properties are in `tokens/tokens.css` beside it.
+
 **2. `https://frontile.dev/docs/components/<category>/<name>.md`** — prose, usage examples,
 and yielded blocks, which the declarations cannot give. Categories are `buttons`,
 `collections`, `disclosure`, `forms`, `layout`, `navigation`, `notifications`, `overlays`,
@@ -49,6 +60,12 @@ it is rarely the right choice.
 
 Tiers 2 and 3 always describe the latest release, while tier 1 matches the installed
 version. Where they disagree about an argument, tier 1 wins.
+
+**With no `node_modules` to read** (claude.ai, a chat with no repository, an app not yet
+installed), tier 1 is unavailable: start at tier 2, or tier 3 when the component is unknown,
+and say in your answer that it describes the latest Frontile release. frontile.dev also
+serves the manifest at `https://frontile.dev/component-manifest.json`, for the same
+release.
 
 ## The four things most likely to go wrong
 
