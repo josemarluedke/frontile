@@ -32,6 +32,9 @@ works. See [Agent Skill](./skill.md).
 Neither is required. Every page on this site is available as Markdown at its own URL plus
 `.md`, and that works with no setup at all.
 
+**To check what an agent wrote**, add the `frontile/template-lint` plugin and give the agent
+one command to run before it finishes. See [Template Lint](./template-lint.md).
+
 ## When to reach for Frontile
 
 Frontile is an Ember.js component library built on Tailwind CSS and Tailwind Variants. It

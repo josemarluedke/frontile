@@ -41,6 +41,25 @@ module.exports = {
   },
   overrides: [
     {
+      // Dogfood the consumer plugin, `frontile/template-lint`, on the dev app
+      // the way an app would wire it.
+      files: ['test-app/app/**'],
+      rules: {
+        'frontile/no-unknown-token-class': true,
+        'frontile/no-deprecated-args': true,
+        'frontile/prefer-frontile-component': 'warn'
+      }
+    },
+    {
+      // Tests deliberately pass deprecated arguments, to prove they still
+      // work, and render raw elements as fixtures, so only the token check
+      // applies to them.
+      files: ['test-app/tests/**'],
+      rules: {
+        'frontile/no-unknown-token-class': true
+      }
+    },
+    {
       // forms-legacy is excluded from the whole anatomy-attributes plan
       // (see the project CLAUDE.md): it is not being migrated, so its
       // templates carry no data-component/data-part and never will.

@@ -24,11 +24,16 @@ import { parseComponents } from './docgen.mjs';
  */
 export const SCHEMA_VERSION = 1;
 
-/** Category barrels: `frontile/<category>` subpath exports. */
+/**
+ * Category barrels: `frontile/<category>` subpath exports into the built
+ * `dist/`. Exports of other files (`./template-lint`, `./manifest.json`) are
+ * not component barrels.
+ */
 function categoriesOf(packageJson) {
-  return Object.keys(packageJson.exports)
-    .map((key) => /^\.\/([a-z-]+)$/.exec(key)?.[1])
-    .filter((name) => name && name !== 'test-support' && name !== 'addon-main')
+  return Object.entries(packageJson.exports)
+    .filter(([, target]) => target?.default?.startsWith('./dist/'))
+    .map(([key]) => /^\.\/([a-z-]+)$/.exec(key)?.[1])
+    .filter((name) => name && name !== 'test-support')
     .sort();
 }
 

@@ -92,3 +92,21 @@ Load only what the task needs.
 | Seeing `@intent`/`@appearance`, or upgrading from 0.17 | `references/api-naming.md`                           |
 | Choosing between similar components                    | `references/component-selection.md`                  |
 | A component's exact arguments                          | The declarations, tier 1 above, not a reference file |
+
+## Before you finish (required)
+
+The last step of any task that edited a template, before you report the work done.
+
+1. **Run the app's UI gate**: the command the app names for checking UI work, in its
+   `AGENTS.md`, `CLAUDE.md` or UI contract (often `lint:ui`). If it names none, run
+   `npx ember-template-lint <changed files>` and `npx ember-tsc --noEmit`.
+2. **Fix every error and run the gate again**, three runs at most. An error is wrong code:
+   an unknown token class, a deprecated argument, a type error. Each `frontile/*` message
+   names its fix.
+3. **Settle every `frontile/*` warning**: use the component it names, or keep the raw
+   element and give the reason in your hand-off.
+4. **Report anything still failing** after the third run, quoting the messages.
+
+The task is done when the gate is clean, or when your hand-off lists what is left. A
+`template-lint-disable` comment carries its reason beside it, and new code passes on its
+own rather than through the app's `.lint-todo` baseline.
