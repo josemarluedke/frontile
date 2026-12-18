@@ -18,6 +18,8 @@
     "build": "pnpm build:client && pnpm build:ssr && pnpm prerender",
     "build:client": "vite build",
     "build:ssr": "vite build --ssr app/ssr-entry.ts",
+    "design-system": "node lib/design-system/build.mjs",
+    "design-system:check": "node lib/design-system/check.mjs dist-design-system",
     "prerender": "node ssr/prerender.mjs",
     "format": "prettier . --cache --write",
     "generate-homepage-snippets": "node lib/generate-homepage-snippets.mjs && pnpm prettier app/components/homepage/snippets.ts --write",
