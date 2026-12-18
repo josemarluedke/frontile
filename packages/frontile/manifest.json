@@ -14020,8 +14020,7 @@
           "type": "string",
           "required": false,
           "default": null,
-          "description": "The currently selected key for single selection mode.\n\n**Data Flow:**\n- Pass this to set the initial selection\n- Update this in your `onSelectionChange` handler to maintain two-way binding\n- The component calls `onSelectionChange` whenever the user changes the selection",
-          "deprecated": "Use selectedKeys for multiple selection mode",
+          "description": "The currently selected key for single selection mode.\n\n**Data Flow:**\n- Pass this to set the initial selection\n- Update this in your `onSelectionChange` handler to maintain two-way binding\n- The component calls `onSelectionChange` whenever the user changes the selection\nMultiple selection mode takes `selectedKeys`.",
           "deprecatedAliases": []
         },
         {
@@ -14029,8 +14028,7 @@
           "type": "string[]",
           "required": false,
           "default": null,
-          "description": "The currently selected keys for multiple selection mode.\n\n**Data Flow:**\n- Pass this to set the initial selection (array of keys)\n- Update this in your `onSelectionChange` handler to maintain two-way binding\n- The component calls `onSelectionChange` whenever the user changes the selection",
-          "deprecated": "Use selectedKey for single selection mode",
+          "description": "Single selection mode takes `selectedKey`.\nThe currently selected keys for multiple selection mode.\n\n**Data Flow:**\n- Pass this to set the initial selection (array of keys)\n- Update this in your `onSelectionChange` handler to maintain two-way binding\n- The component calls `onSelectionChange` whenever the user changes the selection",
           "deprecatedAliases": []
         },
         {

@@ -169,9 +169,10 @@ interface BaseSingleSelectArgs<T> extends BaseSelectArgs<T> {
    */
   selectedKey?: string | null;
 
-  /**
-   * @deprecated Use selectedKey for single selection mode
-   */
+  // Not `@deprecated`: docgen merges this branch's tags into the real
+  // `selectedKeys`, which would mark it deprecated in the manifest and docs.
+  // `never` already makes Glint reject it in single selection mode.
+  /** Single selection mode takes `selectedKey`. */
   selectedKeys?: never;
 
   /**
@@ -261,9 +262,8 @@ interface MultipleSelectArgs<T> extends BaseSelectArgs<T> {
    */
   chip?: SelectChipOptions;
 
-  /**
-   * @deprecated Use selectedKeys for multiple selection mode
-   */
+  // Not `@deprecated`: see `selectedKeys` in the single selection mode args.
+  /** Multiple selection mode takes `selectedKeys`. */
   selectedKey?: never;
 
   /**

@@ -55,13 +55,15 @@ What it does carry:
 - **`.gts` conventions**, including the imports that are not where an agent expects them and
   the Tailwind `@source` lines that, when missing, leave every component unstyled.
 - **The pre-0.18 argument names**, for upgrades and for the older examples still circulating.
+- **A required last step**: run the app's UI gate, fix its errors, and explain its warnings.
+  See [Template Lint](./template-lint.md) for the gate itself.
 
 Reference files load on demand, so a question about colors does not pull in the migration
 guidance:
 
 ```
 skills/frontile/
-├── SKILL.md                          # Lookup order, common traps, routing table
+├── SKILL.md                          # Lookup order, common traps, routing, last step
 └── references/
     ├── api-naming.md                 # Current vs pre-0.18 argument names
     ├── colors.md                     # Semantic categories and levels
