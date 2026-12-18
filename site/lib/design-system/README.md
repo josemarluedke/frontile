@@ -99,3 +99,24 @@ The artifact sets `data-theme` on the preview's `<html>`; Frontile themes with `
 The overlay's content hash is stamped into `tokens.json` `meta.overlayHash` and the index's
 `lastChange`. Classes the overlay names are scanned into `bundle.css`, so the check covers
 them too.
+
+## Releases
+
+`.github/workflows/release-design-system.yml` runs on every `v*` tag. It builds this folder
+from the tag, checks that `tokens.json` `meta` and the index's `lastChange` carry the tag's
+version and commit, and attaches it to the tag's GitHub release as
+`frontile-design-system-<version>.tgz` (one `project/` folder inside). That asset is the
+input to the interactive publish step. A tag is pushed before its release is published, so
+publishing the release runs the workflow again to attach the asset if the tag run found no
+release; whichever run comes second sees the asset and stops. To rebuild and replace an
+asset, run the workflow by hand with the tag.
+
+The release notes' "Exports" section comes from `site/lib/release/exports-diff.mjs`, which
+the Release Drafter workflow runs on every push to `main`. It diffs the committed
+`tokens.dtcg.json` and `manifest.json` (args, variants, defaults, deprecations) and lists
+the files changed under `skills/frontile/`, against the previous `v*` tag:
+
+```bash
+node site/lib/release/exports-diff.mjs                    # HEAD against the last tag
+node site/lib/release/exports-diff.mjs --from v0.18.18 --to v0.18.19
+```
