@@ -45,6 +45,8 @@ export default ts.config(
       '**/coverage/**',
       '**/tmp/**',
       'site/dist-ssr/**',
+      // The Design System folder (lib/design-system/build.mjs): generated, not committed.
+      'site/dist-design-system/**',
       // Docfy generates every page under here at build time from the
       // component .md files; the .gitignore already excludes it as build
       // output. Its .gjs/.gts output can be enormous (a whole rendered doc
