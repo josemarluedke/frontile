@@ -1,0 +1,155 @@
+name: Release Design System folder
+
+# Builds the Design System folder (site/lib/design-system) from a release tag
+# and attaches it to that tag's GitHub release as
+# frontile-design-system-<version>.tgz. The asset is the single input to the
+# interactive step that publishes the claude.ai artifact; nothing here
+# publishes it.
+#
+# A tag is pushed before its release is published (the release is the Release
+# Drafter draft, published by hand), so the tag push builds the folder and
+# attaches it if the release is already out, and publishing the release runs
+# this again to attach it if it is not. Whichever run comes second finds the
+# asset and stops. Run it by hand with a tag to rebuild and replace the asset.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to build and attach, e.g. v0.18.19'
+        required: true
+        type: string
+
+concurrency:
+  group: release-design-system-${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  CI: 'true'
+
+jobs:
+  attach:
+    name: Build and attach the Design System folder
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VOLTA_FEATURE_PNPM: true
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+
+    steps:
+      - name: Check the tag and whether the asset is already attached
+        id: plan
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::'$TAG' is not a v<semver> tag"
+            exit 1
+          fi
+          version="${TAG#v}"
+          asset="frontile-design-system-$version.tgz"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "asset=$asset" >> "$GITHUB_OUTPUT"
+
+          skip=false
+          if assets=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'); then
+            if grep -qxF "$asset" <<< "$assets" && [ "$GITHUB_EVENT_NAME" != workflow_dispatch ]; then
+              echo "$asset is already attached to $TAG"
+              skip=true
+            fi
+          else
+            echo "No published release for $TAG yet: building, and attaching if it is out by then."
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v5
+        if: steps.plan.outputs.skip != 'true'
+        with:
+          ref: refs/tags/${{ env.TAG }}
+      - uses: volta-cli/action@v4
+        if: steps.plan.outputs.skip != 'true'
+
+      - name: Check the tag matches the frontile version
+        if: steps.plan.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          pkg=$(node -p "require('./packages/frontile/package.json').version")
+          if [ "$pkg" != "$VERSION" ]; then
+            echo "::error::$TAG is frontile@$pkg, not $VERSION"
+            exit 1
+          fi
+
+      - name: Install dependencies
+        if: steps.plan.outputs.skip != 'true'
+        run: pnpm install
+      - name: Build V2 Addons
+        if: steps.plan.outputs.skip != 'true'
+        run: pnpm build
+      - name: Build and prerender the docs site
+        if: steps.plan.outputs.skip != 'true'
+        run: pnpm --filter site build
+
+      # The build stamps the version (packages/frontile/package.json) and the
+      # commit into tokens.json `meta` and design-system.json `lastChange`, and
+      # fails if a check does not pass.
+      - name: Build the Design System folder and run its checks
+        if: steps.plan.outputs.skip != 'true'
+        run: pnpm --filter site design-system --out "$RUNNER_TEMP/design-system" --commit "$(git rev-parse HEAD)"
+
+      - name: Check the folder is stamped with this release
+        if: steps.plan.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const dir = process.env.RUNNER_TEMP + "/design-system/project";
+            const commit = process.argv[1];
+            const { meta } = JSON.parse(readFileSync(dir + "/tokens.json", "utf8"));
+            const { lastChange } = JSON.parse(readFileSync(dir + "/design-system.json", "utf8"));
+            const bad = [];
+            for (const [where, o] of [["tokens.json meta", meta], ["design-system.json lastChange", lastChange]]) {
+              if (o?.frontileVersion !== process.env.VERSION) bad.push(`${where}.frontileVersion is ${o?.frontileVersion}`);
+              if (o?.frontileCommit !== commit) bad.push(`${where}.frontileCommit is ${o?.frontileCommit}`);
+            }
+            if (bad.length) {
+              for (const b of bad) console.log(`::error::${b}, expected ${process.env.VERSION} at ${commit}`);
+              process.exit(1);
+            }
+            console.log(`Stamped frontile@${process.env.VERSION} (${commit})`);
+          ' "$(git rev-parse HEAD)"
+
+      # Sorted entries, fixed owner and mtime, and no gzip timestamp: the same
+      # folder packs to the same bytes.
+      - name: Pack the folder
+        if: steps.plan.outputs.skip != 'true'
+        env:
+          ASSET: ${{ steps.plan.outputs.asset }}
+        run: |
+          set -o pipefail
+          tar --sort=name --owner=0 --group=0 --numeric-owner \
+            --mtime="$(git log -1 --format=%cI)" \
+            -C "$RUNNER_TEMP/design-system" -cf - project \
+            | gzip -n -9 > "$RUNNER_TEMP/$ASSET"
+          tar -tzf "$RUNNER_TEMP/$ASSET" | head -n 5
+          ls -l "$RUNNER_TEMP/$ASSET"
+
+      - name: Attach the folder to the release
+        if: steps.plan.outputs.skip != 'true'
+        env:
+          ASSET: ${{ steps.plan.outputs.asset }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName > /dev/null; then
+            gh release upload "$TAG" "$RUNNER_TEMP/$ASSET" --clobber --repo "$GITHUB_REPOSITORY"
+            echo "Attached $ASSET to $TAG"
+          else
+            echo "::notice::$TAG has no published release yet. Publishing it runs this workflow again, which attaches $ASSET."
+          fi
