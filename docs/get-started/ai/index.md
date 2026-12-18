@@ -72,6 +72,10 @@ variant?: 'solid' | 'soft' | 'subtle' | 'outline' | 'ghost' | 'plain' | 'custom'
 
 Anything deprecated is marked `@deprecated` here too, with the replacement named.
 
+A script that wants these facts for every component at once can read
+`node_modules/frontile/manifest.json` instead of the declarations. See
+[Component Manifest](./component-manifest.md).
+
 **2. The Markdown mirror of the component's page.** Every page on this site is also served as
 plain Markdown at the same URL plus `.md`, carrying the prose, examples, and yielded blocks
 that type declarations cannot express. See [LLMs.txt](./llms-txt.md).
