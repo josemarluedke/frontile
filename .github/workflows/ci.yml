@@ -29,8 +29,52 @@ jobs:
         run: pnpm lint:css
       - name: Build V2 Addons
         run: pnpm build
+      # The theme build regenerates the static tokens (`packages/theme/tokens/`)
+      # and the DESIGN.md frontmatter. They are committed so every value change
+      # shows up as a token diff in review; fail if the build changed them.
+      - name: Check generated tokens are committed
+        run: git diff --exit-code -- packages/theme/tokens DESIGN.md
+      - name: Test theme tokens (node:test)
+        run: pnpm --filter @frontile/theme test
+      # The build regenerates frontile's manifest.json. A diff means an arg,
+      # variant or default changed without the committed manifest following.
+      - name: Check component manifest is current
+        run: |
+          git diff --exit-code -- packages/frontile/manifest.json || {
+            echo "::error file=packages/frontile/manifest.json::manifest.json is stale. Run 'pnpm --filter \"frontile...\" build' and commit packages/frontile/manifest.json."
+            exit 1
+          }
+      - name: Test frontile scripts (node:test)
+        run: pnpm --filter frontile test:node
       - name: Test site (node:test)
         run: pnpm --filter site test:node
+
+  # The Design System folder (site/lib/design-system) is built and checked on
+  # every PR: the type's format, the data-frontile tags, and that every class a
+  # README names is in bundle.css. The folder is not committed. It needs the
+  # full build, because it is cut from the prerendered docs site.
+  design-system:
+    name: Design System folder
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VOLTA_FEATURE_PNPM: true
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: volta-cli/action@v4
+      - name: Install dependencies
+        run: pnpm install
+      - name: Build V2 Addons
+        run: pnpm build
+      - name: Build and prerender the docs site
+        run: pnpm --filter site build
+      - name: Build the Design System folder and run its checks
+        run: pnpm --filter site design-system
+      - name: Check the folder builds byte-for-byte the same twice
+        run: |
+          pnpm --filter site design-system --out "$RUNNER_TEMP/design-system-again"
+          diff -r site/dist-design-system "$RUNNER_TEMP/design-system-again"
 
   # The ember suite runs as parallel ember-exam partitions. Each job builds the
   # packages and test-app itself, then runs only its slice of the test modules.
@@ -66,7 +110,7 @@ jobs:
   # "CI / Tests" check name that this workflow has always reported.
   test:
     name: Tests
-    needs: [lint, test-shard]
+    needs: [lint, test-shard, design-system]
     if: always()
     runs-on: ubuntu-latest
     permissions:
@@ -76,10 +120,10 @@ jobs:
       GH_TOKEN: ${{ github.token }}
 
     steps:
-      - name: Require lint and every shard to pass
+      - name: Require lint, every shard and the Design System folder to pass
         run: |
-          if [ "${{ needs.lint.result }}" != "success" ] || [ "${{ needs.test-shard.result }}" != "success" ]; then
-            echo "lint: ${{ needs.lint.result }}, test-shard: ${{ needs.test-shard.result }}"
+          if [ "${{ needs.lint.result }}" != "success" ] || [ "${{ needs.test-shard.result }}" != "success" ] || [ "${{ needs.design-system.result }}" != "success" ]; then
+            echo "lint: ${{ needs.lint.result }}, test-shard: ${{ needs.test-shard.result }}, design-system: ${{ needs.design-system.result }}"
             exit 1
           fi
 

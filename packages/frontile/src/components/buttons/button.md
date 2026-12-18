@@ -441,7 +441,7 @@ import { Button } from 'frontile';
 <template>
   <Button
     @variant='custom'
-    class='rounded-none border-teal-600 bg-teal-100 text-teal-900 hover:bg-teal-200 hover:text-teal-700 dark:border-teal-300 dark:bg-teal-950 dark:text-teal-100 dark:hover:bg-teal-900 dark:hover:text-teal-50 border-dashed'
+    class='rounded-none border-dashed border-secondary-firm bg-secondary-subtle text-on-secondary-subtle hover:bg-secondary-soft hover:text-on-secondary-soft'
   >
     Button
   </Button>

@@ -1,6 +1,5 @@
 // ESM, not CJS: unified 11 and the remark/rehype packages @docfy/core 0.13
 // pulled us up to ship as ES modules only.
-import docgen from 'glimmer-docgen-typescript';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,7 +7,9 @@ import { unified } from 'unified';
 import rehypeStringify from 'rehype-stringify';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
-import { collectBoundArgs, applyBoundArgs } from './bound-args.js';
+// Docgen is shared with the `frontile` package, whose build writes
+// manifest.json from the same parse. This script only adds presentation.
+import { parseComponents } from '../../packages/frontile/scripts/docgen.mjs';
 import { highlightInline } from './shiki-highlight.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -46,33 +47,9 @@ function renderMarkdown(value, { inline } = {}) {
 const root = path.resolve(path.join(__dirname, '../../'));
 const pattern = 'packages/*/declarations/components/**/*.ts';
 
-const components = docgen.parse([{ root, pattern }]);
-
-// `WithBoundArgs<…>` renders as `never` (or an unreadable `Invokable<…>` blob) through
-// the docgen type checker, so render it from the declaration source instead.
-// See ./bound-args.js.
-const boundArgs = collectBoundArgs(
-  [...new Set(components.map((c) => path.join(root, c.fileName)))],
-  root,
-);
-const applyTally = components.reduce(
-  (total, component) => {
-    const { expected, applied } = applyBoundArgs(component, boundArgs);
-    return {
-      expected: total.expected + expected,
-      applied: total.applied + applied,
-    };
-  },
-  { expected: 0, applied: 0 },
-);
-
-if (applyTally.applied !== applyTally.expected) {
-  throw new Error(
-    `bound-args: resolved ${applyTally.expected} bound components but only rewrote ` +
-      `${applyTally.applied}. glimmer-docgen-typescript's output shape likely changed — ` +
-      `the unrewritten entries are rendering as \`never\`.`,
-  );
-}
+// The site documents every package, legacy ones included; the manifest covers
+// only `frontile`.
+const components = parseComponents([{ root, pattern }]);
 
 // Types reach the page as pre-highlighted HTML: the browser-rendered
 // `Signature` component drops these strings in with `htmlSafe`, so nothing

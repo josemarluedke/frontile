@@ -104,6 +104,33 @@ function shouldGenerateOnColor(colorName: string): boolean {
 }
 
 /**
+ * The generated "on-" contrast colors for a theme's flattened colors, keyed by
+ * their name (`on-primary-firm`) and valued as the authored black or white.
+ *
+ * Skips a color whose on-color the theme already defines, and colors given as
+ * a `var()` reference, whose contrast can't be computed here. The plugin and
+ * the static tokens export (`scripts/generate-tokens.mjs`) both read this, so
+ * the two agree on which pairs exist.
+ */
+function generateOnColors(
+  flatColors: Record<string, string>
+): Record<string, string> {
+  const onColors: Record<string, string> = {};
+
+  for (const [colorName, colorValue] of Object.entries(flatColors)) {
+    if (!colorValue || !shouldGenerateOnColor(colorName)) continue;
+
+    const onColorName = `on-${colorName}`;
+    if (flatColors[onColorName]) continue;
+    if (colorValue.startsWith('var(')) continue;
+
+    onColors[onColorName] = getContrastingColor(colorValue);
+  }
+
+  return onColors;
+}
+
+/**
  * Give `.theme-inverse` the tokens of `themeName` wherever its nearest
  * `.light`/`.dark` ancestor says it should resolve to that theme.
  *
@@ -214,30 +241,17 @@ function resolveThemes(
     }
 
     // Generate "on-" colors for optimal contrast on semantic backgrounds
-    for (const [colorName, colorValue] of Object.entries(flatColors)) {
-      if (!shouldGenerateOnColor(colorName)) continue;
-
-      // Check if user has already defined this on-color
-      const onColorName = `on-${colorName}`;
-      if (flatColors[onColorName]) {
-        // User provided custom on-color, skip auto-generation
-        continue;
-      }
-
-      // Skip CSS variable references - can't calculate contrast for them
-      if (colorValue.startsWith('var(')) {
-        continue;
-      }
-
+    for (const [onColorName, contrastColor] of Object.entries(
+      generateOnColors(flatColors)
+    )) {
       try {
-        const contrastColor = getContrastingColor(colorValue);
         const { formatted } = getCachedColor(contrastColor);
         const cssVar = `--color-${onColorName}`;
 
         themeRules[cssVar] = formatted;
         resolved.colors[onColorName] = `var(${cssVar})`;
       } catch (error) {
-        console.warn(`Failed to generate on-color for "${colorName}":`, error);
+        console.warn(`Failed to generate "${onColorName}":`, error);
       }
     }
 
@@ -349,4 +363,4 @@ function resolveConfig(userConfig: PluginConfig = {}): {
   return { themes, defaultTheme };
 }
 
-export { resolveThemes, resolveConfig };
+export { resolveThemes, resolveConfig, flattenThemeObject, generateOnColors };

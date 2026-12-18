@@ -62,7 +62,9 @@
       "types": "./declarations/*.d.ts",
       "default": "./dist/*.js"
     },
-    "./addon-main.js": "./addon-main.js"
+    "./addon-main.js": "./addon-main.js",
+    "./manifest.json": "./manifest.json",
+    "./template-lint": "./template-lint/index.mjs"
   },
   "typesVersions": {
     "*": {
@@ -78,20 +80,27 @@
   "files": [
     "addon-main.js",
     "declarations",
-    "dist"
+    "dist",
+    "manifest.json",
+    "skills",
+    "template-lint",
+    "!template-lint/__tests__"
   ],
   "scripts": {
-    "build": "rollup --config",
+    "build": "rollup --config && node scripts/generate-manifest.mjs",
+    "generate-manifest": "node scripts/generate-manifest.mjs",
     "lint": "concurrently 'npm:lint:*(!fix)' --names 'lint:'",
     "lint:fix": "concurrently 'npm:lint:*:fix' --names 'fix:'",
     "lint:js": "eslint . --cache",
     "lint:js:fix": "eslint . --fix",
     "lint:types": "ember-tsc --noEmit",
-    "prepack": "concurrently 'npm:build'",
+    "prepack": "concurrently 'npm:build' && node scripts/copy-skills.mjs",
     "start": "concurrently 'npm:start:*'",
     "start:js": "rollup --config --watch --no-watch.clearScreen",
     "start:types": "glint -d --watch",
-    "test": "echo 'A v2 addon does not have tests, run tests in test-app'"
+    "test": "echo 'A v2 addon does not have tests, run tests in test-app'",
+    "test:node": "node --test \"scripts/**/*.test.mjs\" \"template-lint/**/*.test.mjs\"",
+    "version": "node scripts/generate-manifest.mjs --set-version && git add manifest.json"
   },
   "dependencies": {
     "@ember/test-waiters": "^4.1.2",
@@ -130,6 +139,8 @@
     "concurrently": "^10.0.7",
     "decorator-transforms": "^2.4.0",
     "ember-source": "^7.4.0",
+    "ember-template-lint": "^7.9.4",
+    "glimmer-docgen-typescript": "^0.4.0",
     "rollup": "^4.68.3",
     "rollup-plugin-copy": "^3.5.0",
     "tailwindcss": "^4.3.5",
@@ -137,7 +148,13 @@
   },
   "peerDependencies": {
     "@babel/runtime": ">= 7",
-    "ember-source": ">= 4.12.0"
+    "ember-source": ">= 4.12.0",
+    "ember-template-lint": ">= 6"
+  },
+  "peerDependenciesMeta": {
+    "ember-template-lint": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">= 10.*"

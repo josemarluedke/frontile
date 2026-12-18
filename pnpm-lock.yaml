@@ -546,6 +546,12 @@ importers:
       ember-source:
         specifier: ^7.4.0
         version: 7.4.0(@glimmer/component@2.2.1)
+      ember-template-lint:
+        specifier: ^7.9.4
+        version: 7.9.4
+      glimmer-docgen-typescript:
+        specifier: ^0.4.0
+        version: 0.4.0
       rollup:
         specifier: ^4.68.3
         version: 4.68.3
