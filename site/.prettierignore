@@ -3,6 +3,7 @@
 
 # compiled output
 /dist/
+/dist-design-system/
 
 # misc
 /coverage/
