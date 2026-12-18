@@ -11,12 +11,18 @@ function drawerSizes(
 
     // `min()` keeps the size within the viewport. A media query cannot be used
     // here: `var()` is not allowed in a media query condition.
+    //
+    // Bottom/top drawers have their own scale (`--drawer-vertical-*`), a share
+    // of the screen height: the side-panel widths (up to 80rem) are taller
+    // than any phone, so on one `lg`, `xl` and `full` would all look alike.
+    // `svh` is the height with mobile browser toolbars shown, so the cap
+    // doesn't push the drawer under them.
     addComponents({
       [`.drawer--vertical-${key}`]: {
         maxHeight:
           key === 'full'
             ? `calc(${sizeVar} - 1rem)`
-            : `min(${sizeVar}, calc(100vh - ${margin}))`
+            : `min(var(--drawer-vertical-${key}), calc(100svh - ${margin}))`
       }
     });
 

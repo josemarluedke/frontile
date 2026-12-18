@@ -133,6 +133,16 @@ The dialog opens with a short scale-and-rise and honors `prefers-reduced-motion`
 the fade but dropping the movement. An unmodified shortcut such as `/` is ignored while the
 user is typing in a field, so it still types a slash in a text input.
 
+## Layout
+
+The dialog is 560px wide and sits a fixed 72px below the top of the screen, with 24px left
+free on the sides and bottom so it still fits a narrow tablet. The search field runs flush
+across the top with a divider under it, and the footer runs flush along the bottom.
+
+Below the `sm` breakpoint the palette is the whole screen. The footer is hidden, the field
+gets a plain **Cancel** button that calls `@onClose`, and the list takes the height that is
+left. While there is text in the field, a clear button empties it and keeps focus in the field.
+
 ## Anatomy
 
 `Command` yields the palette's parts plus its current state, so you compose the layout rather
@@ -394,6 +404,39 @@ const commands = [
 </template>
 ```
 
+Trailing text, such as a current-location marker or an address, goes in `:end` on an element
+with `data-part="trailing"`. It is set in a quieter, smaller type and never takes more than
+45% of the row, truncating when it is longer.
+
+```gts preview
+import { Command } from 'frontile';
+import { UserIcon, StarIcon } from 'site/components/icons';
+
+const locations = [
+  { key: 'home', label: 'Home', trailing: 'Current location', Icon: UserIcon },
+  { key: 'cabin', label: 'Cabin', trailing: '12 Pikeview Rd', Icon: StarIcon }
+];
+
+<template>
+  <div class='demo-stack'>
+    <Command @items={{locations}} @isBordered={{true}} as |c|>
+      <c.Input @placeholder='Search locations…' />
+      <c.List>
+        <:item as |ctx|>
+          <ctx.Item @key={{ctx.key}}>
+            <:start><ctx.item.Icon /></:start>
+            <:default>{{ctx.label}}</:default>
+            <:end>
+              <span data-part='trailing'>{{ctx.item.trailing}}</span>
+            </:end>
+          </ctx.Item>
+        </:item>
+      </c.List>
+    </Command>
+  </div>
+</template>
+```
+
 ## Footer
 
 `c.Footer` renders the palette's keyboard hints. Give it a block to say something else — it
@@ -519,7 +562,9 @@ export default class AddressSwitcher extends Component {
         @size='xl'
         @class='p-0'
         @disableFocusTrap={{false}}
-        @focusTrapOptions={{hash initialFocus='#address-switcher [role=combobox]'}}
+        @focusTrapOptions={{hash
+          initialFocus='#address-switcher [role=combobox]'
+        }}
       >
         <div class='flex items-baseline justify-between px-4 pt-4 pb-2'>
           <h2 class='font-semibold'>Your addresses</h2>
@@ -809,6 +854,8 @@ Provided for you:
   render as `role="group"` labelled by their heading, with the intervening list marked
   `role="none"` so the `listbox` → `option` ownership chain stays intact.
 - Disabled rows (via `@disabledKeys`) get `aria-disabled` and cannot be selected.
+- A "Clear search" button while the field has text, and, in `CommandDialog` below `sm`, a
+  "Cancel" button that closes it.
 - The dialog traps focus, focuses the input on open, and restores focus on close.
 
 What you must supply:

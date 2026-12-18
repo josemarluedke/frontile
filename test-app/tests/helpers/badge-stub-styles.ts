@@ -1,4 +1,4 @@
-import type { useStyles } from '@frontile/theme';
+import type { CustomStyles } from '@frontile/theme';
 import { tv } from 'tailwind-variants';
 
 /**
@@ -9,7 +9,7 @@ import { tv } from 'tailwind-variants';
  * file that asserts against these stubs must register them itself rather than
  * rely on another file having been loaded in the same run.
  */
-export const badgeStubStyles: ReturnType<typeof useStyles>['badge'] = tv({
+export const badgeStubStyles: NonNullable<CustomStyles['badge']> = tv({
   slots: {
     base: ['badge'],
     value: ['badge-value'],
@@ -19,6 +19,7 @@ export const badgeStubStyles: ReturnType<typeof useStyles>['badge'] = tv({
   },
   variants: {
     variant: {
+      solid: 'badge-solid',
       soft: 'badge-soft',
       outline: 'badge-outline'
     },
@@ -28,6 +29,7 @@ export const badgeStubStyles: ReturnType<typeof useStyles>['badge'] = tv({
       secondary: 'badge-secondary',
       tertiary: 'badge-tertiary',
       success: 'badge-success',
+      warning: 'badge-warning',
       danger: 'badge-danger'
     },
     size: {
@@ -43,6 +45,6 @@ export const badgeStubStyles: ReturnType<typeof useStyles>['badge'] = tv({
   defaultVariants: {
     size: 'xs',
     color: 'neutral',
-    variant: 'soft'
+    variant: 'solid'
   }
-}) as never;
+});

@@ -1,6 +1,6 @@
 {
   "name": "frontile",
-  "version": "0.18.12",
+  "version": "0.18.19",
   "description": "Component Library for Ember Octane apps",
   "keywords": [
     "ember-addon",
@@ -153,6 +153,7 @@
     "type": "addon",
     "main": "addon-main.js",
     "app-js": {
+      "./services/frontile-layout-regions.js": "./dist/_app_/services/frontile-layout-regions.js",
       "./services/notifications.js": "./dist/_app_/services/notifications.js"
     }
   },

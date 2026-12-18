@@ -87,7 +87,9 @@ export interface DrawerArgs extends Pick<
   placement?: DrawerVariants['placement'];
 
   /**
-   * The Drawer size.
+   * The Drawer size. Left/right drawers use fixed widths
+   * (`--drawer-*`); top/bottom drawers use a share of the screen height
+   * (`--drawer-vertical-*`), so every size stays distinct on a phone.
    *
    * @defaultValue 'md'
    */

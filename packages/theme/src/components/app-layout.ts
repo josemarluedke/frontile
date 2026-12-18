@@ -343,11 +343,28 @@ const appLayout = tv({
     // Literal `lg:block` here, not tied to `breakpoint`: the aside is a
     // wide-viewport affordance regardless of where the sidebar collapses.
     // Below `lg` the same block renders in a Drawer instead (`mobileAside`).
-    aside:
-      'col-start-3 row-start-2 hidden w-72 shrink-0 overflow-y-auto p-4 font-body text-body-sm lg:block',
+    // Its `data-state` drives the motion (`Aside` keeps it mounted until the
+    // exit ends); `data-animated=false` and reduced motion turn it off.
+    aside: [
+      'col-start-3 row-start-2 hidden w-72 shrink-0 overflow-y-auto overflow-x-clip p-4 font-body text-body-sm lg:block',
+      'data-[animated=true]:data-[state=open]:animate-[frontile-aside-in_200ms_ease-out]',
+      'data-[animated=true]:data-[state=closed]:animate-[frontile-aside-out_200ms_ease-in_forwards]',
+      'motion-reduce:animate-none'
+    ],
     // The aside's `aside` element inside the drawer: as tall as the drawer.
-    mobileAside: 'min-h-0 flex-1 overflow-y-auto p-4 font-body text-body-sm',
+    // A flex column, so a single child that is itself a column (header,
+    // scrolling body, footer) can take the aside's height with
+    // `min-h-0 flex-1`. A percentage height would not resolve here: the sheet
+    // is content-sized.
+    mobileAside:
+      'flex min-h-0 flex-1 flex-col overflow-y-auto p-4 font-body text-body-sm',
+    // Added to the aside's bottom `Drawer` when no size is passed, so the sheet
+    // is as tall as its content (up to the drawer's `full` cap) instead of
+    // filling the cap. Overrides the drawer's `h-full`.
+    mobileSheet: 'h-auto',
     asideToggle: iconButton,
+    // A `layout.Region`: its children lay out as children of its parent.
+    region: 'contents',
 
     skipLink: [
       ...focusVisibleRing,

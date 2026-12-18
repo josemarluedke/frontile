@@ -147,18 +147,34 @@ function unlockBodyScroll(): void {
   }
 }
 
-function hasWormholeOrAlertParentElement(el: HTMLElement) {
-  let parent = el.parentElement;
-  while (parent) {
-    if (
-      parent.id === 'ember-basic-dropdown-wormhole' ||
-      parent.role === 'alert'
-    ) {
-      return true;
-    }
-    parent = parent.parentElement;
-  }
-  return false;
+/**
+ * Layers that sit above every overlay but are not part of the page behind
+ * it, so a press in them is not an outside click: ember-basic-dropdown's
+ * wormhole, an alert, and the notifications container.
+ *
+ * Notifications used to be covered only by `[role="alert"]`. Since the
+ * notification card redesign, only the warning and danger statuses render as
+ * alerts; the rest are `role="status"`, so closing an ordinary toast, or
+ * pressing its action, closed the Drawer or Modal under it. Matching the
+ * container covers every status and doesn't depend on ARIA roles.
+ */
+const NON_OUTSIDE_LAYERS = [
+  '#ember-basic-dropdown-wormhole',
+  '[role="alert"]',
+  '[data-component="notifications-container"]'
+].join(', ');
+
+function isWithinNonOutsideLayer(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element && target.closest(NON_OUTSIDE_LAYERS) !== null
+  );
+}
+
+function isWithinNotifications(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    target.closest('[data-component="notifications-container"]') !== null
+  );
 }
 
 interface Args extends Pick<
@@ -216,7 +232,8 @@ interface Args extends Pick<
   /**
    * Focus trap options
    *
-   * @defaultValue { clickOutsideDeactivates: true, allowOutsideClick: true }
+   * @defaultValue { clickOutsideDeactivates: true, allowOutsideClick: true },
+   * except that a press in a notification does not deactivate the trap
    */
   focusTrapOptions?: FocusTrapOptions;
 
@@ -385,7 +402,7 @@ class Overlay extends Component<OverlaySignature> {
       event.target === this.contentElement &&
       this.mouseDownContentElement == this.contentElement &&
       !isWithinNestedPortal(this.contentElement, event.target) &&
-      !hasWormholeOrAlertParentElement(event.target as HTMLElement)
+      !isWithinNonOutsideLayer(event.target)
     ) {
       this.handleClose();
     }
@@ -397,7 +414,7 @@ class Overlay extends Component<OverlaySignature> {
       this.args.closeOnOutsideClick !== false &&
       this.contentElement &&
       !isWithinNestedPortal(this.contentElement, e.target) &&
-      !hasWormholeOrAlertParentElement(e.target as HTMLElement)
+      !isWithinNonOutsideLayer(e.target)
     ) {
       this.handleClose();
       e.preventDefault();
@@ -530,7 +547,13 @@ class Overlay extends Component<OverlaySignature> {
    */
   get focusTrapOptions(): FocusTrapOptions {
     return {
-      clickOutsideDeactivates: true,
+      // A press in a toast doesn't close the overlay, so it mustn't drop the
+      // trap either, which would send the focus back behind the overlay.
+      // `allowOutsideClick` still lets the press through. Only toasts: a
+      // field in the dropdown wormhole has to take the focus, and an active
+      // trap would pull it back.
+      clickOutsideDeactivates: (event: MouseEvent | TouchEvent) =>
+        !isWithinNotifications(event.target),
       allowOutsideClick: true,
       ...this.args.focusTrapOptions
     };

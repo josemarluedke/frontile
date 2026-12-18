@@ -391,6 +391,14 @@ interface MenuArgs
       | 'transition'
     > {
   /**
+   * The width of the menu's popover, named as on `Select` and `Autocomplete`.
+   * `auto` fits the menu to its items.
+   *
+   * @defaultValue 'md'
+   */
+  popoverSize?: ContentSignature['Args']['size'];
+
+  /**
    * @internal
    */
   closeOnItemSelect?: boolean;
@@ -699,6 +707,7 @@ class Menu extends Component<MenuSignature> {
       @closeOnEscapeKey={{@closeOnEscapeKey}}
       @backdropTransition={{@backdropTransition}}
       @transition={{@transition}}
+      @size={{@popoverSize}}
     >
       <Listbox
         {{on "keydown" this.handleArrowKeys}}
@@ -719,6 +728,7 @@ class Menu extends Component<MenuSignature> {
         }}
         @type="menu"
         @autoActivateMode={{this.autoActivateMode}}
+        @class={{@class}}
         id={{@menuId}}
         ...attributes
         as |l|
