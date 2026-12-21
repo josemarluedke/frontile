@@ -94,7 +94,7 @@ registerCustomStyles({
   button: tv({
     base: 'rounded px-4 py-2 font-semibold transition-all',
     variants: {
-      intent: {
+      color: {
         primary: 'bg-blue-500 text-white hover:bg-blue-600',
         secondary: 'bg-gray-500 text-white hover:bg-gray-600'
       },
@@ -104,7 +104,7 @@ registerCustomStyles({
       }
     },
     defaultVariants: {
-      intent: 'primary',
+      color: 'primary',
       size: 'lg'
     }
   })

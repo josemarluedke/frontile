@@ -34,11 +34,11 @@ one and gives readers two conflicting sources.
 ```ts
 export interface ButtonArgs {
   /**
-   * The button appearance
+   * The button variant. …
    *
-   * @defaultValue 'default'
+   * @defaultValue 'solid'
    */
-  appearance?: 'default' | 'soft' | 'outlined' | 'minimal' | 'tonal' | 'custom';
+  variant?: 'solid' | 'soft' | 'subtle' | 'outline' | 'ghost' | 'plain' | 'custom' | …;
 }
 ```
 
@@ -76,7 +76,7 @@ frontmatter (imports: Signature)
 # ComponentName            ← one sentence on what it's for
 ## Import
 ## Usage                   ← the simplest thing that works
-## <Feature sections>      ← one per axis: appearances, intents, sizes, states…
+## <Feature sections>      ← one per axis: variants, colors, sizes, states…
 ## Accessibility           ← required
 ## API                     ← <Signature @component="X" />
 ```
@@ -264,8 +264,8 @@ Say which check you ran; don't let the proxy pass for the build.
 ## Repo facts
 
 - Component source and docs live **only** in `packages/frontile/src/components/<category>/`.
-  The `buttons/`, `forms/`, `collections/` packages are deprecation wrappers — never add
-  docs there.
+  The old per-feature `@frontile/*` packages were removed in v0.19.0, so there is nowhere
+  else for component docs to go.
 - Everything imports from one package: `import { Button } from 'frontile';`
 - Docfy also sources the repo-root `docs/` (theming, migrations, accessibility). API changes
   with migration impact belong in `docs/migrations/` too.

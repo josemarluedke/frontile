@@ -741,8 +741,7 @@ export default class IndexPage extends Component {
             @eyebrow="Every component"
             @title="Grouped by the job"
           >
-            Everything Frontile documents today, with the deprecated legacy
-            packages left out. Every name is a link.
+            Everything Frontile documents today. Every name is a link.
           </SectionIntro>
 
           <div

@@ -219,7 +219,7 @@ These variables are used by specific Frontile components and should be defined i
 
 ## Color Variables
 
-**Important:** Color variables should be customized using JavaScript configuration, not CSS variables directly. See [Color Customization](customization.md#colors) for details.
+**Important:** Color variables should be customized using JavaScript configuration, not CSS variables directly. See [Color Customization](customization.md#customizing-colors) for details.
 
 Frontile's semantic colors use a system that automatically calculates:
 - Light and dark theme variations
