@@ -114,7 +114,7 @@ importers:
         version: 4.4.0
       ember-auto-import:
         specifier: ^2.13.2
-        version: 2.13.2(@glint/template@1.11.2)(webpack@5.110.3(postcss@8.5.35))
+        version: 2.13.2(@glint/template@1.11.2)(webpack@5.110.3)
       ember-click-outside:
         specifier: ^6.1.1
         version: 6.1.1(@babel/core@7.29.7)
@@ -358,8 +358,8 @@ importers:
         specifier: ^1.20.6
         version: 1.21.4(@babel/core@7.29.7)(@glint/template@1.11.2)
       '@embroider/router':
-        specifier: 3.0.6
-        version: 3.0.6(@embroider/core@4.6.11(@glint/template@1.11.2))
+        specifier: 4.1.0
+        version: 4.1.0(@embroider/core@4.6.11(@glint/template@1.11.2))
       '@embroider/vite':
         specifier: ^1.8.6
         version: 1.8.6(@babel/core@7.29.7)(@embroider/core@4.6.11(@glint/template@1.11.2))(@glint/template@1.11.2)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -2034,8 +2034,8 @@ packages:
     resolution: {integrity: sha512-WFsw8nQpHZiWGEDYpa/A79KEFfTisqteXbY+jg9eZiww1r1G+LZvsmdszDp86TkotUSCqrMbK/ewn0jR1CJmqg==}
     engines: {node: 12.* || 14.* || >= 16}
 
-  '@embroider/router@3.0.6':
-    resolution: {integrity: sha512-D+Us/ZwE1q1W7VHuq3tNDTavv9/uewh8IUFkMocve3X3rPYRiVzaw5G5wooX+409ng1W1ApLl7bxOwZHhYU9uQ==}
+  '@embroider/router@4.1.0':
+    resolution: {integrity: sha512-8clB8SNU8PCGv8rcCQbkelIlWa0BVjYY9jQnpTfN/HuLcm9qjAYZyUP4HP9I/s6EC/taAZGsFUiPjt9MjghGjQ==}
     peerDependencies:
       '@embroider/core': ^2.0.0||^3.0.0||^4.0.0-alpha.0
     peerDependenciesMeta:
@@ -11406,7 +11406,7 @@ snapshots:
       mem: 8.1.1
       resolve.exports: 2.0.4
 
-  '@embroider/router@3.0.6(@embroider/core@4.6.11(@glint/template@1.11.2))':
+  '@embroider/router@4.1.0(@embroider/core@4.6.11(@glint/template@1.11.2))':
     dependencies:
       '@ember/test-waiters': 4.1.2
       '@embroider/addon-shim': 1.11.0
