@@ -41,8 +41,9 @@ Calendar provides four optional named blocks for replacing or extending its rend
 | `<:day>`     | Replaces the contents of each day button.                             |
 | `<:footer>`  | Adds content below the month grid, such as presets or selection help. |
 
-The default rendering is available when a block is omitted. See [Custom rendering](#custom-rendering)
-for the values yielded to each block.
+The default rendering is available when a block is omitted. See [Custom weekday labels](#custom-weekday-labels),
+[Custom day content](#custom-day-content) and [Custom header](#custom-header) for the
+values yielded to each block.
 
 ## Controlled
 
@@ -200,7 +201,7 @@ const today = new Date();
 ## Custom weekday labels
 
 The `<:weekday>` block replaces the column headers, receiving `short`, `long`, `narrow`, and
-the weekday `index`. Pairing the narrow label with a [Tooltip](../overlays/tooltip.md)
+the weekday `index`. Pairing the narrow label with a [Tooltip](../../overlays/tooltip.md)
 carrying the long one keeps the columns tight without losing the full weekday name.
 
 ```gts preview

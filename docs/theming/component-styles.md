@@ -101,9 +101,6 @@ familiar but the attribute name differs — those use `data-slot`, Frontile uses
 `data-part`. In Ember, "slot" already means a named block (`{{yield to="title"}}`),
 which is a different thing from a styleable piece of the DOM.
 
-`@frontile/forms-legacy` predates this convention and does not carry these
-attributes.
-
 ## Customizing Styles
 
 ### Setting Up Global Customization
@@ -186,16 +183,16 @@ registerCustomStyles({
     base: ['font-header text-xl'],
     variants: {
       ...components.button.variants,
-      appearance: {
-        ...components.button.variants.appearance,
-        default: 'shadow-elevation-2'
+      variant: {
+        ...components.button.variants.variant,
+        solid: 'shadow-elevation-2'
       }
     },
     compoundVariants: [
       ...components.button.compoundVariants,
       {
-        appearance: 'default',
-        intent: 'default',
+        variant: 'solid',
+        color: 'neutral',
         class: 'bg-black text-white hover:bg-black/80 dark:bg-white dark:text-black dark:hover:bg-white/80'
       }
     ]
@@ -207,7 +204,7 @@ In this example:
 
 - The `modal` component is customized globally, including changes to the header, body, and footer slots, and additional size variants.
 - The `drawer` component is updated with new styles for the header and footer slots, as well as size variants.
-- The `button` component's base styles and compound variants are customized, adding new default appearances.
+- The `button` component's base styles and compound variants are customized, adding a shadow to the `solid` variant and new colors for solid neutral buttons.
 
 Use global customization when you want consistency across your entire application for a particular component.
 

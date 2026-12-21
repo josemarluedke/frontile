@@ -14,25 +14,28 @@ copy kept here would go stale on the next release.
 
 ## Get the facts before writing the code
 
-Look arguments up rather than recalling them. Some of Frontile's older spellings still
-resolve, so a wrong guess produces code that runs and is wrong instead of failing. In this
-order:
+Look arguments up rather than recalling them. A wrong guess does not always fail: on 0.18.x
+an old spelling still works and only logs a deprecation warning, and from 0.19 a production
+build silently ignores it. In this order:
 
 **1. `node_modules/frontile/declarations/**/*.d.ts` — prefer this.**
 Authoritative for arguments, types, defaults, and deprecations. Version-exact by
 construction, and no network. `frontile` publishes `declarations/`, and Glint needs it, so
-every consuming app already has it. The JSDoc is complete: `@defaultValue` for defaults and
-`@deprecated` carrying the migration instruction:
+every consuming app already has it. The JSDoc is complete, with `@defaultValue` for
+defaults:
 
 ```ts
 /**
- * @deprecated Use `variant`. `default` is now `solid`, `outlined` is
- * `outline`, and `minimal` is `plain`.
+ * The button variant. …
+ *
+ * @defaultValue 'solid'
  */
-appearance?: 'default' | 'soft' | 'outlined' | 'minimal' | 'tonal' | 'custom';
+variant?: 'solid' | 'soft' | 'subtle' | 'outline' | 'ghost' | 'plain' | 'custom' | …;
 ```
 
-An argument whose JSDoc starts with `@deprecated` must not be used in new code.
+On 0.18.x, an argument on its way out carries a `@deprecated` tag naming its replacement;
+never use one in new code. From 0.19 the removed arguments are gone from the declarations,
+so Glint rejects them as unknown.
 
 Two more files ship beside the declarations, version-exact for the same reason:
 
@@ -78,20 +81,21 @@ Detail for each is in the reference files below.
    stylesheet, every Frontile class is purged and components render unstyled with no error
    anywhere. If components look unstyled, check this before anything else.
 4. **`@color` and `@variant` are the current styling arguments.** The pre-0.18 `@intent` and
-   `@appearance` still resolve, so older examples and nearby call sites are not evidence that
+   `@appearance` only warn on 0.18.x, and from 0.19 fail a development assertion but are
+   silently ignored in production. Older examples and nearby call sites are not evidence that
    a spelling is current. See `references/api-naming.md` when upgrading or when one appears.
 
 ## References
 
 Load only what the task needs.
 
-| Task                                                   | Read                                                 |
-| ------------------------------------------------------ | ---------------------------------------------------- |
-| Writing or editing any `.gts` that renders Frontile    | `references/gts-conventions.md`                      |
-| Setting or changing colors, variants, or styling       | `references/colors.md`                               |
-| Seeing `@intent`/`@appearance`, or upgrading from 0.17 | `references/api-naming.md`                           |
-| Choosing between similar components                    | `references/component-selection.md`                  |
-| A component's exact arguments                          | The declarations, tier 1 above, not a reference file |
+| Task                                                 | Read                                                 |
+| ---------------------------------------------------- | ---------------------------------------------------- |
+| Writing or editing any `.gts` that renders Frontile  | `references/gts-conventions.md`                      |
+| Setting or changing colors, variants, or styling     | `references/colors.md`                               |
+| Seeing `@intent`/`@appearance`, or upgrading to 0.19 | `references/api-naming.md`                           |
+| Choosing between similar components                  | `references/component-selection.md`                  |
+| A component's exact arguments                        | The declarations, tier 1 above, not a reference file |
 
 ## Before you finish (required)
 
