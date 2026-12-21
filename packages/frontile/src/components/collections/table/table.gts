@@ -662,7 +662,7 @@ class Table<
       {{/if}}
 
       <SimpleTable
-        @classes={{this.args.classes}}
+        @classes={{@classes}}
         @size={{@size}}
         @layout={{@layout}}
         @isStriped={{@isStriped}}

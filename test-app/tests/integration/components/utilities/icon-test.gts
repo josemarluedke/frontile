@@ -3,6 +3,9 @@ import { setupRenderingTest } from 'ember-qunit';
 import { render } from '@ember/test-helpers';
 import { hash } from '@ember/helper';
 import { Icon } from 'frontile';
+import type { IconSignature } from 'frontile/components/utilities/icon';
+
+type IconColor = NonNullable<IconSignature['Args']['color']>;
 
 const Mark = <template>
   <svg viewBox="0 0 24 24" data-test-svg><path d="M0 0h24v24H0z" /></svg>
@@ -321,7 +324,7 @@ module('Integration | Component | @frontile/utilities/Icon', function (hooks) {
     // unreadable still fails here.
     const BLACK = 'oklch(0 0 0)';
     const WHITE = 'oklch(1 0 0)';
-    const SOLID_INK_LIGHT: Record<string, string> = {
+    const SOLID_INK_LIGHT: Record<IconColor, string> = {
       primary: WHITE,
       neutral: WHITE,
       secondary: BLACK,
@@ -331,7 +334,10 @@ module('Integration | Component | @frontile/utilities/Icon', function (hooks) {
       danger: WHITE
     };
 
-    for (const [role, light] of Object.entries(SOLID_INK_LIGHT)) {
+    for (const [role, light] of Object.entries(SOLID_INK_LIGHT) as [
+      IconColor,
+      string
+    ][]) {
       test(`solid ${role}: ink is ${light === WHITE ? 'white' : 'black'} in light and black in dark`, async function (assert) {
         await render(
           <template>
@@ -350,7 +356,7 @@ module('Integration | Component | @frontile/utilities/Icon', function (hooks) {
       });
     }
 
-    for (const role of Object.keys(SOLID_INK_LIGHT)) {
+    for (const role of Object.keys(SOLID_INK_LIGHT) as IconColor[]) {
       test(`soft ${role}: ink is black in light and white in dark`, async function (assert) {
         await render(
           <template>
@@ -415,7 +421,7 @@ module('Integration | Component | @frontile/utilities/Icon', function (hooks) {
       assert.strictEqual(dark.color, WHITE, 'dark icon');
     });
 
-    for (const variant of ['outline', 'plain']) {
+    for (const variant of ['outline', 'plain'] as const) {
       test(`inverse neutral ${variant}: the icon is white in light and black in dark`, async function (assert) {
         await render(
           <template>
@@ -486,7 +492,7 @@ module('Integration | Component | @frontile/utilities/Icon', function (hooks) {
       assert.strictEqual(icon.color, ref.color, 'icon color');
     });
 
-    for (const variant of ['outline', 'plain']) {
+    for (const variant of ['outline', 'plain'] as const) {
       test(`neutral ${variant} takes on-neutral, as in the artifact`, async function (assert) {
         await render(
           <template>
@@ -528,7 +534,13 @@ module('Integration | Component | @frontile/utilities/Icon', function (hooks) {
       );
     });
 
-    for (const variant of ['solid', 'soft', 'subtle', 'outline', 'plain']) {
+    for (const variant of [
+      'solid',
+      'soft',
+      'subtle',
+      'outline',
+      'plain'
+    ] as const) {
       test(`${variant}: the icon color inverts too`, async function (assert) {
         await render(
           <template>
@@ -636,7 +648,13 @@ module('Integration | Component | @frontile/utilities/Icon', function (hooks) {
     for (const [size, , , glyph] of SIZES.filter(([s]) =>
       ['2xs', 'xl'].includes(s)
     )) {
-      for (const variant of ['plain', 'outline', 'soft', 'subtle', 'solid']) {
+      for (const variant of [
+        'plain',
+        'outline',
+        'soft',
+        'subtle',
+        'solid'
+      ] as const) {
         test(`@size=${size} sizes the glyph at ${glyph}px, @variant=${variant}`, async function (assert) {
           await render(
             <template>

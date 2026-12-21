@@ -145,7 +145,11 @@ module('Unit | Collections | menu-context', function () {
     const first: MenuContext = buildRoot({ subs });
     const second: MenuContext = buildRoot({ subs });
 
-    first.registerSub('x', { open: noop, close: noop });
+    first.registerSub('x', {
+      open: noop,
+      close: noop,
+      isPointSafe: () => false
+    });
 
     assert.true(
       second.subs.has('x'),

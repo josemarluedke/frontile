@@ -206,7 +206,6 @@ class FormControl extends Component<FormControlSignature> {
             announce=false
           )
         )
-        to="default"
       }}
 
       {{#if this.showErrorFeedback}}

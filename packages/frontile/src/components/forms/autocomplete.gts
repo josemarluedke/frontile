@@ -789,7 +789,7 @@ class Autocomplete<T = unknown> extends Component<AutocompleteSignature<T>> {
               </:item>
               <:default as |l|>
                 {{! @glint-expect-error: the signature of the native select is not the same as the listbox}}
-                {{yield l to="default"}}
+                {{yield l}}
               </:default>
             </NativeSelect>
           </VisuallyHidden>
@@ -919,7 +919,7 @@ class Autocomplete<T = unknown> extends Component<AutocompleteSignature<T>> {
                 {{/if}}
               </:item>
               <:default as |l|>
-                {{yield l to="default"}}
+                {{yield l}}
               </:default>
             </Listbox>
             {{#if

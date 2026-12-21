@@ -1,7 +1,11 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render, rerender, settled, find } from '@ember/test-helpers';
-import { getPendingWaiterState, getWaiters } from '@ember/test-waiters';
+import {
+  getPendingWaiterState,
+  getWaiters,
+  type TestWaiter
+} from '@ember/test-waiters';
 import { Collapsible } from 'frontile';
 import { cell } from 'ember-resources';
 import { schedule } from '@ember/runloop';
@@ -9,8 +13,11 @@ import { setPrefersReducedMotion } from 'frontile/test-support';
 
 const WAITER_NAME = 'frontile:collapsible';
 
-function collapsibleWaiter() {
-  const waiter = getWaiters().find((w) => w.name === WAITER_NAME);
+// `getWaiters()` is typed as the base `Waiter`, but the collapsible's waiter
+// comes from `buildWaiter`, so it is a `TestWaiter` (with `endAsync`/`reset`).
+function collapsibleWaiter(): TestWaiter {
+  const waiter = getWaiters().find((w) => w.name === WAITER_NAME) as
+    TestWaiter | undefined;
 
   if (!waiter) {
     throw new Error(`Could not find the '${WAITER_NAME}' test waiter`);

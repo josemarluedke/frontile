@@ -15,7 +15,9 @@ export async function keyboardFocus(target: string | Element): Promise<void> {
   const element =
     typeof target === 'string' ? (find(target) as Element) : target;
   const matches = element.matches.bind(element);
-  element.matches = (selector: string) =>
-    selector === ':focus-visible' || matches(selector);
+  // `Element.matches` is overloaded with tag-name type guards; the override
+  // only needs the plain `(selectors: string) => boolean` behaviour.
+  element.matches = ((selector: string) =>
+    selector === ':focus-visible' || matches(selector)) as Element['matches'];
   await focus(element);
 }

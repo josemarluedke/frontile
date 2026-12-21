@@ -12,6 +12,7 @@ import {
 import { registerCustomStyles, useStyles } from '@frontile/theme';
 import { tv } from 'tailwind-variants';
 import { Drawer } from 'frontile/overlays';
+import type { DrawerArgs } from 'frontile/components/overlays/drawer';
 import { cell } from 'ember-resources';
 import {
   captureFrontileWarnings,
@@ -146,8 +147,8 @@ module('Integration | Component | @frontile/overlays/Drawer', function (hooks) {
     const isOpen = cell(true);
     const onClose = () => {};
     const onOpen = () => {};
-    const size = cell<string | undefined>(undefined);
-    const placement = cell<string | undefined>(undefined);
+    const size = cell<DrawerArgs['size']>(undefined);
+    const placement = cell<DrawerArgs['placement']>(undefined);
     const allowClosing = cell<boolean | undefined>(undefined);
     const renderInPlace = cell<boolean | undefined>(undefined);
     const closeOnOutsideClick = cell<boolean | undefined>(undefined);
@@ -226,8 +227,8 @@ module('Integration | Component | @frontile/overlays/Drawer', function (hooks) {
 
   test('it adds modifier class for size', async function (assert) {
     const isOpen = cell(true);
-    const size = cell<string | undefined>(undefined);
-    const placement = cell<string | undefined>(undefined);
+    const size = cell<DrawerArgs['size']>(undefined);
+    const placement = cell<DrawerArgs['placement']>(undefined);
 
     await render(
       <template>
@@ -279,7 +280,7 @@ module('Integration | Component | @frontile/overlays/Drawer', function (hooks) {
 
   test('it adds modifier class for placement', async function (assert) {
     const isOpen = cell(true);
-    const placement = cell<string | undefined>(undefined);
+    const placement = cell<DrawerArgs['placement']>(undefined);
 
     await render(
       <template>
@@ -931,7 +932,7 @@ module('Integration | Component | @frontile/overlays/Drawer', function (hooks) {
 
   test('it applies variant classes', async function (assert) {
     const isOpen = cell(true);
-    const variant = cell<string | undefined>(undefined);
+    const variant = cell<DrawerArgs['variant']>(undefined);
 
     await render(
       <template>
@@ -998,7 +999,7 @@ module('Integration | Component | @frontile/overlays/Drawer', function (hooks) {
 
   test('it renders the drag handle per placement and @allowDragToClose', async function (assert) {
     const isOpen = cell(true);
-    const placement = cell<string | undefined>(undefined);
+    const placement = cell<DrawerArgs['placement']>(undefined);
     const allowDragToClose = cell<boolean | undefined>(undefined);
     const allowClosing = cell<boolean | undefined>(undefined);
 

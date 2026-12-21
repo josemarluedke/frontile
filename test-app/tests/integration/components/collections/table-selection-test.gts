@@ -1,6 +1,8 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render, click, focus, triggerKeyEvent } from '@ember/test-helpers';
+import type { RenderingTestContext } from '@ember/test-helpers';
+import type Owner from '@ember/owner';
 import { on } from '@ember/modifier';
 import { Table, type ColumnConfig } from 'frontile';
 import Component from '@glimmer/component';
@@ -27,7 +29,7 @@ interface TestHelperSignature {
 class TestHelper extends Component<TestHelperSignature> {
   @tracked selectedKeys: Set<string>;
 
-  constructor(owner: unknown, args: TestHelperSignature['Args']) {
+  constructor(owner: Owner, args: TestHelperSignature['Args']) {
     super(owner, args);
     this.selectedKeys = args.initialKeys || new Set<string>();
   }
@@ -92,7 +94,7 @@ module(
         .exists();
     });
 
-    test('it handles single row selection via checkbox', async function (assert) {
+    test('it handles single row selection via checkbox', async function (this: RenderingTestContext, assert) {
       const columns = [
         { key: 'id', name: 'ID' },
         { key: 'name', name: 'Name' }
@@ -140,7 +142,7 @@ module(
       assert.true(row2Checkbox?.checked, 'Second row checkbox is checked');
     });
 
-    test('it handles select all checkbox - none to all', async function (assert) {
+    test('it handles select all checkbox - none to all', async function (this: RenderingTestContext, assert) {
       const columns = [
         { key: 'id', name: 'ID' },
         { key: 'name', name: 'Name' }
@@ -210,7 +212,7 @@ module(
       );
     });
 
-    test('it handles select all checkbox - all to none', async function (assert) {
+    test('it handles select all checkbox - all to none', async function (this: RenderingTestContext, assert) {
       const columns = [
         { key: 'id', name: 'ID' },
         { key: 'name', name: 'Name' }
@@ -284,7 +286,7 @@ module(
       );
     });
 
-    test('it handles select all checkbox - indeterminate to all', async function (assert) {
+    test('it handles select all checkbox - indeterminate to all', async function (this: RenderingTestContext, assert) {
       const columns = [
         { key: 'id', name: 'ID' },
         { key: 'name', name: 'Name' }
@@ -358,7 +360,7 @@ module(
       );
     });
 
-    test('it handles select all with disabled rows', async function (assert) {
+    test('it handles select all with disabled rows', async function (this: RenderingTestContext, assert) {
       const columns = [
         { key: 'id', name: 'ID' },
         { key: 'name', name: 'Name' }
@@ -555,7 +557,7 @@ module(
         .hasAttribute('data-selectable', 'true');
     });
 
-    test('it works in uncontrolled mode', async function (assert) {
+    test('it works in uncontrolled mode', async function (this: RenderingTestContext, assert) {
       const columns = [
         { key: 'id', name: 'ID' },
         { key: 'name', name: 'Name' }
@@ -616,7 +618,9 @@ module(
         { id: '2', name: 'Jane Smith', email: 'jane@example.com', role: 'user' }
       ];
 
-      let capturedKeys: Set<string> | null = null;
+      // Widened explicitly: assigned only inside the callback, so control
+      // flow would otherwise narrow it to `null` for the assertions below.
+      let capturedKeys = null as Set<string> | null;
       const handleChange = (keys: Set<string>) => {
         capturedKeys = keys;
       };
@@ -651,7 +655,7 @@ module(
       assert.strictEqual(capturedKeys?.size, 2, 'Two keys selected');
     });
 
-    test('it handles keyboard navigation with Space key', async function (assert) {
+    test('it handles keyboard navigation with Space key', async function (this: RenderingTestContext, assert) {
       const columns = [
         { key: 'id', name: 'ID' },
         { key: 'name', name: 'Name' }
@@ -701,7 +705,7 @@ module(
         );
     });
 
-    test('it handles keyboard navigation with Enter key', async function (assert) {
+    test('it handles keyboard navigation with Enter key', async function (this: RenderingTestContext, assert) {
       const columns = [
         { key: 'id', name: 'ID' },
         { key: 'name', name: 'Name' }
@@ -841,7 +845,7 @@ module(
       // The visual styling is tested through integration with the theme package
     });
 
-    test('it handles arrow key navigation between rows', async function (assert) {
+    test('it handles arrow key navigation between rows', async function (this: RenderingTestContext, assert) {
       const columns = [
         { key: 'id', name: 'ID' },
         { key: 'name', name: 'Name' }
@@ -925,7 +929,7 @@ module(
       );
     });
 
-    test('it does not hijack Enter or Space from a button inside a cell', async function (assert) {
+    test('it does not hijack Enter or Space from a button inside a cell', async function (this: RenderingTestContext, assert) {
       const columns = [
         { key: 'name', name: 'Name' },
         { key: 'email', name: 'Email' }
@@ -997,11 +1001,13 @@ module(
       assert.strictEqual(clicks, 1, "the button's own handler fires on click");
     });
 
-    test('it does not hijack arrow keys from an input inside a cell', async function (assert) {
+    test('it does not hijack arrow keys from an input inside a cell', async function (this: RenderingTestContext, assert) {
       const columns = [
         { key: 'name', name: 'Name' },
         { key: 'email', name: 'Email' }
       ] as const satisfies ColumnConfig<TestItem>[];
+      // Cell values are typed broadly; the name column holds strings.
+      const asString = (value: unknown) => value as string;
 
       const items: TestItem[] = [
         { id: '1', name: 'John Doe', email: 'john@example.com', role: 'admin' },
@@ -1026,7 +1032,7 @@ module(
             >
               <:cell as |c|>
                 <c.For @key="name">
-                  <input data-test-id="cell-input" value={{c.value}} />
+                  <input data-test-id="cell-input" value={{asString c.value}} />
                 </c.For>
                 <c.Default>{{c.value}}</c.Default>
               </:cell>
@@ -1063,7 +1069,7 @@ module(
       );
     });
 
-    test('it uses a roving tabindex so the table has a single tab stop', async function (assert) {
+    test('it uses a roving tabindex so the table has a single tab stop', async function (this: RenderingTestContext, assert) {
       const columns = [
         { key: 'id', name: 'ID' },
         { key: 'name', name: 'Name' }
@@ -1257,7 +1263,7 @@ module(
           'the table keeps exactly one tab stop for items shaped like rows'
         );
     });
-    test('keyboard selection uses the same key as the rendered row, for items shaped like rows', async function (assert) {
+    test('keyboard selection uses the same key as the rendered row, for items shaped like rows', async function (this: RenderingTestContext, assert) {
       // `getRowData`'s unwrap check is structural, so a plain item carrying
       // both `data` and `table` is unwrapped as though it were a row. Every
       // path that names a row has to agree on which key that produces, or
@@ -1317,7 +1323,7 @@ module(
       );
     });
 
-    test('select all selects every row for items shaped like rows', async function (assert) {
+    test('select all selects every row for items shaped like rows', async function (this: RenderingTestContext, assert) {
       interface PayloadItem {
         id: string;
         name: string;

@@ -34,6 +34,12 @@ function isPlaced(dialog: Element, side: 'top' | 'bottom'): boolean {
   );
 }
 
+// Tracked state for the hide-and-reappear test. Decorators are not allowed on a
+// class expression, so it lives at module scope.
+class HiddenItemsState {
+  @tracked hidden = false;
+}
+
 module(
   'Integration | Component | BottomNav More | frontile/layout',
   function (hooks) {
@@ -506,9 +512,7 @@ module(
     });
 
     test('the sheet stays closed after items hide and reappear', async function (assert) {
-      const state = new (class {
-        @tracked hidden = false;
-      })();
+      const state = new HiddenItemsState();
       await render(
         <template>
           <BottomNav as |bar|>

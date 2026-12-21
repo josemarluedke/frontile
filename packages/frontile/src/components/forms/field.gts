@@ -316,7 +316,6 @@ class Field<
           onBlur=this.handleBlur
         )
       )
-      to="default"
     }}
   </template>
 }

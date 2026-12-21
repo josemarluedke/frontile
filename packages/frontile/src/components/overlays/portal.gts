@@ -182,7 +182,14 @@ class Portal extends Component<PortalSignature> {
   };
 
   <template>
-    <script type="x/portal-marker" id={{this.id}}></script>
+    {{! An inert marker, not a script: the x/portal-marker type keeps the
+    browser from executing it, and a script element renders nothing and is
+    valid anywhere in the DOM, so the marker never affects layout. }}
+    <script
+      {{! template-lint-disable no-forbidden-elements }}
+      type="x/portal-marker"
+      id={{this.id}}
+    ></script>
 
     {{#let this.destinationElement as |destinationElement|}}
       <MaybeInElement

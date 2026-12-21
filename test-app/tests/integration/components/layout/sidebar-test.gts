@@ -131,7 +131,7 @@ module('Integration | Component | Sidebar | frontile/layout', function (hooks) {
       </template>
     );
 
-    const sidebar = find('[data-part="sidebar"]')!;
+    const sidebar = find('[data-part="sidebar"]') as HTMLElement;
     // The width transition would otherwise be measured mid-flight.
     sidebar.style.transition = 'none';
     const wide = sidebar.getBoundingClientRect().width;
@@ -427,7 +427,7 @@ module('Integration | Component | Sidebar | frontile/layout', function (hooks) {
       </template>
     );
 
-    const sidebar = find('[data-part="sidebar"]')!;
+    const sidebar = find('[data-part="sidebar"]') as HTMLElement;
     sidebar.style.transition = 'none';
     sidebar.parentElement!.style.height = '300px';
     const wide = sidebar.getBoundingClientRect();

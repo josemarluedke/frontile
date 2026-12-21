@@ -596,8 +596,9 @@ module(
 
       test('the picked time submits with the form', async function (assert) {
         const submitted = cell<Record<string, unknown> | null>(null);
-        const onSubmit = ({ data }: { data: Record<string, unknown> }) =>
-          (submitted.current = data);
+        const onSubmit = ({ data }: { data: Record<string, unknown> }) => {
+          submitted.current = data;
+        };
         const data = { starts: '2026-01-20T14:30' };
 
         await render(

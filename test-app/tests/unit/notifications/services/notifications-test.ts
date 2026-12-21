@@ -91,8 +91,8 @@ module(
       assert.equal(notification.transitionDuration, 0);
       assert.equal(notification.allowClosing, false);
       assert.equal(notification.customActions?.length, 1);
-      assert.equal(notification.customActions![0].label, 'Label');
-      assert.equal(typeof notification.customActions![0].onClick, 'function');
+      assert.equal(notification.customActions?.[0]?.label, 'Label');
+      assert.equal(typeof notification.customActions?.[0]?.onClick, 'function');
 
       assert.equal(service.notifications.length, 1);
     });
@@ -230,9 +230,15 @@ module(
       assert.deepEqual(removed, ['My Notification']);
     });
     test('the skipTimer config option preserves notifications', async function (assert) {
-      const env = this.owner.resolveRegistration(
-        'config:environment'
-      ) as Record<string, unknown>;
+      // The test owner is an application instance; the public `Owner` type
+      // does not expose `resolveRegistration`.
+      const owner = this.owner as typeof this.owner & {
+        resolveRegistration(fullName: string): unknown;
+      };
+      const env = owner.resolveRegistration('config:environment') as Record<
+        string,
+        unknown
+      >;
       const original = env['@frontile/notifications'];
       env['@frontile/notifications'] = { skipTimer: true };
 
