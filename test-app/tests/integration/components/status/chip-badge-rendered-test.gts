@@ -74,9 +74,10 @@ module('Integration | Rendered | Chip and Badge sizes', function (hooks) {
             />
           </div>
           <div style="width: 320px">
+            {{! Single mode ignores @selectedKeys (it was passed here before
+            and never rendered a value), so the reference stays empty. }}
             <Select
               @items={{array "apple" "banana"}}
-              @selectedKeys={{array "apple"}}
               @inputSize={{inputSize}}
             />
           </div>

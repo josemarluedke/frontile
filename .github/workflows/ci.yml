@@ -27,6 +27,8 @@ jobs:
         run: pnpm lint:js
       - name: Lint CSS
         run: pnpm lint:css
+      - name: Lint templates
+        run: pnpm lint:hbs
       - name: Build V2 Addons
         run: pnpm build
       # The theme build regenerates the static tokens (`packages/theme/tokens/`)
@@ -46,6 +48,10 @@ jobs:
           }
       - name: Test frontile scripts (node:test)
         run: pnpm --filter frontile test:node
+      # test-app type-checks against the packages' built declarations, so it
+      # has to come after the build.
+      - name: Type check test app
+        run: pnpm --filter test-app lint:types
       - name: Test site (node:test)
         run: pnpm --filter site test:node
       - name: Test scripts (node:test)

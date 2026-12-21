@@ -730,7 +730,7 @@ class Select<T = unknown> extends Component<SelectSignature<T>> {
             >
               <:default as |l|>
                 {{! @glint-expect-error: the signature of the native select is not the same as the listbox}}
-                {{yield l to="default"}}
+                {{yield l}}
               </:default>
             </SelectNativeMirror>
           </VisuallyHidden>
@@ -759,6 +759,11 @@ class Select<T = unknown> extends Component<SelectSignature<T>> {
             <div
               {{p.anchor}}
               {{p.measureWidth}}
+              {{! template-lint-disable no-invalid-interactive }}
+              {{! The click listener is a mouse convenience: in chips mode it
+              opens the listbox when the empty space around the chips is
+              clicked. Keyboard users reach the same action through the
+              trigger button inside this wrapper. }}
               {{on "click" this.handleFieldClick}}
               data-test-id={{if this.showChips "chips-field"}}
               data-part="chips-field"
@@ -889,7 +894,7 @@ class Select<T = unknown> extends Component<SelectSignature<T>> {
                 {{/if}}
               </:item>
               <:default as |l|>
-                {{yield l to="default"}}
+                {{yield l}}
               </:default>
             </Listbox>
             {{#if this.showEmptyContent}}

@@ -5,7 +5,8 @@ import {
   find,
   triggerEvent,
   click,
-  settled
+  settled,
+  type RenderingTestContext
 } from '@ember/test-helpers';
 import { tracked } from '@glimmer/tracking';
 import { Sidebar } from 'frontile';
@@ -24,6 +25,20 @@ const TestIcon: TOC<{ Element: SVGSVGElement }> = <template>
 function isVisiblyHidden(el: Element): boolean {
   const rect = el.getBoundingClientRect();
   return rect.width <= 1 && rect.height <= 1;
+}
+
+// Tracked state for the @folder registration test. Decorators are not allowed
+// on a class expression, so it lives at module scope.
+class FolderRegistrationState {
+  @tracked show = true;
+  @tracked active = true;
+  @tracked hidden = false;
+}
+
+// Tracked state for the folder-handle hasBadge test.
+class FolderBadgeState {
+  @tracked badge: number | string | undefined = 3;
+  @tracked hidden = false;
 }
 
 module('Integration | Component | NavItem | frontile/layout', function (hooks) {
@@ -124,7 +139,7 @@ module('Integration | Component | NavItem | frontile/layout', function (hooks) {
     assert.dom('#item-route').hasAttribute('aria-disabled', 'true');
   });
 
-  test('isHidden renders nothing', async function (assert) {
+  test('isHidden renders nothing', async function (this: RenderingTestContext, assert) {
     await render(
       <template>
         <NavItem @href="/a" @isHidden={{true}} @icon={{TestIcon}}>
@@ -137,7 +152,7 @@ module('Integration | Component | NavItem | frontile/layout', function (hooks) {
     assert.dom('[data-part="nav-item"]').exists({ count: 1 });
     assert.dom('[data-part="nav-item"]').hasText('Shown');
     assert.dom('[data-test-icon]').doesNotExist();
-    assert.dom(this.element).doesNotContainText('Hidden');
+    assert.dom(this.element as Element).doesNotContainText('Hidden');
   });
 
   test('renders @icon before the label, hidden from assistive technology', async function (assert) {
@@ -283,11 +298,7 @@ module('Integration | Component | NavItem | frontile/layout', function (hooks) {
         };
       }
     };
-    const state = new (class {
-      @tracked show = true;
-      @tracked active = true;
-      @tracked hidden = false;
-    })();
+    const state = new FolderRegistrationState();
 
     await render(
       <template>
@@ -331,10 +342,7 @@ module('Integration | Component | NavItem | frontile/layout', function (hooks) {
         return () => {};
       }
     };
-    const state = new (class {
-      @tracked badge: number | string | undefined = 3;
-      @tracked hidden = false;
-    })();
+    const state = new FolderBadgeState();
 
     await render(
       <template>

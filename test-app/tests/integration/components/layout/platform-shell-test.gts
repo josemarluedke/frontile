@@ -28,7 +28,6 @@ module(
       const current = useStyles();
       previous = {
         navItem: current.navItem,
-        sidebar: current.sidebar,
         bottomNav: current.bottomNav,
         appLayout: current.appLayout,
         drawer: current.drawer,
@@ -37,7 +36,6 @@ module(
       };
       registerCustomStyles({
         navItem: realStyles.navItem,
-        sidebar: realStyles.sidebar,
         bottomNav: realStyles.bottomNav,
         appLayout: realStyles.appLayout,
         drawer: realStyles.drawer,

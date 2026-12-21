@@ -68,6 +68,8 @@ module(
     test('it handles extra spaces in the full name', async function (assert) {
       await render(
         <template>
+          {{! template-lint-disable no-whitespace-for-layout }}
+          {{! The extra spaces are the input under test. }}
           <Avatar data-test-avatar @name="  Anna   Marie   " />
         </template>
       );

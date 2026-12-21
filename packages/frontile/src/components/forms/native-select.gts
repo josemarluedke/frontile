@@ -321,9 +321,9 @@ class NativeSelect<T = unknown> extends Component<NativeSelectSignature<T>> {
           aria-describedby={{c.describedBy @description c.isInvalid}}
           ...attributes
         >
-          {{#if this.args.allowEmpty}}
+          {{#if @allowEmpty}}
             <NativeSelectItem @manager={{this.listManager}} @key="">
-              {{this.args.placeholder}}
+              {{@placeholder}}
             </NativeSelectItem>
           {{/if}}
           {{#each @items as |item|}}
@@ -354,7 +354,6 @@ class NativeSelect<T = unknown> extends Component<NativeSelectSignature<T>> {
 
           {{yield
             (hash Item=(component NativeSelectItem manager=this.listManager))
-            to="default"
           }}
         </select>
         <div

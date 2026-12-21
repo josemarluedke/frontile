@@ -174,7 +174,7 @@ module(
         { key: 'elephant-key', value: 'elephant-value' }
       ];
 
-      const selectionMode = cell<'single' | 'multiple'>('single');
+      const selectionMode = cell<'single'>('single');
       const allowEmpty = cell(false);
       const selectedKey = cell<string | null>(null);
 

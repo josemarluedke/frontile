@@ -101,7 +101,15 @@ class ListboxGroup extends Component<ListboxGroupSignature> {
         >{{@title}}</span>
       {{/if}}
 
-      <ul role="none" data-part="list" class={{this.classNames.list}}>
+      <ul
+        {{! template-lint-disable no-invalid-role }}
+        {{! role="none" is deliberate: the group is role="group" inside a
+        role="listbox", whose only valid children are options and groups,
+        so the list's own semantics must be removed. }}
+        role="none"
+        data-part="list"
+        class={{this.classNames.list}}
+      >
         {{yield
           (hash
             Item=(component

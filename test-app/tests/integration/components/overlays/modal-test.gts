@@ -9,6 +9,7 @@ import {
 } from '@ember/test-helpers';
 import { tv } from 'tailwind-variants';
 import { Modal } from 'frontile/overlays';
+import type { ModalArgs } from 'frontile/components/overlays/modal';
 import { cell } from 'ember-resources';
 import {
   captureFrontileWarnings,
@@ -133,7 +134,7 @@ module('Integration | Component | @frontile/overlays/modal', function (hooks) {
 
   test('it adds modifier class for size', async function (assert) {
     const isOpen = cell(true);
-    const size = cell<string | undefined>(undefined);
+    const size = cell<ModalArgs['size']>(undefined);
 
     await render(
       <template>

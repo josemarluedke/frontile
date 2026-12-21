@@ -305,7 +305,13 @@ module(
     });
 
     test('it supports loading state with color variants', async function (assert) {
-      const colors = ['default', 'primary', 'success', 'warning', 'danger'];
+      const colors = [
+        'default',
+        'primary',
+        'success',
+        'warning',
+        'danger'
+      ] as const;
 
       for (const color of colors) {
         // Re-render with each color variant

@@ -375,7 +375,7 @@ module(
     test('it executes onOpen when overlay is opened', async function (assert) {
       assert.expect(2);
 
-      const isOpen = cell<boolean | undefined>(undefined);
+      const isOpen = cell(false);
       const onOpen = () => {
         assert.ok(true);
       };

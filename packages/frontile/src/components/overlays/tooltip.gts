@@ -613,6 +613,9 @@ class Tooltip extends Component<TooltipSignature> {
 
       {{#if @content}}
         <TooltipContent
+          {{! template-lint-disable no-capital-arguments }}
+          {{! @PopoverContent holds a component, which a template can only
+          invoke through a capitalized name. }}
           @PopoverContent={{p.Content}}
           @classNames={{this.classNames}}
           @arrow={{@arrow}}

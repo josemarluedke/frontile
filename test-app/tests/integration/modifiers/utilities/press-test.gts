@@ -1670,6 +1670,8 @@ module(
         <template>
           <div
             data-test-id="ancestor-default"
+            {{! template-lint-disable no-pointer-down-event-binding }}
+            {{! Observes the down event the press modifier must handle. }}
             {{on "pointerdown" this.onAncestorDown}}
             {{on "pointerup" this.onAncestorUp}}
           >
@@ -1734,6 +1736,8 @@ module(
         <template>
           <div
             data-test-id="ancestor-continue"
+            {{! template-lint-disable no-pointer-down-event-binding }}
+            {{! Observes the down event the press modifier must handle. }}
             {{on "pointerdown" this.onAncestorDown}}
             {{on "pointerup" this.onAncestorUp}}
           >
@@ -1820,6 +1824,8 @@ module(
         <button
           type="button"
           data-test-underneath
+          {{! template-lint-disable no-pointer-down-event-binding }}
+          {{! Observes the down event the press modifier must handle. }}
           {{on "mousedown" this.record}}
           {{on "mouseup" this.record}}
           {{on "click" this.record}}
@@ -1831,6 +1837,8 @@ module(
             type="button"
             data-test-dismiss
             {{press this.dismiss}}
+            {{! template-lint-disable no-pointer-down-event-binding }}
+            {{! Observes the down event the press modifier must handle. }}
             {{on "mousedown" this.record}}
             {{on "mouseup" this.record}}
             {{on "click" this.record}}

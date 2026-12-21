@@ -372,7 +372,7 @@ module(
       // module's `useCustomStyles` replaces `notificationCard`'s
       // classes with test markers for rendering tests.
       const cases: {
-        status: 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+        status: 'neutral' | 'primary' | 'success' | 'warning' | 'danger';
         // The card's own `bg-{cardColor}` surface class — the color the arc
         // must NOT also use, or it would camouflage against its own card.
         cardColor: string;

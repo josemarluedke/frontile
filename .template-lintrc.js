@@ -51,12 +51,15 @@ module.exports = {
       }
     },
     {
-      // Tests deliberately pass deprecated arguments, to prove they still
-      // work, and render raw elements as fixtures, so only the token check
-      // applies to them.
+      // Test fixtures render raw elements, so only the plugin's token check
+      // applies to them. They also size and position elements inline so that
+      // geometry (popover placement, drag distances, indicator offsets) is
+      // fixed and assertable. Components themselves stay under both rules.
       files: ['test-app/tests/**'],
       rules: {
-        'frontile/no-unknown-token-class': true
+        'frontile/no-unknown-token-class': true,
+        'no-inline-styles': false,
+        'style-concatenation': false
       }
     }
   ]

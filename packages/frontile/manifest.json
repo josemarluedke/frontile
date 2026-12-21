@@ -5695,10 +5695,10 @@
         },
         {
           "name": "defaultValue",
-          "type": "DatePickerRangeInput | DatePickerInput",
+          "type": "M extends \"range\" ? DatePickerRangeInput : DatePickerInput",
           "required": false,
           "default": null,
-          "description": "Seeds the range before any `@value` is supplied.\nSeeds the value before any `@value` is supplied.",
+          "description": "Seeds the value before any `@value` is supplied.",
           "deprecatedAliases": []
         },
         {
@@ -5928,14 +5928,10 @@
         },
         {
           "name": "mode",
-          "type": "\"single\" | \"range\"",
+          "type": "M",
           "required": false,
-          "values": [
-            "single",
-            "range"
-          ],
           "default": "single",
-          "description": "Switches the picker, and the calendar it wraps, to range selection.\nSelects a single day. Set `@mode=\"range\"` for a start/end range instead.",
+          "description": "Selects a single day, or with `'range'` a start/end range; the calendar\nit wraps follows.",
           "deprecatedAliases": []
         },
         {
@@ -5964,10 +5960,10 @@
         },
         {
           "name": "onChange",
-          "type": "((value: DateRange) => void) | ((value: Date) => void)",
+          "type": "(value: M extends \"range\" ? DateRange : Date) => void",
           "required": false,
           "default": null,
-          "description": "Fires with the `{ start, end }` range, or `null` after clearing.\nFires with the picked `Date`, or `null` after clearing.",
+          "description": "Fires with the picked `Date` (single) or `{ start, end }` range, or\n`null` after clearing.",
           "deprecatedAliases": []
         },
         {
@@ -6098,10 +6094,10 @@
         },
         {
           "name": "value",
-          "type": "DatePickerRangeInput | DatePickerInput",
+          "type": "M extends \"range\" ? DatePickerRangeInput : DatePickerInput",
           "required": false,
           "default": null,
-          "description": "A `{ start, end }` pair, each a `Date` or a `yyyy-MM-dd` string; `end` may\nbe `null` while only the anchor is chosen. Synced the same way as single\nmode's `@value`: setting it replaces the displayed range, `undefined` is\nignored, and the field updates on its own as the user picks.\nA `Date`, or the same `yyyy-MM-dd` string this component writes to its\nhidden input.\n\nThe field keeps its own selection and syncs *from* this argument: setting\nit replaces what is displayed, while picking a date updates the field\nimmediately rather than waiting for `@value` to come back. `undefined` is\nignored, which is why a `<form.Field>`-bound picker — which always passes\na `value` key — still honors `@defaultValue` before form data exists.",
+          "description": "In single mode a `Date`, or the same `yyyy-MM-dd` string this component\nwrites to its hidden input; in range mode a `{ start, end }` pair of\nthose, where `end` may be `null` while only the anchor is chosen.\n\nThe field keeps its own selection and syncs *from* this argument: setting\nit replaces what is displayed, while picking a date updates the field\nimmediately rather than waiting for `@value` to come back. `undefined` is\nignored, which is why a `<form.Field>`-bound picker — which always passes\na `value` key — still honors `@defaultValue` before form data exists.",
           "deprecatedAliases": []
         },
         {

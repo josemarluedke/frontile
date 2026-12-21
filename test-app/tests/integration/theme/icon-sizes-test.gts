@@ -58,6 +58,8 @@ module('Integration | Theme | icon sizes', function (hooks) {
       <template>
         {{#each STEPS as |step|}}
           <span
+            {{! template-lint-disable no-obscure-array-access }}
+            {{! STEPS is a list of [name, class] tuples. }}
             class="inline-block {{step.[1]}}"
             data-test-step={{step.[0]}}
           ></span>

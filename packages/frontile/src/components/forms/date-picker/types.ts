@@ -265,9 +265,52 @@ interface RangeDatePickerArgs extends BaseDatePickerArgs {
   onChange?: (value: DateRange | null) => void;
 }
 
-type DatePickerArgs<M extends CalendarMode = 'single'> = M extends 'range'
-  ? RangeDatePickerArgs
-  : SingleDatePickerArgs;
+/**
+ * The picker's arguments for a given mode. `SingleDatePickerArgs` and
+ * `RangeDatePickerArgs` describe the two shapes; this merges them into one
+ * interface with a fixed set of keys, where only the value types depend on
+ * `M`.
+ *
+ * It must not be a conditional type (`M extends 'range' ? … : …`): a template
+ * infers `M` from `@mode`, and Glint normalizes a signature's args through
+ * `keyof Args`, which stays unresolved while `M` is still generic. As a
+ * conditional, every call site fell back to `'single'`, so `@mode="range"`
+ * failed to type-check for consumers.
+ */
+interface DatePickerArgs<
+  M extends CalendarMode = 'single'
+> extends BaseDatePickerArgs {
+  /**
+   * Selects a single day, or with `'range'` a start/end range; the calendar
+   * it wraps follows.
+   *
+   * @defaultValue 'single'
+   */
+  mode?: M;
+
+  /**
+   * In single mode a `Date`, or the same `yyyy-MM-dd` string this component
+   * writes to its hidden input; in range mode a `{ start, end }` pair of
+   * those, where `end` may be `null` while only the anchor is chosen.
+   *
+   * The field keeps its own selection and syncs *from* this argument: setting
+   * it replaces what is displayed, while picking a date updates the field
+   * immediately rather than waiting for `@value` to come back. `undefined` is
+   * ignored, which is why a `<form.Field>`-bound picker — which always passes
+   * a `value` key — still honors `@defaultValue` before form data exists.
+   */
+  value?: (M extends 'range' ? DatePickerRangeInput : DatePickerInput) | null;
+
+  /** Seeds the value before any `@value` is supplied. */
+  defaultValue?:
+    (M extends 'range' ? DatePickerRangeInput : DatePickerInput) | null;
+
+  /**
+   * Fires with the picked `Date` (single) or `{ start, end }` range, or
+   * `null` after clearing.
+   */
+  onChange?: (value: (M extends 'range' ? DateRange : Date) | null) => void;
+}
 
 /**
  * The resolved Tailwind Variants slot functions, as produced by

@@ -1,5 +1,4 @@
 import { module, test } from 'qunit';
-import type { Assert } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import {
   click,
@@ -576,7 +575,11 @@ module('Integration | Component | Select | @frontile/forms', function (hooks) {
 
     await render(
       <template>
-        <form {{on "keydown" onKeydown}}>
+        <form
+          {{! template-lint-disable no-invalid-interactive }}
+          {{! Observes the keydown that bubbles out of the Select. }}
+          {{on "keydown" onKeydown}}
+        >
           <Select
             @items={{items}}
             @isFilterable={{true}}

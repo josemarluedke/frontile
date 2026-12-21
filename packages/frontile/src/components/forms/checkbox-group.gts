@@ -98,7 +98,6 @@ class CheckboxGroup extends Component<CheckboxGroupSignature> {
             size=@size
             isDisabled=@isDisabled
           )
-          to="default"
         }}
       </div>
     </FormControl>
