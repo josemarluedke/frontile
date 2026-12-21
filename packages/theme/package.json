@@ -64,7 +64,7 @@
     "lodash.kebabcase": "^4.1.1",
     "lodash.mapkeys": "^4.6.0",
     "mini-svg-data-uri": "^1.4.4",
-    "tailwind-merge": "^3.7.0",
+    "tailwind-merge": "^3.7.3",
     "tailwind-variants": "^4.0.2"
   },
   "devDependencies": {
@@ -82,7 +82,7 @@
     "@types/culori": "^4.0.1",
     "@types/lodash.kebabcase": "^4.1.9",
     "@types/lodash.mapkeys": "^4.6.9",
-    "babel-plugin-ember-template-compilation": "^4.0.1",
+    "babel-plugin-ember-template-compilation": "^4.0.2",
     "concurrently": "^10.0.7",
     "decorator-transforms": "^2.4.0",
     "ember-source": "^7.4.0",
