@@ -8,10 +8,12 @@ import {
   type FormResultData,
   type FormErrors,
   type FormDataCompiled,
-  type CustomValidatorReturn
+  type CustomValidatorFn
 } from 'frontile';
 import * as v from 'valibot';
 import Component from '@glimmer/component';
+
+type CustomValidatorReturn = ReturnType<CustomValidatorFn>;
 
 module(
   'Integration | Component | @frontile/forms/Form | Nested Fields',

@@ -38,5 +38,17 @@ module.exports = {
     'require-input-label': false,
     'no-positive-tabindex': false,
     'table-groups': false
-  }
+  },
+  overrides: [
+    {
+      // Test fixtures size and position elements inline so that geometry
+      // (popover placement, drag distances, indicator offsets) is fixed and
+      // assertable. Components themselves stay under both rules.
+      files: ['test-app/tests/**'],
+      rules: {
+        'no-inline-styles': false,
+        'style-concatenation': false
+      }
+    }
+  ]
 };

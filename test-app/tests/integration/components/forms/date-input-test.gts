@@ -1029,9 +1029,12 @@ module(
       // form's data and the field reports into it, so every Field-bound
       // segmented date field is controlled whether the consumer meant it or
       // not. Same round trip, reached without anyone opting in.
+      // `@onSubmit` is required; nothing here submits the form.
+      const noop = () => {};
+
       await render(
         <template>
-          <Form as |f|>
+          <Form @onSubmit={{noop}} as |f|>
             <f.Field @name="start" as |field|>
               <field.DateInput @label="Start date" @locale="en-US" />
             </f.Field>

@@ -76,13 +76,13 @@ const AA_NORMAL_TEXT = 4.5;
 
 const THEMES = ['light', 'dark'] as const;
 
-const INTENTS = ['default', 'info', 'success', 'warning', 'danger'] as const;
+const INTENTS = ['neutral', 'primary', 'success', 'warning', 'danger'] as const;
 
 /** Maps a notification `status` to the semantic color category its
  * compound variants (in notification-card.ts) actually pull from. */
 const CATEGORY_FOR_INTENT: Record<(typeof INTENTS)[number], string> = {
-  default: 'neutral',
-  info: 'primary',
+  neutral: 'neutral',
+  primary: 'primary',
   success: 'success',
   warning: 'warning',
   danger: 'danger'
@@ -91,8 +91,8 @@ const CATEGORY_FOR_INTENT: Record<(typeof INTENTS)[number], string> = {
 /** The `default`/`tonal` title+icon color level per status, mirroring the
  * compound variants in notification-card.ts. */
 const DEFAULT_VARIANT_TEXT_LEVEL: Record<(typeof INTENTS)[number], string> = {
-  default: 'firm',
-  info: 'DEFAULT',
+  neutral: 'firm',
+  primary: 'DEFAULT',
   success: 'bolder',
   warning: 'bolder',
   danger: 'firm'

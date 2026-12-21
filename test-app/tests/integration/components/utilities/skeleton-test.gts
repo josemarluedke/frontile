@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
-import { render } from '@ember/test-helpers';
+import { render, type RenderingTestContext } from '@ember/test-helpers';
 import { Skeleton } from 'frontile';
 
 module(
@@ -158,7 +158,7 @@ module(
       assert.dom('[data-test-id="rect"]').hasClass('w-full');
     });
 
-    test('no shape renders without an intrinsic height', async function (assert) {
+    test('no shape renders without an intrinsic height', async function (this: RenderingTestContext, assert) {
       // A zero-height skeleton is invisible, which is the failure mode that
       // makes a loading state look like an empty state.
       await render(

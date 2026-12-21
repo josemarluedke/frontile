@@ -1,6 +1,7 @@
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import { render, settled, click } from '@ember/test-helpers';
+import type { RenderingTestContext } from '@ember/test-helpers';
 import {
   Table,
   type ColumnConfig,
@@ -2959,7 +2960,7 @@ module(
           .doesNotExist();
       });
 
-      test('it sorts data when onSort callback is provided', async function (assert) {
+      test('it sorts data when onSort callback is provided', async function (this: RenderingTestContext, assert) {
         const columns = [
           { key: 'name', name: 'Name', isSortable: true },
           { key: 'count', name: 'Count', isSortable: true }
@@ -2994,8 +2995,8 @@ module(
           sortDescriptor: SortItem<TestItem>
         ) => {
           return [...items].sort((a, b) => {
-            const aValue = a[sortDescriptor.property];
-            const bValue = b[sortDescriptor.property];
+            const aValue = a[sortDescriptor.property as keyof TestItem];
+            const bValue = b[sortDescriptor.property as keyof TestItem];
 
             if (aValue === undefined || bValue === undefined) return 0;
 
@@ -3070,8 +3071,8 @@ module(
           }
 
           return [...items].sort((a, b) => {
-            const aValue = a[sortDescriptor.property];
-            const bValue = b[sortDescriptor.property];
+            const aValue = a[sortDescriptor.property as keyof TestItem];
+            const bValue = b[sortDescriptor.property as keyof TestItem];
 
             if (aValue === undefined || bValue === undefined) return 0;
 
@@ -3297,7 +3298,9 @@ module(
 
         const initialSort: SortItem<TestItem> = {
           property: 'name',
-          direction: 'ascending'
+          // SortDirection is an enum `frontile` does not re-export; its
+          // runtime value is this string.
+          direction: 'ascending' as SortItem<TestItem>['direction']
         };
 
         const handleSort = (
@@ -3305,8 +3308,8 @@ module(
           sortDescriptor: SortItem<TestItem>
         ) => {
           return [...items].sort((a, b) => {
-            const aValue = a[sortDescriptor.property];
-            const bValue = b[sortDescriptor.property];
+            const aValue = a[sortDescriptor.property as keyof TestItem];
+            const bValue = b[sortDescriptor.property as keyof TestItem];
 
             if (aValue === undefined || bValue === undefined) return 0;
 
@@ -3337,7 +3340,7 @@ module(
         assert.dom(sortButton).hasAttribute('data-sorted', 'true');
       });
 
-      test('it sorts by nested properties using sortProperty', async function (assert) {
+      test('it sorts by nested properties using sortProperty', async function (this: RenderingTestContext, assert) {
         interface UserWithProfile {
           id: string;
           profile: {
@@ -3384,10 +3387,13 @@ module(
         ];
 
         // Helper to get nested property value
-        const getNestedValue = (obj: UserWithProfile, path: string) => {
+        const getNestedValue = (
+          obj: UserWithProfile,
+          path: string
+        ): string | number | undefined => {
           return path.split('.').reduce((current: unknown, key: string) => {
-            return current?.[key];
-          }, obj);
+            return (current as Record<string, unknown> | undefined)?.[key];
+          }, obj) as string | number | undefined;
         };
 
         const handleSort = (
@@ -3567,7 +3573,7 @@ module(
         assert.dom('[data-test-id="yielded-row"] td').exists({ count: 2 });
       });
 
-      test('bodyTop yielded columns match the rendered header', async function (assert) {
+      test('bodyTop yielded columns match the rendered header', async function (this: RenderingTestContext, assert) {
         const columns = [
           { key: 'id', name: 'ID' },
           { key: 'name', name: 'Name' },
@@ -3779,7 +3785,7 @@ module(
           .hasClass('rounded-default', 'unshaped columns stay text bars');
       });
 
-      test('a shaped skeleton is not stretched by the table slot', async function (assert) {
+      test('a shaped skeleton is not stretched by the table slot', async function (this: RenderingTestContext, assert) {
         // Regression guard: the table's `skeleton` slot classes are merged
         // last, so any width/height it sets would defeat the shape preset.
         const shapedColumns = [
@@ -3835,7 +3841,7 @@ module(
           .doesNotHaveClass('animate-shimmer');
       });
 
-      test('skeleton rows fade in staggered', async function (assert) {
+      test('skeleton rows fade in staggered', async function (this: RenderingTestContext, assert) {
         const items: TestItem[] = [];
 
         await render(
@@ -3862,7 +3868,7 @@ module(
         );
       });
 
-      test('the entrance stagger is capped', async function (assert) {
+      test('the entrance stagger is capped', async function (this: RenderingTestContext, assert) {
         // Without a cap a long skeleton leaves its last rows blank for longer
         // than many requests take.
         const items: TestItem[] = [];
@@ -4147,8 +4153,8 @@ module(
           }
 
           return [...items].sort((a, b) => {
-            const aValue = a[sortDescriptor.property];
-            const bValue = b[sortDescriptor.property];
+            const aValue = a[sortDescriptor.property as keyof TestItem];
+            const bValue = b[sortDescriptor.property as keyof TestItem];
 
             if (aValue === undefined || bValue === undefined) return 0;
 

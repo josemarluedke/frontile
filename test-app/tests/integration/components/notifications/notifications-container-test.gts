@@ -276,8 +276,8 @@ module(
           },
           variants: {
             status: {
-              default: {},
-              info: {},
+              neutral: {},
+              primary: {},
               success: {},
               warning: {},
               danger: {}
@@ -425,8 +425,8 @@ module(
           },
           variants: {
             status: {
-              default: {},
-              info: {},
+              neutral: {},
+              primary: {},
               success: {},
               warning: {},
               danger: {}

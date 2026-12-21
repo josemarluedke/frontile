@@ -1099,9 +1099,12 @@ module('Integration | Component | @frontile/forms/InputOtp', function (hooks) {
   });
 
   test('it works inside a Form via field.InputOtp', async function (assert) {
+    // `@onSubmit` is required; nothing here submits the form.
+    const noop = () => {};
+
     await render(
       <template>
-        <Form as |form|>
+        <Form @onSubmit={{noop}} as |form|>
           <form.Field @name="code" as |field|>
             <field.InputOtp @label="Verification code" @length={{4}} />
           </form.Field>
@@ -1244,12 +1247,15 @@ module('Integration | Component | @frontile/forms/InputOtp', function (hooks) {
     const handleFormChange = (result: FormResultData) => {
       formData.set(result.data as { code: string });
     };
+    // `@onSubmit` is required; nothing here submits the form.
+    const noop = () => {};
 
     await render(
       <template>
         <Form
           @data={{formData.current}}
           @onChange={{handleFormChange}}
+          @onSubmit={{noop}}
           as |form|
         >
           <form.Field @name="code" as |field|>

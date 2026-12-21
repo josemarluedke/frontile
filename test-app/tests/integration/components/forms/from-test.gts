@@ -1,4 +1,4 @@
-import { module, test, type Assert } from 'qunit';
+import { module, test } from 'qunit';
 import { setupRenderingTest } from 'ember-qunit';
 import {
   render,
@@ -23,12 +23,14 @@ import {
   Select,
   type FormDataCompiled,
   type FormResultData,
-  type CustomValidatorReturn,
+  type CustomValidatorFn,
   type FormErrors
 } from 'frontile';
 import { cell } from 'ember-resources';
 import * as v from 'valibot';
 import sinon from 'sinon';
+
+type CustomValidatorReturn = ReturnType<CustomValidatorFn>;
 
 module('Integration | Component | @frontile/forms/Form', function (hooks) {
   setupRenderingTest(hooks);

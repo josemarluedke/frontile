@@ -1903,7 +1903,7 @@ module(
           await render(
             <template>
               <Dropdown as |d|>
-                {{! template-lint-disable no-invalid-interactive require-valid-anchor }}
+                {{! template-lint-disable no-invalid-interactive link-href-attributes }}
                 <a
                   role="button"
                   tabindex="0"

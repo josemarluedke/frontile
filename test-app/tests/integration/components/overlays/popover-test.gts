@@ -336,6 +336,9 @@ module(
       await render(
         <template>
           <Popover as |p|>
+            {{! template-lint-disable no-nested-interactive }}
+            {{! Nested on purpose: the test checks that the trigger's click
+            does not reach an interactive ancestor. }}
             <button type="button" {{on "click" parentClick}}>
               <button
                 data-test-id="trigger"

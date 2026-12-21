@@ -124,28 +124,28 @@ class SimpleTable extends Component<SimpleTableSignature> {
           data-component={{if this.isRoot "table"}}
           data-part="table"
           class={{this.tableClassNames}}
-          data-loading={{if this.args.isLoading "true" "false"}}
+          data-loading={{if @isLoading "true" "false"}}
           ...attributes
         >
           {{yield
             (hash
               Header=(component
-                SimpleTableHeader styleFns=this.styles classes=this.args.classes
+                SimpleTableHeader styleFns=this.styles classes=@classes
               )
               Body=(component
-                SimpleTableBody styleFns=this.styles classes=this.args.classes
+                SimpleTableBody styleFns=this.styles classes=@classes
               )
               Footer=(component
-                SimpleTableFooter styleFns=this.styles classes=this.args.classes
+                SimpleTableFooter styleFns=this.styles classes=@classes
               )
               Column=(component
-                SimpleTableColumn styleFns=this.styles classes=this.args.classes
+                SimpleTableColumn styleFns=this.styles classes=@classes
               )
               Row=(component
-                SimpleTableRow styleFns=this.styles classes=this.args.classes
+                SimpleTableRow styleFns=this.styles classes=@classes
               )
               Cell=(component
-                SimpleTableCell styleFns=this.styles classes=this.args.classes
+                SimpleTableCell styleFns=this.styles classes=@classes
               )
             )
           }}
@@ -156,28 +156,26 @@ class SimpleTable extends Component<SimpleTableSignature> {
         data-component={{if this.isRoot "table"}}
         data-part="table"
         class={{this.tableClassNames}}
-        data-loading={{if this.args.isLoading "true" "false"}}
+        data-loading={{if @isLoading "true" "false"}}
         ...attributes
       >
         {{yield
           (hash
             Header=(component
-              SimpleTableHeader styleFns=this.styles classes=this.args.classes
+              SimpleTableHeader styleFns=this.styles classes=@classes
             )
             Body=(component
-              SimpleTableBody styleFns=this.styles classes=this.args.classes
+              SimpleTableBody styleFns=this.styles classes=@classes
             )
             Footer=(component
-              SimpleTableFooter styleFns=this.styles classes=this.args.classes
+              SimpleTableFooter styleFns=this.styles classes=@classes
             )
             Column=(component
-              SimpleTableColumn styleFns=this.styles classes=this.args.classes
+              SimpleTableColumn styleFns=this.styles classes=@classes
             )
-            Row=(component
-              SimpleTableRow styleFns=this.styles classes=this.args.classes
-            )
+            Row=(component SimpleTableRow styleFns=this.styles classes=@classes)
             Cell=(component
-              SimpleTableCell styleFns=this.styles classes=this.args.classes
+              SimpleTableCell styleFns=this.styles classes=@classes
             )
           )
         }}

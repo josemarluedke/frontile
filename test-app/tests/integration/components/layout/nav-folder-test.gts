@@ -40,6 +40,16 @@ class State {
   @tracked label = 'Reports';
 }
 
+// Tracked state for the @parent registration test. Decorators are not allowed
+// on a class expression, so it lives at module scope.
+class ParentRegistrationState {
+  @tracked show = true;
+  @tracked active = false;
+  @tracked hidden = false;
+  @tracked folderHidden = false;
+  @tracked badge: number | undefined;
+}
+
 module(
   'Integration | Component | NavFolder | frontile/layout',
   function (hooks) {
@@ -382,13 +392,7 @@ module(
           };
         }
       };
-      const state = new (class {
-        @tracked show = true;
-        @tracked active = false;
-        @tracked hidden = false;
-        @tracked folderHidden = false;
-        @tracked badge: number | undefined;
-      })();
+      const state = new ParentRegistrationState();
 
       await render(
         <template>

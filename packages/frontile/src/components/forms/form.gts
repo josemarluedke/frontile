@@ -471,7 +471,6 @@ class Form<T = FormDataCompiled> extends Component<FormSignature<T>> {
             validateField=this.validateField
           )
         )
-        to="default"
       }}
     </form>
   </template>
