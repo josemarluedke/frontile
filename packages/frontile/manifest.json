@@ -13,7 +13,7 @@
       "args": [
         {
           "name": "classes",
-          "type": "SlotsToClasses<\"trigger\" | \"base\" | \"startContent\" | \"item\" | \"title\" | \"content\" | \"indicator\" | \"heading\" | \"titleWrapper\" | \"subtitle\" | \"contentBody\">",
+          "type": "SlotsToClasses<\"trigger\" | \"base\" | \"startContent\" | \"item\" | \"content\" | \"title\" | \"indicator\" | \"heading\" | \"titleWrapper\" | \"subtitle\" | \"contentBody\">",
           "required": false,
           "default": null,
           "description": "Class names for each slot of the component, merged with the theme's.",
@@ -145,8 +145,8 @@
         "base",
         "startContent",
         "item",
-        "title",
         "content",
+        "title",
         "indicator",
         "heading",
         "titleWrapper",
@@ -379,7 +379,7 @@
         },
         {
           "name": "classes",
-          "type": "SlotsToClasses<\"icon\" | \"base\" | \"description\" | \"title\" | \"content\" | \"closeButton\" | \"inner\" | \"actions\">",
+          "type": "SlotsToClasses<\"icon\" | \"base\" | \"description\" | \"content\" | \"title\" | \"closeButton\" | \"inner\" | \"actions\">",
           "required": false,
           "default": null,
           "description": "Custom CSS classes for styling the individual slots.",
@@ -524,8 +524,8 @@
         "icon",
         "base",
         "description",
-        "title",
         "content",
+        "title",
         "closeButton",
         "inner",
         "actions"
@@ -552,9 +552,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/status"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "AppLayout",
@@ -1347,27 +1345,13 @@
           "deprecatedAliases": []
         },
         {
-          "name": "appearance",
-          "type": "\"default\" | \"outlined\" | \"faded\"",
-          "required": false,
-          "values": [
-            "default",
-            "outlined",
-            "faded"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `variant`. `default` is now `solid`, `outlined` is `outline`, and `faded` is `subtle`.",
-          "deprecatedAliases": []
-        },
-        {
           "name": "backdrop",
-          "type": "\"faded\" | \"none\" | \"transparent\" | \"blur\"",
+          "type": "\"none\" | \"transparent\" | \"faded\" | \"blur\"",
           "required": false,
           "values": [
-            "faded",
             "none",
             "transparent",
+            "faded",
             "blur"
           ],
           "default": null,
@@ -1437,14 +1421,7 @@
           ],
           "default": null,
           "description": "The color of each item",
-          "deprecatedAliases": [
-            {
-              "arg": "intent",
-              "values": {
-                "default": "neutral"
-              }
-            }
-          ]
+          "deprecatedAliases": []
         },
         {
           "name": "description",
@@ -1591,24 +1568,6 @@
           "required": false,
           "default": null,
           "description": "The text value of the input.\n\nPass this together with `onInputChange` to control the input text externally,\nfor example to implement server-side filtering.",
-          "deprecatedAliases": []
-        },
-        {
-          "name": "intent",
-          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
-          "required": false,
-          "values": [
-            "default",
-            "primary",
-            "secondary",
-            "tertiary",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `color`. `default` is now `neutral`.",
           "deprecatedAliases": []
         },
         {
@@ -1876,16 +1835,7 @@
           ],
           "default": "solid",
           "description": "The variant of each item.",
-          "deprecatedAliases": [
-            {
-              "arg": "appearance",
-              "values": {
-                "default": "solid",
-                "outlined": "outline",
-                "faded": "subtle"
-              }
-            }
-          ]
+          "deprecatedAliases": []
         }
       ],
       "variants": {
@@ -2029,9 +1979,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Avatar",
@@ -2176,9 +2124,7 @@
         "img"
       ],
       "blocks": [],
-      "deprecatedImports": [
-        "@frontile/utilities"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Badge",
@@ -2321,9 +2267,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/status"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "BottomNav",
@@ -2912,23 +2856,6 @@
       "recipe": "button",
       "args": [
         {
-          "name": "appearance",
-          "type": "\"soft\" | \"custom\" | \"default\" | \"outlined\" | \"minimal\" | \"tonal\"",
-          "required": false,
-          "values": [
-            "soft",
-            "custom",
-            "default",
-            "outlined",
-            "minimal",
-            "tonal"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `variant`. `default` is now `solid`, `outlined` is `outline`, and `minimal` is `plain`.",
-          "deprecatedAliases": []
-        },
-        {
           "name": "class",
           "type": "string",
           "required": false,
@@ -2951,14 +2878,7 @@
           ],
           "default": "neutral",
           "description": "The color of the button",
-          "deprecatedAliases": [
-            {
-              "arg": "intent",
-              "values": {
-                "default": "neutral"
-              }
-            }
-          ]
+          "deprecatedAliases": []
         },
         {
           "name": "iconPlacement",
@@ -2970,24 +2890,6 @@
           ],
           "default": "start",
           "description": "Which side the `icon` block — and the loading spinner that replaces it —\nsits on.",
-          "deprecatedAliases": []
-        },
-        {
-          "name": "intent",
-          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
-          "required": false,
-          "values": [
-            "default",
-            "primary",
-            "secondary",
-            "tertiary",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `color`. `default` is now `neutral`.",
           "deprecatedAliases": []
         },
         {
@@ -3068,18 +2970,7 @@
           ],
           "default": "solid",
           "description": "The button variant. `glass` is a translucent, color-less fill (it ignores\n`color`) for use over a colored or imaged surface. `link` is inline, with\nno fill or side padding, and underlines on hover.",
-          "deprecatedAliases": [
-            {
-              "arg": "appearance",
-              "values": {
-                "default": "solid",
-                "outlined": "outline",
-                "minimal": "plain",
-                "soft": "subtle",
-                "tonal": "soft"
-              }
-            }
-          ]
+          "deprecatedAliases": []
         }
       ],
       "variants": {
@@ -3165,9 +3056,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/buttons"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "ButtonGroup",
@@ -3178,23 +3067,6 @@
       "element": "HTMLDivElement",
       "recipe": "buttonGroup",
       "args": [
-        {
-          "name": "appearance",
-          "type": "\"soft\" | \"custom\" | \"default\" | \"outlined\" | \"minimal\" | \"tonal\"",
-          "required": false,
-          "values": [
-            "soft",
-            "custom",
-            "default",
-            "outlined",
-            "minimal",
-            "tonal"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `variant`. `default` is now `solid`, `outlined` is `outline`, and `minimal` is `plain`.",
-          "deprecatedAliases": []
-        },
         {
           "name": "class",
           "type": "string",
@@ -3218,31 +3090,6 @@
           ],
           "default": "neutral",
           "description": "The color of the button",
-          "deprecatedAliases": [
-            {
-              "arg": "intent",
-              "values": {
-                "default": "neutral"
-              }
-            }
-          ]
-        },
-        {
-          "name": "intent",
-          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
-          "required": false,
-          "values": [
-            "default",
-            "primary",
-            "secondary",
-            "tertiary",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `color`. `default` is now `neutral`.",
           "deprecatedAliases": []
         },
         {
@@ -3278,18 +3125,7 @@
           ],
           "default": "solid",
           "description": "The button variant. `glass` is a translucent, color-less fill (it ignores\n`color`) for use over a colored or imaged surface. `link` is inline, with\nno fill or side padding, and underlines on hover.",
-          "deprecatedAliases": [
-            {
-              "arg": "appearance",
-              "values": {
-                "default": "solid",
-                "outlined": "outline",
-                "minimal": "plain",
-                "soft": "subtle",
-                "tonal": "soft"
-              }
-            }
-          ]
+          "deprecatedAliases": []
         }
       ],
       "variants": {},
@@ -3315,9 +3151,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/buttons"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Calendar",
@@ -3350,7 +3184,7 @@
         },
         {
           "name": "classes",
-          "type": "SlotsToClasses<\"base\" | \"title\" | \"cell\" | \"header\" | \"body\" | \"footer\" | \"indicator\" | \"nav\" | \"monthSelectWrapper\" | \"monthSelectValue\" | \"monthSelect\" | \"monthSelectIcon\" | \"yearTrigger\" | ... 10 more ... | \"yearCell\">",
+          "type": "SlotsToClasses<\"base\" | \"cell\" | \"title\" | \"header\" | \"body\" | \"footer\" | \"indicator\" | \"nav\" | \"monthSelectWrapper\" | \"monthSelectValue\" | \"monthSelect\" | \"monthSelectIcon\" | \"yearTrigger\" | ... 10 more ... | \"yearCell\">",
           "required": false,
           "default": null,
           "description": "Overrides the classes applied to individual slots.",
@@ -3762,9 +3596,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Card",
@@ -3924,9 +3756,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/utilities"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Checkbox",
@@ -4056,9 +3886,7 @@
         "labelContainer"
       ],
       "blocks": [],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "CheckboxGroup",
@@ -4193,9 +4021,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Chip",
@@ -4206,20 +4032,6 @@
       "element": "HTMLDivElement",
       "recipe": "chip",
       "args": [
-        {
-          "name": "appearance",
-          "type": "\"default\" | \"outlined\" | \"faded\"",
-          "required": false,
-          "values": [
-            "default",
-            "outlined",
-            "faded"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `variant`. `default` is now `solid`, `outlined` is `outline`, and `faded` is `soft`.",
-          "deprecatedAliases": []
-        },
         {
           "name": "class",
           "type": "string",
@@ -4260,31 +4072,6 @@
           ],
           "default": null,
           "description": "The color of the chip.",
-          "deprecatedAliases": [
-            {
-              "arg": "intent",
-              "values": {
-                "default": "neutral"
-              }
-            }
-          ]
-        },
-        {
-          "name": "intent",
-          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
-          "required": false,
-          "values": [
-            "default",
-            "primary",
-            "secondary",
-            "tertiary",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `color`. `default` is now `neutral`.",
           "deprecatedAliases": []
         },
         {
@@ -4301,21 +4088,6 @@
           "required": false,
           "default": null,
           "description": "Function to be called when clicking on the close button.\nIf you pass this argument, the close button will be visible.",
-          "deprecatedAliases": []
-        },
-        {
-          "name": "radius",
-          "type": "\"sm\" | \"lg\" | \"none\" | \"full\"",
-          "required": false,
-          "values": [
-            "sm",
-            "lg",
-            "none",
-            "full"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Ignored. Chip is always a pill; use `Badge` for a squared label.",
           "deprecatedAliases": []
         },
         {
@@ -4346,16 +4118,7 @@
           ],
           "default": "solid",
           "description": "The chip variant.",
-          "deprecatedAliases": [
-            {
-              "arg": "appearance",
-              "values": {
-                "default": "solid",
-                "outlined": "outline",
-                "faded": "soft"
-              }
-            }
-          ]
+          "deprecatedAliases": []
         },
         {
           "name": "withDot",
@@ -4414,9 +4177,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/buttons"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "CloseButton",
@@ -4433,15 +4194,6 @@
           "required": false,
           "default": null,
           "description": "Additional class for close button element",
-          "deprecatedAliases": []
-        },
-        {
-          "name": "onClick",
-          "type": "(event: Event) => void",
-          "required": false,
-          "default": null,
-          "description": "Deprecated: The function to call when button is clicked",
-          "deprecated": "Use onPress instead for better cross-platform support",
           "deprecatedAliases": []
         },
         {
@@ -4477,26 +4229,15 @@
         },
         {
           "name": "variant",
-          "type": "\"soft\" | \"subtle\" | \"ghost\" | \"transparent\"",
+          "type": "\"soft\" | \"ghost\"",
           "required": false,
           "values": [
             "soft",
-            "subtle",
-            "ghost",
-            "transparent"
+            "ghost"
           ],
           "default": "ghost",
-          "description": "The button's look. `transparent` and `subtle` are deprecated aliases of\n`ghost` and `soft`.",
-          "deprecatedAliases": [
-            {
-              "value": "transparent",
-              "replacement": "ghost"
-            },
-            {
-              "value": "subtle",
-              "replacement": "soft"
-            }
-          ]
+          "description": "",
+          "deprecatedAliases": []
         }
       ],
       "variants": {
@@ -4530,9 +4271,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/buttons"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Collapsible",
@@ -4577,9 +4316,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/utilities"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Command",
@@ -4823,9 +4560,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "CommandDialog",
@@ -4838,12 +4573,12 @@
       "args": [
         {
           "name": "backdrop",
-          "type": "\"faded\" | \"none\" | \"transparent\" | \"blur\"",
+          "type": "\"none\" | \"transparent\" | \"faded\" | \"blur\"",
           "required": false,
           "values": [
-            "faded",
             "none",
             "transparent",
+            "faded",
             "blur"
           ],
           "default": null,
@@ -5108,9 +4843,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "CommandFooter",
@@ -5182,9 +4915,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "CommandHint",
@@ -5242,9 +4973,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "CommandInput",
@@ -5380,9 +5109,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "CommandKbd",
@@ -5448,9 +5175,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "CommandList",
@@ -5613,9 +5338,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "DateInput",
@@ -5906,9 +5629,7 @@
         "literal"
       ],
       "blocks": [],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "DatePicker",
@@ -6609,9 +6330,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Divider",
@@ -6681,9 +6400,7 @@
       },
       "slots": [],
       "blocks": [],
-      "deprecatedImports": [
-        "@frontile/utilities"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Drawer",
@@ -6729,12 +6446,12 @@
         },
         {
           "name": "backdrop",
-          "type": "\"faded\" | \"none\" | \"transparent\" | \"blur\"",
+          "type": "\"none\" | \"transparent\" | \"faded\" | \"blur\"",
           "required": false,
           "values": [
-            "faded",
             "none",
             "transparent",
+            "faded",
             "blur"
           ],
           "default": null,
@@ -7012,9 +6729,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "DrawerBody",
@@ -7052,9 +6767,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "DrawerDragHandle",
@@ -7102,9 +6815,7 @@
       "variants": {},
       "slots": [],
       "blocks": [],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "DrawerFooter",
@@ -7142,9 +6853,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "DrawerHeader",
@@ -7292,9 +7001,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "DrawerHeaderDescription",
@@ -7340,9 +7047,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "DrawerHeaderIcon",
@@ -7380,9 +7085,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "DrawerHeaderTitle",
@@ -7428,9 +7131,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Dropdown",
@@ -7568,9 +7269,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "ExternalLink",
@@ -7823,9 +7522,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Form",
@@ -7948,9 +7645,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "FormControl",
@@ -8096,9 +7791,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "FormDescription",
@@ -8157,9 +7850,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "FormFeedback",
@@ -8192,23 +7883,6 @@
           "required": false,
           "default": null,
           "description": "The id of the feedback element, referenced by the control's\n`aria-describedby`.",
-          "deprecatedAliases": []
-        },
-        {
-          "name": "intent",
-          "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
-          "required": false,
-          "values": [
-            "primary",
-            "secondary",
-            "tertiary",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `status`. The name changed because this value also decides whether the message is announced assertively.",
           "deprecatedAliases": []
         },
         {
@@ -8246,12 +7920,7 @@
           ],
           "default": "danger",
           "description": "The status of the feedback, which also decides whether it is announced\nassertively (`danger`) or politely.",
-          "deprecatedAliases": [
-            {
-              "arg": "intent",
-              "values": {}
-            }
-          ]
+          "deprecatedAliases": []
         }
       ],
       "variants": {
@@ -8283,9 +7952,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Icon",
@@ -8426,9 +8093,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/utilities"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "IconButton",
@@ -8558,9 +8223,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/buttons"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "InLayoutRegion",
@@ -8811,9 +8474,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "InputOtp",
@@ -9042,9 +8703,7 @@
         "caret"
       ],
       "blocks": [],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Kbd",
@@ -9065,7 +8724,7 @@
         },
         {
           "name": "classes",
-          "type": "SlotsToClasses<\"base\" | \"key\" | \"separator\">",
+          "type": "SlotsToClasses<\"base\" | \"separator\" | \"key\">",
           "required": false,
           "default": null,
           "description": "Custom CSS classes for styling the individual slots: `base` for the\nwrapper, `key` for each cap, `separator` for the character between caps.",
@@ -9197,8 +8856,8 @@
       },
       "slots": [
         "base",
-        "key",
-        "separator"
+        "separator",
+        "key"
       ],
       "blocks": [
         {
@@ -9207,9 +8866,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/utilities"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Label",
@@ -9287,9 +8944,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Listbox",
@@ -9306,20 +8961,6 @@
           "required": false,
           "default": null,
           "description": "",
-          "deprecatedAliases": []
-        },
-        {
-          "name": "appearance",
-          "type": "\"default\" | \"outlined\" | \"faded\"",
-          "required": false,
-          "values": [
-            "default",
-            "outlined",
-            "faded"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `variant`. `default` is now `solid`, `outlined` is `outline`, and `faded` is `subtle`.",
           "deprecatedAliases": []
         },
         {
@@ -9358,14 +8999,7 @@
           ],
           "default": null,
           "description": "The color of each item",
-          "deprecatedAliases": [
-            {
-              "arg": "intent",
-              "values": {
-                "default": "neutral"
-              }
-            }
-          ]
+          "deprecatedAliases": []
         },
         {
           "name": "disabledKeys",
@@ -9381,24 +9015,6 @@
           "required": false,
           "default": null,
           "description": "The element to add keyboard events to.\n\nThis does not respect the option `iskeyboardEventsEnabled`.",
-          "deprecatedAliases": []
-        },
-        {
-          "name": "intent",
-          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
-          "required": false,
-          "values": [
-            "default",
-            "primary",
-            "secondary",
-            "tertiary",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `color`. `default` is now `neutral`.",
           "deprecatedAliases": []
         },
         {
@@ -9500,16 +9116,7 @@
           ],
           "default": "solid",
           "description": "The variant of each item.",
-          "deprecatedAliases": [
-            {
-              "arg": "appearance",
-              "values": {
-                "default": "solid",
-                "outlined": "outline",
-                "faded": "subtle"
-              }
-            }
-          ]
+          "deprecatedAliases": []
         }
       ],
       "variants": {
@@ -9575,9 +9182,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "ListboxGroup",
@@ -9588,20 +9193,6 @@
       "element": "HTMLLIElement",
       "recipe": "listboxGroup",
       "args": [
-        {
-          "name": "appearance",
-          "type": "\"default\" | \"outlined\" | \"faded\"",
-          "required": false,
-          "values": [
-            "default",
-            "outlined",
-            "faded"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `variant`.",
-          "deprecatedAliases": []
-        },
         {
           "name": "class",
           "type": "string",
@@ -9624,23 +9215,6 @@
           "required": false,
           "values": [
             "neutral",
-            "primary",
-            "secondary",
-            "tertiary",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": null,
-          "description": "",
-          "deprecatedAliases": []
-        },
-        {
-          "name": "intent",
-          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
-          "required": false,
-          "values": [
-            "default",
             "primary",
             "secondary",
             "tertiary",
@@ -9727,23 +9301,21 @@
       "blocks": [
         {
           "name": "default",
-          "yields": "[{ Item: ListboxItem (manager, type, variant, appearance, color, intent, shortcutVariant bound); }]",
+          "yields": "[{ Item: ListboxItem (manager, type, variant, color, shortcutVariant bound); }]",
           "params": [
             {
               "type": "Object",
               "properties": [
                 {
                   "name": "Item",
-                  "type": "ListboxItem (manager, type, variant, appearance, color, intent, shortcutVariant bound)"
+                  "type": "ListboxItem (manager, type, variant, color, shortcutVariant bound)"
                 }
               ]
             }
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "ListboxItem",
@@ -9754,20 +9326,6 @@
       "element": "HTMLLIElement",
       "recipe": "listboxItem",
       "args": [
-        {
-          "name": "appearance",
-          "type": "\"default\" | \"outlined\" | \"faded\"",
-          "required": false,
-          "values": [
-            "default",
-            "outlined",
-            "faded"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `variant`. `default` is now `solid`, `outlined` is `outline`, and `faded` is `subtle`.",
-          "deprecatedAliases": []
-        },
         {
           "name": "class",
           "type": "string",
@@ -9815,24 +9373,6 @@
           "required": false,
           "default": null,
           "description": "Renders the item as a link to this URL (a plain `<a>`, no router\nneeded). Only honoured inside a `Dropdown` menu (`@type=\"menu\"`).\n\nA link item follows its link instead of selecting: `@onAction` and\n`@onSelectionChange` are not called, and the menu closes.",
-          "deprecatedAliases": []
-        },
-        {
-          "name": "intent",
-          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
-          "required": false,
-          "values": [
-            "default",
-            "primary",
-            "secondary",
-            "tertiary",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `color`. `default` is now `neutral`.",
           "deprecatedAliases": []
         },
         {
@@ -10067,9 +9607,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Main",
@@ -10119,20 +9657,6 @@
           "deprecatedAliases": []
         },
         {
-          "name": "appearance",
-          "type": "\"default\" | \"outlined\" | \"faded\"",
-          "required": false,
-          "values": [
-            "default",
-            "outlined",
-            "faded"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `variant`. `default` is now `solid`, `outlined` is `outline`, and `faded` is `subtle`.",
-          "deprecatedAliases": []
-        },
-        {
           "name": "autoActivateMode",
           "type": "\"none\" | \"first\"",
           "required": false,
@@ -10147,12 +9671,12 @@
         },
         {
           "name": "backdrop",
-          "type": "\"faded\" | \"none\" | \"transparent\" | \"blur\"",
+          "type": "\"none\" | \"transparent\" | \"faded\" | \"blur\"",
           "required": false,
           "values": [
-            "faded",
             "none",
             "transparent",
+            "faded",
             "blur"
           ],
           "default": null,
@@ -10292,24 +9816,6 @@
           "default": null,
           "defaultText": "{ clickOutsideDeactivates: true, allowOutsideClick: true }, except that a press in a notification does not deactivate the trap",
           "description": "Focus trap options",
-          "deprecatedAliases": []
-        },
-        {
-          "name": "intent",
-          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
-          "required": false,
-          "values": [
-            "default",
-            "primary",
-            "secondary",
-            "tertiary",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `color`. `default` is now `neutral`.",
           "deprecatedAliases": []
         },
         {
@@ -10482,9 +9988,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "MenuToggle",
@@ -10575,12 +10079,12 @@
         },
         {
           "name": "backdrop",
-          "type": "\"faded\" | \"none\" | \"transparent\" | \"blur\"",
+          "type": "\"none\" | \"transparent\" | \"faded\" | \"blur\"",
           "required": false,
           "values": [
-            "faded",
             "none",
             "transparent",
+            "faded",
             "blur"
           ],
           "default": null,
@@ -10816,9 +10320,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "ModalBody",
@@ -10856,9 +10358,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "ModalFooter",
@@ -10896,9 +10396,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "ModalHeader",
@@ -10953,9 +10451,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "NativeSelect",
@@ -11266,9 +10762,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Navbar",
@@ -11571,9 +11065,7 @@
       },
       "slots": [],
       "blocks": [],
-      "deprecatedImports": [
-        "@frontile/notifications"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "NotificationsContainer",
@@ -11669,9 +11161,7 @@
       },
       "slots": [],
       "blocks": [],
-      "deprecatedImports": [
-        "@frontile/notifications"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Overlay",
@@ -11692,12 +11182,12 @@
         },
         {
           "name": "backdrop",
-          "type": "\"faded\" | \"none\" | \"transparent\" | \"blur\"",
+          "type": "\"none\" | \"transparent\" | \"faded\" | \"blur\"",
           "required": false,
           "values": [
-            "faded",
             "none",
             "transparent",
+            "faded",
             "blur"
           ],
           "default": null,
@@ -11897,9 +11387,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "PageHeader",
@@ -12368,9 +11856,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "PopoverContent",
@@ -12400,12 +11886,12 @@
         },
         {
           "name": "backdrop",
-          "type": "\"faded\" | \"none\" | \"transparent\" | \"blur\"",
+          "type": "\"none\" | \"transparent\" | \"faded\" | \"blur\"",
           "required": false,
           "values": [
-            "faded",
             "none",
             "transparent",
+            "faded",
             "blur"
           ],
           "default": null,
@@ -12667,9 +12153,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Portal",
@@ -12714,9 +12198,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "PortalTarget",
@@ -12745,9 +12227,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "ProgressBar",
@@ -12781,14 +12261,7 @@
           ],
           "default": null,
           "description": "The color of the progress bar",
-          "deprecatedAliases": [
-            {
-              "arg": "intent",
-              "values": {
-                "default": "neutral"
-              }
-            }
-          ]
+          "deprecatedAliases": []
         },
         {
           "name": "description",
@@ -12804,24 +12277,6 @@
           "required": false,
           "default": null,
           "description": "The display format of the value, passed to `Intl.NumberFormat`.\n\nA `percent` style formats the position on the min/max scale as a\nfraction; every other style formats the raw `progress` value. With no\nformat options, the value is displayed as a whole percentage.",
-          "deprecatedAliases": []
-        },
-        {
-          "name": "intent",
-          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
-          "required": false,
-          "values": [
-            "default",
-            "primary",
-            "secondary",
-            "tertiary",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `color`. `default` is now `neutral`.",
           "deprecatedAliases": []
         },
         {
@@ -12955,9 +12410,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/status"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Radio",
@@ -13095,9 +12548,7 @@
         "labelContainer"
       ],
       "blocks": [],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "RadioGroup",
@@ -13240,9 +12691,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Region",
@@ -13495,9 +12944,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/buttons"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "SegmentedControlItem",
@@ -13561,9 +13008,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/buttons"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Select",
@@ -13583,27 +13028,13 @@
           "deprecatedAliases": []
         },
         {
-          "name": "appearance",
-          "type": "\"default\" | \"outlined\" | \"faded\"",
-          "required": false,
-          "values": [
-            "default",
-            "outlined",
-            "faded"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `variant`. `default` is now `solid`, `outlined` is `outline`, and `faded` is `subtle`.",
-          "deprecatedAliases": []
-        },
-        {
           "name": "backdrop",
-          "type": "\"faded\" | \"none\" | \"transparent\" | \"blur\"",
+          "type": "\"none\" | \"transparent\" | \"faded\" | \"blur\"",
           "required": false,
           "values": [
-            "faded",
             "none",
             "transparent",
+            "faded",
             "blur"
           ],
           "default": null,
@@ -13681,14 +13112,7 @@
           ],
           "default": null,
           "description": "The color of each item",
-          "deprecatedAliases": [
-            {
-              "arg": "intent",
-              "values": {
-                "default": "neutral"
-              }
-            }
-          ]
+          "deprecatedAliases": []
         },
         {
           "name": "description",
@@ -13819,24 +13243,6 @@
           ],
           "default": null,
           "description": "Defines the input size of the select.",
-          "deprecatedAliases": []
-        },
-        {
-          "name": "intent",
-          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
-          "required": false,
-          "values": [
-            "default",
-            "primary",
-            "secondary",
-            "tertiary",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `color`. `default` is now `neutral`.",
           "deprecatedAliases": []
         },
         {
@@ -14112,16 +13518,7 @@
           ],
           "default": "solid",
           "description": "The variant of each item.",
-          "deprecatedAliases": [
-            {
-              "arg": "appearance",
-              "values": {
-                "default": "solid",
-                "outlined": "outline",
-                "faded": "subtle"
-              }
-            }
-          ]
+          "deprecatedAliases": []
         }
       ],
       "variants": {
@@ -14302,9 +13699,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Sidebar",
@@ -14982,14 +14377,14 @@
         },
         {
           "name": "loadingColor",
-          "type": "\"default\" | \"primary\" | \"success\" | \"warning\" | \"danger\"",
+          "type": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"default\"",
           "required": false,
           "values": [
-            "default",
             "primary",
             "success",
             "warning",
-            "danger"
+            "danger",
+            "default"
           ],
           "default": "default",
           "description": "Color variant for loading animation.",
@@ -14997,14 +14392,14 @@
         },
         {
           "name": "selectionColor",
-          "type": "\"default\" | \"primary\" | \"success\" | \"warning\" | \"danger\"",
+          "type": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"default\"",
           "required": false,
           "values": [
-            "default",
             "primary",
             "success",
             "warning",
-            "danger"
+            "danger",
+            "default"
           ],
           "default": "primary",
           "description": "Color variant for selection highlight.",
@@ -15163,9 +14558,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Skeleton",
@@ -15260,9 +14653,7 @@
       },
       "slots": [],
       "blocks": [],
-      "deprecatedImports": [
-        "@frontile/utilities"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Spinner",
@@ -15296,31 +14687,6 @@
           ],
           "default": "neutral",
           "description": "The color of the spinner.",
-          "deprecatedAliases": [
-            {
-              "arg": "intent",
-              "values": {
-                "default": "neutral"
-              }
-            }
-          ]
-        },
-        {
-          "name": "intent",
-          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
-          "required": false,
-          "values": [
-            "default",
-            "primary",
-            "secondary",
-            "tertiary",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `color`. `default` is now `neutral`.",
           "deprecatedAliases": []
         },
         {
@@ -15365,9 +14731,7 @@
       },
       "slots": [],
       "blocks": [],
-      "deprecatedImports": [
-        "@frontile/utilities"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Stepper",
@@ -15380,7 +14744,7 @@
       "args": [
         {
           "name": "classes",
-          "type": "SlotsToClasses<\"trigger\" | \"base\" | \"item\" | \"description\" | \"title\" | \"label\" | \"indicator\" | \"list\" | \"summary\" | \"step\" | \"check\" | \"connector\" | \"probe\" | \"triggerLabel\" | \"chevron\" | \"summaryText\" | ... 4 more ... | \"panel\">",
+          "type": "SlotsToClasses<\"trigger\" | \"base\" | \"item\" | \"label\" | \"description\" | \"title\" | \"indicator\" | \"list\" | \"summary\" | \"step\" | \"check\" | \"connector\" | \"probe\" | \"triggerLabel\" | \"chevron\" | \"summaryText\" | ... 4 more ... | \"panel\">",
           "required": false,
           "default": null,
           "description": "Class names for each slot of the component, merged with the theme's.",
@@ -15877,14 +15241,7 @@
           ],
           "default": "primary",
           "description": "The color of the Switch.",
-          "deprecatedAliases": [
-            {
-              "arg": "intent",
-              "values": {
-                "default": "neutral"
-              }
-            }
-          ]
+          "deprecatedAliases": []
         },
         {
           "name": "defaultSelected",
@@ -15908,24 +15265,6 @@
           "required": false,
           "default": null,
           "description": "Validation messages for the field. A non-empty value also marks the control\ninvalid, and an array is joined with `; ` when displayed.",
-          "deprecatedAliases": []
-        },
-        {
-          "name": "intent",
-          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
-          "required": false,
-          "values": [
-            "default",
-            "primary",
-            "secondary",
-            "tertiary",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `color`. `default` is now `neutral`.",
           "deprecatedAliases": []
         },
         {
@@ -16071,9 +15410,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Table",
@@ -16202,14 +15539,14 @@
         },
         {
           "name": "loadingColor",
-          "type": "\"default\" | \"primary\" | \"success\" | \"warning\" | \"danger\"",
+          "type": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"default\"",
           "required": false,
           "values": [
-            "default",
             "primary",
             "success",
             "warning",
-            "danger"
+            "danger",
+            "default"
           ],
           "default": "default",
           "description": "Color variant for loading animation.",
@@ -16241,14 +15578,14 @@
         },
         {
           "name": "selectionColor",
-          "type": "\"default\" | \"primary\" | \"success\" | \"warning\" | \"danger\"",
+          "type": "\"primary\" | \"success\" | \"warning\" | \"danger\" | \"default\"",
           "required": false,
           "values": [
-            "default",
             "primary",
             "success",
             "warning",
-            "danger"
+            "danger",
+            "default"
           ],
           "default": "primary",
           "description": "Color variant for selection highlight.",
@@ -16557,9 +15894,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/collections"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "TabNav",
@@ -17412,9 +16747,7 @@
         "input"
       ],
       "blocks": [],
-      "deprecatedImports": [
-        "@frontile/forms"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "ToggleButton",
@@ -17425,23 +16758,6 @@
       "element": "HTMLButtonElement",
       "recipe": "toggleButton",
       "args": [
-        {
-          "name": "appearance",
-          "type": "\"soft\" | \"custom\" | \"default\" | \"outlined\" | \"minimal\" | \"tonal\"",
-          "required": false,
-          "values": [
-            "soft",
-            "custom",
-            "default",
-            "outlined",
-            "minimal",
-            "tonal"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `variant`. `default` is now `solid`, `outlined` is `outline`, and `minimal` is `plain`.",
-          "deprecatedAliases": []
-        },
         {
           "name": "class",
           "type": "string",
@@ -17465,31 +16781,6 @@
           ],
           "default": "neutral",
           "description": "The color of the button",
-          "deprecatedAliases": [
-            {
-              "arg": "intent",
-              "values": {
-                "default": "neutral"
-              }
-            }
-          ]
-        },
-        {
-          "name": "intent",
-          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
-          "required": false,
-          "values": [
-            "default",
-            "primary",
-            "secondary",
-            "tertiary",
-            "success",
-            "warning",
-            "danger"
-          ],
-          "default": null,
-          "description": "",
-          "deprecated": "Use `color`. `default` is now `neutral`.",
           "deprecatedAliases": []
         },
         {
@@ -17549,18 +16840,7 @@
           ],
           "default": "solid",
           "description": "The button variant. `glass` is a translucent, color-less fill (it ignores\n`color`) for use over a colored or imaged surface. `link` is inline, with\nno fill or side padding, and underlines on hover.",
-          "deprecatedAliases": [
-            {
-              "arg": "appearance",
-              "values": {
-                "default": "solid",
-                "outlined": "outline",
-                "minimal": "plain",
-                "soft": "subtle",
-                "tonal": "soft"
-              }
-            }
-          ]
+          "deprecatedAliases": []
         }
       ],
       "variants": {
@@ -17614,9 +16894,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/buttons"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "Tooltip",
@@ -17871,9 +17149,7 @@
           ]
         }
       ],
-      "deprecatedImports": [
-        "@frontile/overlays"
-      ]
+      "deprecatedImports": []
     },
     {
       "name": "VisuallyHidden",
@@ -17893,9 +17169,7 @@
           "params": []
         }
       ],
-      "deprecatedImports": [
-        "@frontile/utilities"
-      ]
+      "deprecatedImports": []
     }
   ]
 }

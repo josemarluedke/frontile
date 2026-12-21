@@ -2,6 +2,20 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { lint, lintFile } from './helpers.mjs';
+import { readFileSync } from 'node:fs';
+import { useManifestForTesting } from '../data.mjs';
+
+// v0.19 removed every deprecated argument and wrapper package, so the installed
+// manifest has nothing left for this rule to flag. Lint against the v0.18.19
+// manifest's buttons components instead: what an app on 0.18 lints against.
+useManifestForTesting(
+  JSON.parse(
+    readFileSync(
+      new URL('./fixtures/manifest-0.18.json', import.meta.url),
+      'utf8'
+    )
+  )
+);
 
 const RULE = 'frontile/no-deprecated-args';
 const hbs = (s) => lint(RULE, `<template>${s}</template>`);

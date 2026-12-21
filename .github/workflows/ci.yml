@@ -48,6 +48,8 @@ jobs:
         run: pnpm --filter frontile test:node
       - name: Test site (node:test)
         run: pnpm --filter site test:node
+      - name: Test scripts (node:test)
+        run: pnpm test:scripts
 
   # The Design System folder (site/lib/design-system) is built and checked on
   # every PR: the type's format, the data-frontile tags, and that every class a

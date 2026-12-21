@@ -26,6 +26,20 @@ export function loadData() {
   return cache;
 }
 
+/**
+ * Tests only: lint against `manifest` in place of the installed one, until the
+ * returned function restores it. v0.19 removed every deprecated argument and
+ * wrapper package, so the rules that act on deprecations need a manifest from
+ * a release that still had them, the way an app on that release lints.
+ */
+export function useManifestForTesting(manifest) {
+  const previous = loadData();
+  cache = { ...previous, manifest };
+  return () => {
+    cache = previous;
+  };
+}
+
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }

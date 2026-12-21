@@ -244,41 +244,27 @@ describe(
       assert.equal(button.category, 'buttons');
       assert.ok(button.description.length > 0);
       assert.equal(button.recipe, 'button');
-      assert.deepEqual(button.deprecatedImports, ['@frontile/buttons']);
+      // v0.19 removed the wrapper packages and every deprecated argument.
+      assert.deepEqual(button.deprecatedImports, []);
       assert.ok(button.variants.variant.values.includes('outline'));
       assert.equal(button.variants.size.default, 'md');
 
       const variant = button.args.find((arg) => arg.name === 'variant');
       assert.equal(variant.default, 'solid');
-      assert.deepEqual(variant.deprecatedAliases, [
-        {
-          arg: 'appearance',
-          values: {
-            default: 'solid',
-            outlined: 'outline',
-            minimal: 'plain',
-            soft: 'subtle',
-            tonal: 'soft'
-          }
-        }
-      ]);
-      const intent = button.args.find((arg) => arg.name === 'intent');
-      assert.match(intent.deprecated, /Use `color`/);
+      assert.deepEqual(variant.deprecatedAliases, []);
+      assert.ok(!button.args.some((arg) => arg.name === 'intent'));
       assert.deepEqual(
         button.blocks.map((block) => block.name),
         ['default', 'icon', 'loading']
       );
     });
 
-    test('records deprecated values and @classes slots', () => {
+    test('records no deprecated values, and @classes slots', () => {
       const variant = component('CloseButton').args.find(
         (arg) => arg.name === 'variant'
       );
       assert.equal(variant.default, 'ghost');
-      assert.deepEqual(variant.deprecatedAliases, [
-        { value: 'transparent', replacement: 'ghost' },
-        { value: 'subtle', replacement: 'soft' }
-      ]);
+      assert.deepEqual(variant.deprecatedAliases, []);
       assert.deepEqual(component('Modal').slots, [
         'base',
         'closeButton',

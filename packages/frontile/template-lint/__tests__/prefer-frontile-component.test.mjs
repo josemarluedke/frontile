@@ -1,8 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import Linter from 'ember-template-lint';
 import plugin from '../index.mjs';
 import { lint } from './helpers.mjs';
+import { useManifestForTesting } from '../data.mjs';
 
 const RULE = 'frontile/prefer-frontile-component';
 const hbs = (s) => lint(RULE, `<template>${s}</template>`);
@@ -59,18 +61,31 @@ test('leaves Frontile components and other elements alone', async () => {
 });
 
 test('recommended config: warnings for raw elements, errors for tokens and args', async () => {
-  const linter = new Linter({
-    config: { plugins: [plugin], extends: ['frontile:recommended'] }
-  });
-  const results = await linter.verify({
-    source:
-      '<template><select></select><div class="bg-teal-600"></div><Button @intent="primary" /></template>',
-    filePath: 'app/components/example.gts',
-    moduleId: 'app/components/example'
-  });
-  assert.deepEqual(results.map((r) => [r.rule, r.severity]).sort(), [
-    ['frontile/no-deprecated-args', 2],
-    ['frontile/no-unknown-token-class', 2],
-    ['frontile/prefer-frontile-component', 1]
-  ]);
+  // v0.19's manifest has no deprecated arguments; see no-deprecated-args.test.mjs.
+  const restore = useManifestForTesting(
+    JSON.parse(
+      readFileSync(
+        new URL('./fixtures/manifest-0.18.json', import.meta.url),
+        'utf8'
+      )
+    )
+  );
+  try {
+    const linter = new Linter({
+      config: { plugins: [plugin], extends: ['frontile:recommended'] }
+    });
+    const results = await linter.verify({
+      source:
+        '<template><select></select><div class="bg-teal-600"></div><Button @intent="primary" /></template>',
+      filePath: 'app/components/example.gts',
+      moduleId: 'app/components/example'
+    });
+    assert.deepEqual(results.map((r) => [r.rule, r.severity]).sort(), [
+      ['frontile/no-deprecated-args', 2],
+      ['frontile/no-unknown-token-class', 2],
+      ['frontile/prefer-frontile-component', 1]
+    ]);
+  } finally {
+    restore();
+  }
 });
