@@ -2,8 +2,8 @@
  * Option lists the workbench pages iterate over, typed against each
  * component's own signature. `satisfies` makes Glint fail when a value is
  * renamed or removed from the API; a new value still has to be added here by
- * hand. Deprecated names (`@intent`, `@appearance` values, CloseButton's
- * `transparent`/`subtle`) are left out on purpose.
+ * hand. The names removed in 0.19 (`@intent`, `@appearance` values,
+ * CloseButton's `transparent`/`subtle`) have no place here.
  */
 import type {
   AlertSignature,
