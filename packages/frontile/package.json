@@ -105,7 +105,7 @@
     "ember-auto-import": "^2.13.2",
     "ember-click-outside": "^6.1.1",
     "ember-css-transitions": "^4.5.0",
-    "ember-element-helper": "^0.8.8",
+    "ember-element-helper": "^1.0.0",
     "ember-focus-trap": "^2.0.0",
     "ember-modifier": "^4.3.0",
     "ember-velcro": "^2.2.0",

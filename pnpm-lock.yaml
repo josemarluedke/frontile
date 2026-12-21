@@ -114,7 +114,7 @@ importers:
         version: 4.4.0
       ember-auto-import:
         specifier: ^2.13.2
-        version: 2.13.2(@glint/template@1.11.2)(webpack@5.110.3)
+        version: 2.13.2(@glint/template@1.11.2)(webpack@5.110.3(postcss@8.5.35))
       ember-click-outside:
         specifier: ^6.1.1
         version: 6.1.1(@babel/core@7.29.7)
@@ -122,8 +122,8 @@ importers:
         specifier: ^4.5.0
         version: 4.5.0(@babel/core@7.29.7)
       ember-element-helper:
-        specifier: ^0.8.8
-        version: 0.8.8
+        specifier: ^1.0.0
+        version: 1.0.0(@babel/core@7.29.7)(@glint/template@1.11.2)
       ember-focus-trap:
         specifier: ^2.0.0
         version: 2.0.0(@babel/core@7.29.7)
@@ -5015,9 +5015,8 @@ packages:
   ember-css-transitions@4.5.0:
     resolution: {integrity: sha512-ZOj1Oa0T2IdBHOgjhJdM4Kx97mo9XdIfHDR5COskMB5iPoE6oI9i4M2gtG7QgicS2Epc7t2xUuD/NIT4ujbjUA==}
 
-  ember-element-helper@0.8.8:
-    resolution: {integrity: sha512-3slTltQV5ke53t3YVP2GYoswsQ6y+lhuVzKmt09tbEx91DapG8I/xa8W5OA0StvcQlavL3/vHrz/vCQEFs8bBA==}
-    engines: {node: 14.* || 16.* || >= 18}
+  ember-element-helper@1.0.0:
+    resolution: {integrity: sha512-CJLe9tKet0vk1zTyJxzCyWNwh0CbjWGvCzwsB4uAgfsBzIiQLFcJBTsZbMFqVm0KXtZv+VSjSSXIJplZKtu6qg==}
 
   ember-eslint-parser@0.16.1:
     resolution: {integrity: sha512-1FSGhbknZwYG3nz3HK30lim4xVxM0B42ps5dOtrFrzz9cbdMtR5K+ftlOsfFjRLU7gL66zCJVVnsF1VuVlBSZg==}
@@ -14770,9 +14769,15 @@ snapshots:
       - '@babel/core'
       - supports-color
 
-  ember-element-helper@0.8.8:
+  ember-element-helper@1.0.0(@babel/core@7.29.7)(@glint/template@1.11.2):
     dependencies:
       '@embroider/addon-shim': 1.11.0
+      '@embroider/macros': 1.21.4(@babel/core@7.29.7)(@glint/template@1.11.2)
+      decorator-transforms: 2.4.0(@babel/core@7.29.7)
+    transitivePeerDependencies:
+      - '@babel/core'
+      - '@glint/template'
+      - supports-color
 
   ember-eslint-parser@0.16.1(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(typescript@6.0.3):
     dependencies:
