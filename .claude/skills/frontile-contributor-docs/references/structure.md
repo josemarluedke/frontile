@@ -110,11 +110,11 @@ gives concrete occasions. That's the bar.
 should work pasted into an empty file with no further reading. If the component genuinely
 can't be used without an argument, include only that one.
 
-**Feature sections** — one `##` per axis: appearances, intents, sizes, disabled/loading
+**Feature sections** — one `##` per axis: variants, colors, sizes, disabled/loading
 states, selection modes, positioning. Order them the way someone learns the component:
-appearance and size before edge-case behavior. Where an axis is combinatorial (every intent
-in every appearance), a single `{{#each}}` demo beats twenty hand-written tags — see
-`button.md`'s intents section.
+variant and size before edge-case behavior. Where an axis is combinatorial (every color
+in every variant), a single `{{#each}}` demo beats twenty hand-written tags — see
+`button.md`'s Button Colors section.
 
 **`## Accessibility`** — required. Details in SKILL.md step 4.
 

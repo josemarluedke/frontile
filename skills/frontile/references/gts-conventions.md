@@ -123,8 +123,8 @@ entry stylesheet is usually `app/app.css`):
 ```
 
 **Why the `@source` lines matter:** Tailwind v4 skips `node_modules` when scanning for classes
-used in templates. Frontile's components carry their utility classes in `node_modules/frontile`
-(and, while consumers are mid-migration, `node_modules/@frontile/*`). Without these `@source`
+used in templates. Frontile's utility classes live in `node_modules/frontile` (the components)
+and `node_modules/@frontile/theme` (the style recipes). Without these `@source`
 directives, Tailwind purges those classes as unused and Frontile's components render **completely
 unstyled**: no build error, no console warning, just plain HTML. This is the single most common
 silent-failure mode for a fresh integration. If a consumer reports "the components render but
