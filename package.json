@@ -46,7 +46,7 @@
     "prettier": "^3.10.3",
     "prettier-plugin-ember-template-tag": "^2.1.9",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.77.0"
   },
   "engines": {
     "node": ">= 10.*"
