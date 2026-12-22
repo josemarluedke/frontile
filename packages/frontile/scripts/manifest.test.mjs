@@ -274,6 +274,16 @@ describe(
       ]);
     });
 
+    test('lists the values of an argument typed by a constrained type parameter', () => {
+      // `DatePicker<M extends CalendarMode>` and `Calendar<M …>` type `@mode`
+      // as `M`; the manifest records CalendarMode's values instead.
+      for (const name of ['DatePicker', 'Calendar']) {
+        const mode = component(name).args.find((arg) => arg.name === 'mode');
+        assert.equal(mode.type, '"single" | "range"', name);
+        assert.deepEqual(mode.values, ['single', 'range'], name);
+      }
+    });
+
     test('finds recipes however a component reads useStyles()', () => {
       assert.equal(component('Skeleton').recipe, 'skeleton');
       assert.ok(Object.keys(component('Skeleton').variants).length > 0);

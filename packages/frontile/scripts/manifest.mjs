@@ -122,6 +122,71 @@ export function parseLiteral(text) {
   return undefined;
 }
 
+/**
+ * The string literals a type node allows, in source order, following type
+ * aliases (`CalendarMode` -> `'single' | 'range'`); undefined if it allows
+ * anything else.
+ */
+function literalUnion(checker, node, seen = new Set()) {
+  if (!node) {
+    return undefined;
+  }
+  if (ts.isParenthesizedTypeNode(node)) {
+    return literalUnion(checker, node.type, seen);
+  }
+  if (ts.isLiteralTypeNode(node) && ts.isStringLiteral(node.literal)) {
+    return [node.literal.text];
+  }
+  if (ts.isUnionTypeNode(node)) {
+    const parts = node.types.map((member) =>
+      literalUnion(checker, member, seen)
+    );
+    return parts.every(Boolean) ? parts.flat() : undefined;
+  }
+  if (ts.isTypeReferenceNode(node) && !node.typeArguments) {
+    let symbol = checker.getSymbolAtLocation(node.typeName);
+    if (symbol && symbol.flags & ts.SymbolFlags.Alias) {
+      symbol = checker.getAliasedSymbol(symbol);
+    }
+    const alias = symbol?.declarations?.find(ts.isTypeAliasDeclaration);
+    if (!alias || alias.typeParameters || seen.has(alias)) {
+      return undefined;
+    }
+    seen.add(alias);
+    return literalUnion(checker, alias.type, seen);
+  }
+  return undefined;
+}
+
+/**
+ * The component class's type parameters that are constrained to string
+ * literals, such as `M extends CalendarMode`. docgen prints an argument typed
+ * by one of them as the bare name (`M`), which says nothing to a reader; the
+ * constraint is the set of values it takes.
+ *
+ * @returns {Map<string, string[]>} type parameter name -> its literals
+ */
+function literalTypeParameters(program, packageDir, origin) {
+  const result = new Map();
+  const source = program.getSourceFile(path.join(packageDir, origin.fileName));
+  if (!source) {
+    return result;
+  }
+  const checker = program.getTypeChecker();
+  const declaration = source.statements.find(
+    (statement) =>
+      ts.isClassDeclaration(statement) &&
+      statement.name?.text === origin.localName
+  );
+  for (const parameter of declaration?.typeParameters ?? []) {
+    const values = literalUnion(checker, parameter.constraint);
+    if (values?.length) {
+      result.set(parameter.name.text, values);
+    }
+  }
+  return result;
+}
+
 function typeText(type) {
   if (!type) {
     return 'unknown';
@@ -399,14 +464,21 @@ function blockOf(block) {
   };
 }
 
-function argOf(arg, renamed) {
+function argOf(arg, renamed, typeParameters) {
   const entry = {
     name: arg.identifier,
     type: typeText(arg.type),
     required: Boolean(arg.isRequired)
   };
 
-  const values = enumValues(arg.type);
+  // `@mode` on `DatePicker<M extends CalendarMode>` is typed `M`: record the
+  // constraint's values instead, as if the argument were declared with them.
+  const constrained = typeParameters?.get(entry.type);
+  if (constrained) {
+    entry.type = constrained.map((value) => JSON.stringify(value)).join(' | ');
+  }
+
+  const values = constrained ?? enumValues(arg.type);
   if (values) {
     entry.values = values;
   }
@@ -589,8 +661,9 @@ export function buildManifest({ packageDir, styles }) {
       oneLine(doc.description) ||
       '';
 
+    const typeParameters = literalTypeParameters(program, packageDir, origin);
     const args = doc.Args.filter((arg) => !arg.tags?.ignore)
-      .map((arg) => argOf(arg, renamed.get(name)))
+      .map((arg) => argOf(arg, renamed.get(name), typeParameters))
       .sort((a, b) => a.name.localeCompare(b.name));
     const classesArg = args.find((arg) => arg.name === 'classes');
     const slots =
