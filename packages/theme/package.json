@@ -68,7 +68,7 @@
     "tailwind-variants": "^4.1.0"
   },
   "devDependencies": {
-    "@babel/core": "7.26.7",
+    "@babel/core": "7.29.6",
     "@babel/plugin-transform-typescript": "^7.29.7",
     "@ember/library-tsconfig": "^3.0.0",
     "@embroider/addon-dev": "8.7.0",
