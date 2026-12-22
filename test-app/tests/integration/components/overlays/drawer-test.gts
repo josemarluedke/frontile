@@ -7,11 +7,13 @@ import {
   findAll,
   click,
   triggerKeyEvent,
+  triggerEvent,
   settled
 } from '@ember/test-helpers';
 import { registerCustomStyles, useStyles } from '@frontile/theme';
 import { tv } from 'tailwind-variants';
-import { Drawer } from 'frontile/overlays';
+import { on } from '@ember/modifier';
+import { Drawer, Popover } from 'frontile/overlays';
 import type { DrawerArgs } from 'frontile/components/overlays/drawer';
 import { cell } from 'ember-resources';
 import {
@@ -1493,5 +1495,95 @@ module('Integration | Component | @frontile/overlays/Drawer', function (hooks) {
         overlay: previousOverlayStyles
       });
     }
+  });
+
+  // https://github.com/josemarluedke/frontile/issues/431
+  test('it stays open when a hover popover on its trigger closes', async function (assert) {
+    const isOpen = cell(false);
+    const open = () => (isOpen.current = true);
+    const close = () => (isOpen.current = false);
+
+    await render(
+      <template>
+        <Popover @openDelay={{0}} @closeDelay={{0}} as |p|>
+          <button
+            type="button"
+            data-test-id="trigger"
+            {{p.trigger "hover"}}
+            {{p.anchor}}
+            {{on "click" open}}
+          >Open</button>
+          <p.Content data-test-id="popover">Hint</p.Content>
+        </Popover>
+
+        <Drawer
+          @isOpen={{isOpen.current}}
+          @onClose={{close}}
+          data-test-id="drawer"
+          as |m|
+        >
+          <m.Header>Title</m.Header>
+          <m.Body>Drawer content</m.Body>
+        </Drawer>
+      </template>
+    );
+
+    await triggerEvent('[data-test-id="trigger"]', 'mouseenter');
+    assert.dom('[data-test-id="popover"]').exists();
+
+    await click('[data-test-id="trigger"]');
+    assert.dom('[data-test-id="drawer"]').exists();
+
+    await triggerEvent('[data-test-id="trigger"]', 'mouseleave');
+    assert.dom('[data-test-id="popover"]').doesNotExist();
+    assert.dom('[data-test-id="drawer"]').hasTextContaining('Drawer content');
+  });
+
+  // The Drawer has to stay in the Popover's portal: outside it, a press in the
+  // Drawer is an outside click for the Popover, which closes and takes the
+  // Drawer with it.
+  test('a press in a drawer declared inside a popover closes neither', async function (assert) {
+    const isOpen = cell(false);
+    const open = () => (isOpen.current = true);
+    const close = () => (isOpen.current = false);
+
+    await render(
+      <template>
+        <Popover as |p|>
+          <button
+            type="button"
+            data-test-id="trigger"
+            {{p.trigger}}
+            {{p.anchor}}
+          >Open popover</button>
+          <p.Content data-test-id="popover">
+            <button
+              type="button"
+              data-test-id="open-drawer"
+              {{on "click" open}}
+            >Open drawer</button>
+            <Drawer
+              @isOpen={{isOpen.current}}
+              @onClose={{close}}
+              data-test-id="drawer"
+              as |m|
+            >
+              <m.Header>Title</m.Header>
+              <m.Body>
+                <button type="button" data-test-id="in-drawer">Press</button>
+              </m.Body>
+            </Drawer>
+          </p.Content>
+        </Popover>
+      </template>
+    );
+
+    await click('[data-test-id="trigger"]');
+    await click('[data-test-id="open-drawer"]');
+    assert.dom('[data-test-id="drawer"]').exists();
+
+    await click('[data-test-id="in-drawer"]');
+    assert.dom('[data-test-id="drawer"]').exists();
+    assert.dom('[data-test-id="popover"]').exists();
   });
 });
