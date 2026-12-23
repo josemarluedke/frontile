@@ -24,3 +24,6 @@
 /package.json.ember-try
 /package-lock.json.ember-try
 /yarn.lock.ember-try
+
+# generated; JSON.stringify output, checked byte-for-byte in CI
+/packages/frontile/manifest.json

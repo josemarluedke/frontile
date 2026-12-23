@@ -41,11 +41,23 @@ module.exports = {
   },
   overrides: [
     {
-      // Test fixtures size and position elements inline so that geometry
-      // (popover placement, drag distances, indicator offsets) is fixed and
-      // assertable. Components themselves stay under both rules.
+      // Dogfood the consumer plugin, `frontile/template-lint`, on the dev app
+      // the way an app would wire it.
+      files: ['test-app/app/**'],
+      rules: {
+        'frontile/no-unknown-token-class': true,
+        'frontile/no-deprecated-args': true,
+        'frontile/prefer-frontile-component': 'warn'
+      }
+    },
+    {
+      // Test fixtures render raw elements, so only the plugin's token check
+      // applies to them. They also size and position elements inline so that
+      // geometry (popover placement, drag distances, indicator offsets) is
+      // fixed and assertable. Components themselves stay under both rules.
       files: ['test-app/tests/**'],
       rules: {
+        'frontile/no-unknown-token-class': true,
         'no-inline-styles': false,
         'style-concatenation': false
       }

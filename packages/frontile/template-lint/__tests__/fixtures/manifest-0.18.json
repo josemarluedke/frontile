@@ -1,0 +1,2703 @@
+{
+  "schemaVersion": 1,
+  "frontileVersion": "0.18.19",
+  "components": [
+    {
+      "name": "Badge",
+      "import": "import { Badge } from 'frontile';",
+      "category": "status",
+      "description": "A small, non-interactive label for status or metadata \u2014 a state on a record, a plan name, a count next to a heading.",
+      "source": "src/components/status/badge.gts",
+      "element": "HTMLSpanElement",
+      "recipe": "badge",
+      "args": [
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Custom class name, it will override the default ones using Tailwind Merge library.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "color",
+          "type": "\"neutral\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "values": [
+            "neutral",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "neutral",
+          "description": "The color of the badge.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"2xs\"",
+          "required": false,
+          "values": ["xs", "sm", "md", "lg", "xl", "2xl", "2xs"],
+          "default": "xs",
+          "description": "The size of the badge. Uses Button's size names and text size: the same\n`@size` gives the same label text size on Badge, Chip and Button.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "A unit shown after the value, such as `/mo`. Rendered only when set.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "value",
+          "type": "string | number",
+          "required": false,
+          "default": null,
+          "description": "A figure shown after the label, such as a price or a count. A number is\naccepted, and `0` still renders; only `undefined` or `null` leaves the\nvalue out. Rendered in its own part so the theme can give it a\ntabular, heavier treatment.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "variant",
+          "type": "\"solid\" | \"soft\" | \"outline\"",
+          "required": false,
+          "values": ["solid", "soft", "outline"],
+          "default": "solid",
+          "description": "The badge variant. `solid` fills with the color's default level, `soft`\nis a tinted surface, and `outline` draws the color as a border.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "withDot",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Adds a dot before the content, colored by `@color`.",
+          "deprecatedAliases": []
+        }
+      ],
+      "variants": {
+        "variant": {
+          "values": ["solid", "soft", "outline"],
+          "default": "solid"
+        },
+        "color": {
+          "values": [
+            "neutral",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "neutral"
+        },
+        "size": {
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl"],
+          "default": "xs"
+        }
+      },
+      "slots": [],
+      "blocks": [
+        {
+          "name": "default",
+          "yields": "[]",
+          "params": []
+        },
+        {
+          "name": "endIcon",
+          "yields": "[]",
+          "params": []
+        },
+        {
+          "name": "startIcon",
+          "yields": "[]",
+          "params": []
+        }
+      ],
+      "deprecatedImports": ["@frontile/status"]
+    },
+    {
+      "name": "Button",
+      "import": "import { Button } from 'frontile';",
+      "category": "buttons",
+      "description": "The Button component can be used to trigger an action, such as submitting a form, opening a modal, and more.",
+      "source": "src/components/buttons/button.gts",
+      "element": "HTMLButtonElement",
+      "recipe": "button",
+      "args": [
+        {
+          "name": "appearance",
+          "type": "\"soft\" | \"custom\" | \"default\" | \"outlined\" | \"minimal\" | \"tonal\"",
+          "required": false,
+          "values": [
+            "soft",
+            "custom",
+            "default",
+            "outlined",
+            "minimal",
+            "tonal"
+          ],
+          "default": null,
+          "description": "",
+          "deprecated": "Use `variant`. `default` is now `solid`, `outlined` is `outline`, and `minimal` is `plain`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Custom class name, it will override the default ones using Tailwind Merge library.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "color",
+          "type": "\"neutral\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "values": [
+            "neutral",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "neutral",
+          "description": "The color of the button",
+          "deprecatedAliases": [
+            {
+              "arg": "intent",
+              "values": {
+                "default": "neutral"
+              }
+            }
+          ]
+        },
+        {
+          "name": "iconPlacement",
+          "type": "\"start\" | \"end\"",
+          "required": false,
+          "values": ["start", "end"],
+          "default": "start",
+          "description": "Which side the `icon` block \u2014 and the loading spinner that replaces it \u2014\nsits on.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "intent",
+          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "values": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": null,
+          "description": "",
+          "deprecated": "Use `color`. `default` is now `neutral`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isInGroup",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "If button is part of a group. Most of the time, this is automatically set\nwhen using the ButtonGroup component.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Renders a spinner in place of the icon and disables the button.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isRenderless",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Disable rendering the button element. It yields an object with classNames instead.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onPress",
+          "type": "(event: PressEvent) => void",
+          "required": false,
+          "default": null,
+          "description": "Callback for when the button is pressed.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\"",
+          "required": false,
+          "values": ["xs", "sm", "md", "lg", "xl", "2xl"],
+          "default": "md",
+          "description": "The size of the button",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "required": false,
+          "values": ["button", "submit", "reset"],
+          "default": "button",
+          "description": "The HTML type of the button",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "variant",
+          "type": "\"solid\" | \"soft\" | \"subtle\" | \"outline\" | \"ghost\" | \"plain\" | \"custom\" | \"glass\" | \"link\"",
+          "required": false,
+          "values": [
+            "solid",
+            "soft",
+            "subtle",
+            "outline",
+            "ghost",
+            "plain",
+            "custom",
+            "glass",
+            "link"
+          ],
+          "default": "solid",
+          "description": "The button variant. `glass` is a translucent, color-less fill (it ignores\n`color`) for use over a colored or imaged surface. `link` is inline, with\nno fill or side padding, and underlines on hover.",
+          "deprecatedAliases": [
+            {
+              "arg": "appearance",
+              "values": {
+                "default": "solid",
+                "outlined": "outline",
+                "minimal": "plain",
+                "soft": "subtle",
+                "tonal": "soft"
+              }
+            }
+          ]
+        }
+      ],
+      "variants": {
+        "variant": {
+          "values": [
+            "solid",
+            "soft",
+            "subtle",
+            "outline",
+            "ghost",
+            "plain",
+            "custom",
+            "glass",
+            "link"
+          ],
+          "default": "solid"
+        },
+        "isLoading": {
+          "values": ["true"],
+          "default": null
+        },
+        "color": {
+          "values": [
+            "neutral",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "primary"
+        },
+        "size": {
+          "values": ["xs", "sm", "md", "lg", "xl", "2xl"],
+          "default": "md"
+        },
+        "isInGroup": {
+          "values": ["true"],
+          "default": null
+        }
+      },
+      "slots": [],
+      "blocks": [
+        {
+          "name": "default",
+          "yields": "[{ classNames: string; isLoading: boolean; }]",
+          "params": [
+            {
+              "type": "Object",
+              "properties": [
+                {
+                  "name": "classNames",
+                  "type": "string"
+                },
+                {
+                  "name": "isLoading",
+                  "type": "boolean"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "icon",
+          "yields": "[]",
+          "params": []
+        },
+        {
+          "name": "loading",
+          "yields": "[]",
+          "params": []
+        }
+      ],
+      "deprecatedImports": ["@frontile/buttons"]
+    },
+    {
+      "name": "ButtonGroup",
+      "import": "import { ButtonGroup } from 'frontile';",
+      "category": "buttons",
+      "description": "A button group is used to group buttons whose actions are related.",
+      "source": "src/components/buttons/button-group.gts",
+      "element": "HTMLDivElement",
+      "recipe": "buttonGroup",
+      "args": [
+        {
+          "name": "appearance",
+          "type": "\"soft\" | \"custom\" | \"default\" | \"outlined\" | \"minimal\" | \"tonal\"",
+          "required": false,
+          "values": [
+            "soft",
+            "custom",
+            "default",
+            "outlined",
+            "minimal",
+            "tonal"
+          ],
+          "default": null,
+          "description": "",
+          "deprecated": "Use `variant`. `default` is now `solid`, `outlined` is `outline`, and `minimal` is `plain`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Custom class name, it will override the default ones using Tailwind Merge library.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "color",
+          "type": "\"neutral\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "values": [
+            "neutral",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "neutral",
+          "description": "The color of the button",
+          "deprecatedAliases": [
+            {
+              "arg": "intent",
+              "values": {
+                "default": "neutral"
+              }
+            }
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "values": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": null,
+          "description": "",
+          "deprecated": "Use `color`. `default` is now `neutral`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\"",
+          "required": false,
+          "values": ["xs", "sm", "md", "lg", "xl", "2xl"],
+          "default": "md",
+          "description": "The size of the button",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "variant",
+          "type": "\"solid\" | \"soft\" | \"subtle\" | \"outline\" | \"ghost\" | \"plain\" | \"custom\" | \"glass\" | \"link\"",
+          "required": false,
+          "values": [
+            "solid",
+            "soft",
+            "subtle",
+            "outline",
+            "ghost",
+            "plain",
+            "custom",
+            "glass",
+            "link"
+          ],
+          "default": "solid",
+          "description": "The button variant. `glass` is a translucent, color-less fill (it ignores\n`color`) for use over a colored or imaged surface. `link` is inline, with\nno fill or side padding, and underlines on hover.",
+          "deprecatedAliases": [
+            {
+              "arg": "appearance",
+              "values": {
+                "default": "solid",
+                "outlined": "outline",
+                "minimal": "plain",
+                "soft": "subtle",
+                "tonal": "soft"
+              }
+            }
+          ]
+        }
+      ],
+      "variants": {},
+      "slots": [],
+      "blocks": [
+        {
+          "name": "default",
+          "yields": "[{ Button: Button (isInGroup bound); ToggleButton: ToggleButton (isInGroup bound); }]",
+          "params": [
+            {
+              "type": "Object",
+              "properties": [
+                {
+                  "name": "Button",
+                  "type": "Button (isInGroup bound)"
+                },
+                {
+                  "name": "ToggleButton",
+                  "type": "ToggleButton (isInGroup bound)"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "deprecatedImports": ["@frontile/buttons"]
+    },
+    {
+      "name": "Checkbox",
+      "import": "import { Checkbox } from 'frontile';",
+      "category": "forms",
+      "description": "A standalone checkbox component that allows users to select or deselect individual options.",
+      "source": "src/components/forms/checkbox.gts",
+      "element": "HTMLInputElement",
+      "recipe": "checkbox",
+      "args": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Whether the checkbox is checked. Pair with `onChange` to control the\ncheckbox; leave it unset to let the element track its own state.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "classes",
+          "type": "SlotsToClasses<\"base\" | \"input\" | \"label\" | \"labelContainer\">",
+          "required": false,
+          "default": null,
+          "description": "Class names for each slot of the component, merged with the theme's.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Help text rendered between the label and the control, and referenced by the\nids `describedBy` returns.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "errors",
+          "type": "string | string[]",
+          "required": false,
+          "default": null,
+          "description": "Validation messages for the field. A non-empty value also marks the control\ninvalid, and an array is joined with `; ` when displayed.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Whether the field is disabled. FormControl passes this through for styling;\nthe control it wraps is responsible for the `disabled` attribute.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Marks the control invalid without supplying messages, for validation that is\nreported elsewhere.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Whether the field is required. Adds an asterisk to the label; it does not\nset the `required` attribute on the control itself.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The label text rendered above the control and associated with it via `for`.\nUse the `:label` block instead when the label needs markup.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The name attribute of the underlying input, used when the checkbox is\nsubmitted as part of a form.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onBlur",
+          "type": "() => void",
+          "required": false,
+          "default": null,
+          "description": "Callback when onblur is triggered",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onChange",
+          "type": "(value: boolean, event: Event) => void",
+          "required": false,
+          "default": null,
+          "description": "Callback when onchange is triggered",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "values": ["sm", "md", "lg"],
+          "default": "md",
+          "description": "The size of the checkbox and its label.",
+          "deprecatedAliases": []
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["sm", "md", "lg"],
+          "default": "md"
+        }
+      },
+      "slots": ["base", "input", "label", "labelContainer"],
+      "blocks": [],
+      "deprecatedImports": ["@frontile/forms"]
+    },
+    {
+      "name": "Chip",
+      "import": "import { Chip } from 'frontile';",
+      "category": "buttons",
+      "description": "Chips are compact, pill-shaped tokens \u2014 a filter that has been applied, a removable value in a multi-select field, an input-like token.",
+      "source": "src/components/buttons/chip.gts",
+      "element": "HTMLDivElement",
+      "recipe": "chip",
+      "args": [
+        {
+          "name": "appearance",
+          "type": "\"default\" | \"outlined\" | \"faded\"",
+          "required": false,
+          "values": ["default", "outlined", "faded"],
+          "default": null,
+          "description": "",
+          "deprecated": "Use `variant`. `default` is now `solid`, `outlined` is `outline`, and `faded` is `soft`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Custom class name, it will override the default ones using Tailwind Merge library.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "closeButtonTabIndex",
+          "type": "string | number",
+          "required": false,
+          "default": null,
+          "defaultText": "undefined (the close button is a normal tab stop)",
+          "description": "`tabindex` for the close button.\n\nSet to `-1` when chips sit inside another control (a multi-select field,\nsay) and the close button should stay a pointer affordance: every chip\nwould otherwise cost a Tab stop before the control itself is reached.\nWhoever does this owes keyboard users another way to remove a chip.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "closeButtonTitle",
+          "type": "string",
+          "required": false,
+          "default": "Close",
+          "description": "The accessible name of the close button. Every close button would\notherwise be announced as just \"Close\", which does not say *what* is\nbeing removed \u2014 worth setting when several chips sit together.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "color",
+          "type": "\"neutral\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "values": [
+            "neutral",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": null,
+          "description": "The color of the chip.",
+          "deprecatedAliases": [
+            {
+              "arg": "intent",
+              "values": {
+                "default": "neutral"
+              }
+            }
+          ]
+        },
+        {
+          "name": "intent",
+          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "values": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": null,
+          "description": "",
+          "deprecated": "Use `color`. `default` is now `neutral`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Dims the chip and disables its close button, if any.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": false,
+          "default": null,
+          "description": "Function to be called when clicking on the close button.\nIf you pass this argument, the close button will be visible.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "radius",
+          "type": "\"sm\" | \"lg\" | \"none\" | \"full\"",
+          "required": false,
+          "values": ["sm", "lg", "none", "full"],
+          "default": null,
+          "description": "",
+          "deprecated": "Ignored. Chip is always a pill; use `Badge` for a squared label.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"2xs\"",
+          "required": false,
+          "values": ["xs", "sm", "md", "lg", "xl", "2xl", "2xs"],
+          "default": "xs",
+          "description": "The size of the chip. Uses Button's size names and text size: the same\n`@size` gives the same label text size on Chip, Badge and Button.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "variant",
+          "type": "\"solid\" | \"soft\" | \"outline\"",
+          "required": false,
+          "values": ["solid", "soft", "outline"],
+          "default": "solid",
+          "description": "The chip variant.",
+          "deprecatedAliases": [
+            {
+              "arg": "appearance",
+              "values": {
+                "default": "solid",
+                "outlined": "outline",
+                "faded": "soft"
+              }
+            }
+          ]
+        },
+        {
+          "name": "withDot",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Adds a dot before the content, colored by `@color`. On the `solid`\nvariant the dot takes the chip's text color, since the chip's\nbackground is already the chip's color.",
+          "deprecatedAliases": []
+        }
+      ],
+      "variants": {
+        "isDisabled": {
+          "values": ["true"],
+          "default": null
+        },
+        "variant": {
+          "values": ["solid", "outline", "soft"],
+          "default": "solid"
+        },
+        "color": {
+          "values": [
+            "neutral",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "neutral"
+        },
+        "size": {
+          "values": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl"],
+          "default": "xs"
+        }
+      },
+      "slots": [],
+      "blocks": [
+        {
+          "name": "default",
+          "yields": "[]",
+          "params": []
+        }
+      ],
+      "deprecatedImports": ["@frontile/buttons"]
+    },
+    {
+      "name": "CloseButton",
+      "import": "import { CloseButton } from 'frontile';",
+      "category": "buttons",
+      "description": "This component provides the commonly used Close Button with an icon.",
+      "source": "src/components/buttons/close-button.gts",
+      "element": "HTMLButtonElement",
+      "recipe": "closeButton",
+      "args": [
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Additional class for close button element",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onClick",
+          "type": "(event: Event) => void",
+          "required": false,
+          "default": null,
+          "description": "Deprecated: The function to call when button is clicked",
+          "deprecated": "Use onPress instead for better cross-platform support",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onPress",
+          "type": "(event: PressEvent) => void",
+          "required": false,
+          "default": null,
+          "description": "The function to call when button is pressed",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+          "required": false,
+          "values": ["xs", "sm", "md", "lg", "xl"],
+          "default": "lg",
+          "description": "The icon size",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "default": "Close",
+          "description": "The title of the close button",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "variant",
+          "type": "\"soft\" | \"subtle\" | \"ghost\" | \"transparent\"",
+          "required": false,
+          "values": ["soft", "subtle", "ghost", "transparent"],
+          "default": "ghost",
+          "description": "The button's look. `transparent` and `subtle` are deprecated aliases of\n`ghost` and `soft`.",
+          "deprecatedAliases": [
+            {
+              "value": "transparent",
+              "replacement": "ghost"
+            },
+            {
+              "value": "subtle",
+              "replacement": "soft"
+            }
+          ]
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["xs", "sm", "md", "lg", "xl"],
+          "default": "md"
+        },
+        "variant": {
+          "values": ["ghost", "soft"],
+          "default": "ghost"
+        }
+      },
+      "slots": [],
+      "blocks": [
+        {
+          "name": "default",
+          "yields": "[string]",
+          "params": [
+            {
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "deprecatedImports": ["@frontile/buttons"]
+    },
+    {
+      "name": "Input",
+      "import": "import { Input } from 'frontile';",
+      "category": "forms",
+      "description": "A text input component with support for labels, validation, start/end content, and a clearable option.",
+      "source": "src/components/forms/input.gts",
+      "element": "HTMLInputElement",
+      "recipe": "input",
+      "args": [
+        {
+          "name": "classes",
+          "type": "SlotsToClasses<\"base\" | \"innerContainer\" | \"startContent\" | \"endContent\" | \"input\">",
+          "required": false,
+          "default": null,
+          "description": "Class names for each slot of the component, merged with the theme's.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Help text rendered between the label and the control, and referenced by the\nids `describedBy` returns.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "endContentPointerEvents",
+          "type": "\"none\" | \"auto\"",
+          "required": false,
+          "values": ["none", "auto"],
+          "default": "auto",
+          "description": "Controls pointer-events property of endContent.\nIf you want to pass the click event to the input, set it to `none`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "errors",
+          "type": "string | string[]",
+          "required": false,
+          "default": null,
+          "description": "Validation messages for the field. A non-empty value also marks the control\ninvalid, and an array is joined with `; ` when displayed.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isClearable",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Whether to include a clear button",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Whether the field is disabled. FormControl passes this through for styling;\nthe control it wraps is responsible for the `disabled` attribute.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Marks the control invalid without supplying messages, for validation that is\nreported elsewhere.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Whether the field is required. Adds an asterisk to the label; it does not\nset the `required` attribute on the control itself.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The label text rendered above the control and associated with it via `for`.\nUse the `:label` block instead when the label needs markup.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The name attribute of the underlying input, used when the input is\nsubmitted as part of a form.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onBlur",
+          "type": "() => void",
+          "required": false,
+          "default": null,
+          "description": "Callback when onblur is triggered",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string, event?: InputEvent) => void",
+          "required": false,
+          "default": null,
+          "description": "Callback when onchange is triggered",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onInput",
+          "type": "(value: string, event?: InputEvent) => void",
+          "required": false,
+          "default": null,
+          "description": "Callback when oninput is triggered",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "values": ["sm", "md", "lg"],
+          "default": "md",
+          "description": "The size of the input and its label.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "startContentPointerEvents",
+          "type": "\"none\" | \"auto\"",
+          "required": false,
+          "values": ["none", "auto"],
+          "default": "auto",
+          "description": "Controls pointer-events property of startContent.\nIf you want to pass the click event to the input, set it to `none`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "default": "text",
+          "description": "The type attribute of the underlying input element.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The value of the input. Pair with `onInput` or `onChange` to control the\ninput; leave it unset to let the element track its own value.",
+          "deprecatedAliases": []
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["sm", "md", "lg"],
+          "default": "md"
+        },
+        "hasStartContent": {
+          "values": ["true"],
+          "default": null
+        },
+        "hasEndContent": {
+          "values": ["true"],
+          "default": null
+        },
+        "hasChips": {
+          "values": ["true"],
+          "default": null
+        },
+        "startContentPointerEvents": {
+          "values": ["auto", "none"],
+          "default": null
+        },
+        "endContentPointerEvents": {
+          "values": ["auto", "none"],
+          "default": null
+        }
+      },
+      "slots": [
+        "base",
+        "innerContainer",
+        "startContent",
+        "endContent",
+        "input"
+      ],
+      "blocks": [
+        {
+          "name": "endContent",
+          "yields": "[]",
+          "params": []
+        },
+        {
+          "name": "startContent",
+          "yields": "[]",
+          "params": []
+        }
+      ],
+      "deprecatedImports": ["@frontile/forms"]
+    },
+    {
+      "name": "Radio",
+      "import": "import { Radio } from 'frontile';",
+      "category": "forms",
+      "description": "A radio button component that allows users to select a single option from a group of choices.",
+      "source": "src/components/forms/radio.gts",
+      "element": "HTMLInputElement",
+      "recipe": "radio",
+      "args": [
+        {
+          "name": "checkedValue",
+          "type": "T",
+          "required": false,
+          "default": null,
+          "description": "The currently selected value of the group. This radio renders as checked\nwhen it equals `value`. Usually supplied by RadioGroup rather than set\ndirectly.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "classes",
+          "type": "SlotsToClasses<\"base\" | \"input\" | \"label\" | \"labelContainer\">",
+          "required": false,
+          "default": null,
+          "description": "Class names for each slot of the component, merged with the theme's.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Help text rendered between the label and the control, and referenced by the\nids `describedBy` returns.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "errors",
+          "type": "string | string[]",
+          "required": false,
+          "default": null,
+          "description": "Validation messages for the field. A non-empty value also marks the control\ninvalid, and an array is joined with `; ` when displayed.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Whether the field is disabled. FormControl passes this through for styling;\nthe control it wraps is responsible for the `disabled` attribute.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Marks the control invalid without supplying messages, for validation that is\nreported elsewhere.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Whether the field is required. Adds an asterisk to the label; it does not\nset the `required` attribute on the control itself.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The label text rendered above the control and associated with it via `for`.\nUse the `:label` block instead when the label needs markup.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The name attribute shared by the radios in a group, which is what makes the\nbrowser treat them as mutually exclusive.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onBlur",
+          "type": "() => void",
+          "required": false,
+          "default": null,
+          "description": "Callback when onblur is triggered",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onChange",
+          "type": "(value: T, event: Event) => void",
+          "required": false,
+          "default": null,
+          "description": "Callback when onchange is triggered",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "values": ["sm", "md", "lg"],
+          "default": "md",
+          "description": "The size of the radio and its label.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "required": true,
+          "default": null,
+          "description": "The value this radio represents. It is passed to `onChange` when the radio\nis selected, and compared against `checkedValue` to decide whether it is.",
+          "deprecatedAliases": []
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["sm", "md", "lg"],
+          "default": "md"
+        }
+      },
+      "slots": ["base", "input", "label", "labelContainer"],
+      "blocks": [],
+      "deprecatedImports": ["@frontile/forms"]
+    },
+    {
+      "name": "Select",
+      "import": "import { Select } from 'frontile';",
+      "category": "forms",
+      "description": "`Select` is a dropdown component.",
+      "source": "src/components/forms/select/select.gts",
+      "element": "HTMLDivElement",
+      "recipe": "select",
+      "args": [
+        {
+          "name": "allowEmpty",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "appearance",
+          "type": "\"default\" | \"outlined\" | \"faded\"",
+          "required": false,
+          "values": ["default", "outlined", "faded"],
+          "default": null,
+          "description": "",
+          "deprecated": "Use `variant`. `default` is now `solid`, `outlined` is `outline`, and `faded` is `subtle`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "backdrop",
+          "type": "\"faded\" | \"none\" | \"transparent\" | \"blur\"",
+          "required": false,
+          "values": ["faded", "none", "transparent", "blur"],
+          "default": null,
+          "description": "How the area behind the overlay is rendered: `none` omits the backdrop\nentirely, `transparent` keeps it clickable but invisible, `faded` dims the\npage, and `blur` blurs it.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "backdropTransition",
+          "type": "Object",
+          "required": false,
+          "default": null,
+          "description": "Transition classes for the backdrop, overriding the defaults used when it\nfades in and out.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "blockScroll",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "description": "Whether scrolling should be blocked when the select dropdown is open.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "chip",
+          "type": "Object",
+          "required": false,
+          "default": null,
+          "description": "Not applicable in single selection mode.\nVariant of the chips rendered for each selected option.\nOnly applies when `@selectedItemsDisplay` is `'chips'` (the default).\n\nOptions are the same ones {@link Chip } itself accepts (`variant`,\n`color`, `size`, `withDot`), but Select applies its own\ndefaults tuned for sitting inside a field, rather than Chip's:\n- `variant` defaults to `'soft'`\n- `color` defaults to the Select's own `@color`, so `@color=\"primary\"`\n  colors the listbox items and the chips together\n- `size` defaults to `'xs'`\n- `withDot` falls back to Chip's own default",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "classes",
+          "type": "SlotsToClasses<\"icon\" | \"base\" | \"innerContainer\" | \"startContent\" | \"endContent\" | \"input\" | \"listbox\" | \"clearButton\" | \"emptyContent\" | \"displayLimitContent\" | \"placeholder\" | \"chipsField\" | \"chipsContainer\" | \"chip\">",
+          "required": false,
+          "default": null,
+          "description": "Custom classes to style different slots within the select component.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "closeOnEscapeKey",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "description": "Whether to close when the escape key is pressed",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "closeOnItemSelect",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "description": "Whether the select should close upon selecting an item.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "closeOnOutsideClick",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "description": "Whether to close when the area outside (the backdrop) is clicked",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "color",
+          "type": "\"neutral\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "values": [
+            "neutral",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": null,
+          "description": "The color of each item",
+          "deprecatedAliases": [
+            {
+              "arg": "intent",
+              "values": {
+                "default": "neutral"
+              }
+            }
+          ]
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Help text rendered between the label and the control, and referenced by the\nids `describedBy` returns.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "didClose",
+          "type": "() => void",
+          "required": false,
+          "default": null,
+          "description": "Callback when closing has finished, including any exit transition.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "disabledKeys",
+          "type": "string[]",
+          "required": false,
+          "default": null,
+          "description": "",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "disableFocusTrap",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "description": "Whether the focus trap should be disabled when the dropdown is open.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "disableTransitions",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Disable css transitions",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "displayLimit",
+          "type": "number",
+          "required": false,
+          "default": null,
+          "defaultText": "undefined (every option is rendered)",
+          "description": "The most options the dropdown renders at once.\n\nEvery rendered option is DOM to build, and to rebuild on each keystroke as\nthe matches change, so a list of hundreds of options makes typing in the\nfilter lag. With a limit, only the first `displayLimit` matches are\nrendered, in the order the filter ranked them, and the\n`displayLimitContent` block says how many more there are. The rest are\nreached by typing a narrower query.\n\nSelected options are always rendered, even past the limit.\n\nRequires `@isFilterable`: without a filter, the options past the limit\ncould not be reached at all. Options passed in block form are not\ncounted or limited. The hidden native `<select>` that carries the form\nvalue holds the same number of options, from the unfiltered list, plus\nevery selected one, so the form value is never affected.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "endContentPointerEvents",
+          "type": "\"none\" | \"auto\"",
+          "required": false,
+          "values": ["none", "auto"],
+          "default": "none",
+          "description": "Controls pointer-events property of endContent.\nDefaults to `none` to pass click events to the input. If your content\nneeds to capture events, add the `pointer-events-auto` class to that element.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "errors",
+          "type": "string | string[]",
+          "required": false,
+          "default": null,
+          "description": "Validation messages for the field. A non-empty value also marks the control\ninvalid, and an array is joined with `; ` when displayed.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "filter",
+          "type": "FilterFn",
+          "required": false,
+          "default": null,
+          "description": "Function to filter the items in the select.\n\nThe default implementation ranks by relevance, so the closest match is\nlisted first rather than whichever match came first in `@items`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "flipOptions",
+          "type": "{ mainAxis?: boolean; crossAxis?: boolean | \"alignment\"; fallbackPlacements?: Placement[]; fallbackStrategy?: \"bestFit\" | \"initialPlacement\"; fallbackAxisSideDirection?: \"start\" | ... 1 more ... | \"none\"; ... 5 more ...; boundary?: Boundary; }",
+          "required": false,
+          "default": null,
+          "description": "Options for the floating-ui flip middleware, which moves the content to\nthe opposite side when it would overflow the viewport.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "focusTrapOptions",
+          "type": "any",
+          "required": false,
+          "default": null,
+          "defaultText": "{ clickOutsideDeactivates: true, allowOutsideClick: true }, except that a press in a notification does not deactivate the trap",
+          "description": "Focus trap options",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "hideDisplayLimitContent",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "If true, hides the display limit content when `@displayLimit` leaves\noptions out.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "hideEmptyContent",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "If true, hides the empty content when there are no options available.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The unique identifier for the select component.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "inputSize",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "values": ["sm", "md", "lg"],
+          "default": null,
+          "description": "Defines the input size of the select.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "intent",
+          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "values": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": null,
+          "description": "",
+          "deprecated": "Use `color`. `default` is now `neutral`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isClearable",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Whether to include a clear button in the select component.\nIf enabled, this allows users to clear the selection.\n\nThis option deliberately overrides `allowEmpty`: that argument governs\ndeselecting an *option* (the listbox and the chips both refuse to remove\nthe last one without it), while this is a separate affordance you opt into\nfor exactly the purpose of emptying the field. Since `allowEmpty` defaults\nto false, honouring it here would render the button dead by default.\n\nNo clear button is rendered on a disabled Select, or with nothing selected.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Whether the field is disabled. FormControl passes this through for styling;\nthe control it wraps is responsible for the `disabled` attribute.\nWhether the select should be disabled, preventing user interaction.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isFilterable",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Allows filtering of the items in the select dropdown.\nIf true, a search input is displayed for filtering.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Marks the control invalid without supplying messages, for validation that is\nreported elsewhere.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "If true, the select will show a loading spinner instead of the dropdown icon.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Whether the field is required. Adds an asterisk to the label; it does not\nset the `required` attribute on the control itself.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "items",
+          "type": "T[]",
+          "required": false,
+          "default": null,
+          "description": "",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The label text rendered above the control and associated with it via `for`.\nUse the `:label` block instead when the label needs markup.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "middleware",
+          "type": "{ name: string; options?: any; fn: (state: { placement: Placement; strategy: Strategy; x: number; y: number; initialPlacement: Placement; middlewareData: MiddlewareData; rects: ElementRects; platform: { ...; } & Platform; elements: Elements; }) => Promisable<...>; }[]",
+          "required": false,
+          "default": null,
+          "description": "Additional floating-ui middleware, for positioning behavior beyond what\n`placement`, `offsetOptions`, `flipOptions`, and `shiftOptions` cover.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The name attribute for the select component, useful for form submissions.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "offsetOptions",
+          "type": "OffsetOptions",
+          "required": false,
+          "default": 5,
+          "description": "",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onAction",
+          "type": "(key: string) => void",
+          "required": false,
+          "default": null,
+          "description": "",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onBlur",
+          "type": "() => void",
+          "required": false,
+          "default": null,
+          "description": "Callback fired when focus leaves the Select.\n\n\"Leaves the Select\" means the whole control: the field *and* its dropdown,\nwhich is rendered outside the field in the DOM. Moving focus between them\n-- which is what clicking an option does -- is not a blur, so this does not\nfire while the user is picking options, in either selection mode. It fires\nonce, when focus lands somewhere outside the control (or nowhere, with the\ndropdown closed).\n\nThis is what `Field` drives blur validation from.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "((key: string) => void) | ((keys: string[]) => void)",
+          "required": false,
+          "default": null,
+          "description": "Callback fired when the selection changes in single mode.\n\nUpdate your `@selectedKey` state in this callback to maintain two-way binding.\nCallback fired when the selection changes in multiple mode.\n\nUpdate your `@selectedKeys` state in this callback to maintain two-way binding.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The placeholder text displayed when no option is selected.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "placement",
+          "type": "\"top\" | \"top-start\" | \"top-end\" | \"right\" | \"right-start\" | \"right-end\" | \"bottom\" | \"bottom-start\" | \"bottom-end\" | \"left\" | \"left-start\" | \"left-end\"",
+          "required": false,
+          "values": [
+            "top",
+            "top-start",
+            "top-end",
+            "right",
+            "right-start",
+            "right-end",
+            "bottom",
+            "bottom-start",
+            "bottom-end",
+            "left",
+            "left-start",
+            "left-end"
+          ],
+          "default": "bottom-start",
+          "description": "Placement of the menu when open",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "popoverSize",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"trigger\"",
+          "required": false,
+          "values": ["sm", "md", "lg", "trigger"],
+          "default": "trigger",
+          "description": "Defines the size of the popover dropdown.\n- 'sm': Small\n- 'md': Medium\n- 'lg': Large\n- 'trigger': Same size as the trigger",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "renderInPlace",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Whether to render in place or in the specified/default destination",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "selectedItemsDisplay",
+          "type": "\"text\" | \"chips\"",
+          "required": false,
+          "values": ["text", "chips"],
+          "default": "chips",
+          "description": "Not applicable in single selection mode.\nHow the selected options are presented in the trigger.\n\n- `'chips'`: each selection renders as a removable {@link Chip }.\n- `'text'`: the selections render as a comma-joined string.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "selectedKey",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The currently selected key for single selection mode.\n\n**Data Flow:**\n- Pass this to set the initial selection\n- Update this in your `onSelectionChange` handler to maintain two-way binding\n- The component calls `onSelectionChange` whenever the user changes the selection\nMultiple selection mode takes `selectedKeys`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "selectedKeys",
+          "type": "string[]",
+          "required": false,
+          "default": null,
+          "description": "Single selection mode takes `selectedKey`.\nThe currently selected keys for multiple selection mode.\n\n**Data Flow:**\n- Pass this to set the initial selection (array of keys)\n- Update this in your `onSelectionChange` handler to maintain two-way binding\n- The component calls `onSelectionChange` whenever the user changes the selection",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "selectionMode",
+          "type": "\"single\" | \"multiple\"",
+          "required": false,
+          "values": ["single", "multiple"],
+          "default": "single",
+          "description": "Determines the selection mode of the select component.\n- 'single': Only one item can be selected at a time.\nDetermines the selection mode of the select component.\n- 'multiple': Allows multiple selections.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "shiftOptions",
+          "type": "{ mainAxis?: boolean; crossAxis?: boolean; rootBoundary?: RootBoundary; elementContext?: ElementContext; altBoundary?: boolean; padding?: Padding; limiter?: { ...; }; boundary?: Boundary; }",
+          "required": false,
+          "default": null,
+          "defaultText": "{ padding: 16 }",
+          "description": "Options for the floating-ui shift middleware, which nudges the content\nalong its axis to keep it in view.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "startContentPointerEvents",
+          "type": "\"none\" | \"auto\"",
+          "required": false,
+          "values": ["none", "auto"],
+          "default": "auto",
+          "description": "Controls pointer-events property of startContent.\nIf you want to pass the click event to the input, set it to `none`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "strategy",
+          "type": "Strategy",
+          "required": false,
+          "values": ["absolute", "fixed"],
+          "default": "absolute",
+          "description": "",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "target",
+          "type": "string | Element",
+          "required": false,
+          "default": null,
+          "description": "The target where to render the portal.\nThere are 3 options: 1) `Element` object, 2) element id, 3) portal target name.\n\nFor element id, string must be prefixed with `#`.\nIf no value is passed in, we will render to the closest unnamed portal target,\nparent portal or `document.body`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "transition",
+          "type": "Object",
+          "required": false,
+          "default": null,
+          "defaultText": "{name: 'overlay-transition--scale'}",
+          "description": "The transition to be used in the Modal.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "transitionDuration",
+          "type": "number",
+          "required": false,
+          "default": 200,
+          "description": "Duration of the animation",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "variant",
+          "type": "\"solid\" | \"subtle\" | \"outline\"",
+          "required": false,
+          "values": ["solid", "subtle", "outline"],
+          "default": "solid",
+          "description": "The variant of each item.",
+          "deprecatedAliases": [
+            {
+              "arg": "appearance",
+              "values": {
+                "default": "solid",
+                "outlined": "outline",
+                "faded": "subtle"
+              }
+            }
+          ]
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["sm", "md", "lg"],
+          "default": "md"
+        },
+        "hasChips": {
+          "values": ["true", "false"],
+          "default": null
+        },
+        "isFilterable": {
+          "values": ["true", "false"],
+          "default": null
+        },
+        "hasSelection": {
+          "values": ["true", "false"],
+          "default": null
+        },
+        "hasStartContent": {
+          "values": ["true"],
+          "default": null
+        },
+        "hasEndContent": {
+          "values": ["true"],
+          "default": null
+        },
+        "startContentPointerEvents": {
+          "values": ["auto", "none"],
+          "default": null
+        },
+        "endContentPointerEvents": {
+          "values": ["auto", "none"],
+          "default": null
+        }
+      },
+      "slots": [
+        "icon",
+        "base",
+        "innerContainer",
+        "startContent",
+        "endContent",
+        "input",
+        "listbox",
+        "clearButton",
+        "emptyContent",
+        "displayLimitContent",
+        "placeholder",
+        "chipsField",
+        "chipsContainer",
+        "chip"
+      ],
+      "blocks": [
+        {
+          "name": "default",
+          "yields": "[{ Item: ListboxItem (manager bound); Group: ListboxGroup (manager bound); }]",
+          "params": [
+            {
+              "type": "Object",
+              "properties": [
+                {
+                  "name": "Item",
+                  "type": "ListboxItem (manager bound)"
+                },
+                {
+                  "name": "Group",
+                  "type": "ListboxGroup (manager bound)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "displayLimitContent",
+          "yields": "[DisplayLimitContentArgs]",
+          "params": [
+            {
+              "type": "Object",
+              "properties": [
+                {
+                  "name": "shown",
+                  "type": "number"
+                },
+                {
+                  "name": "total",
+                  "type": "number"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "emptyContent",
+          "yields": "[]",
+          "params": []
+        },
+        {
+          "name": "endContent",
+          "yields": "[]",
+          "params": []
+        },
+        {
+          "name": "item",
+          "yields": "[{ item: T; key: string; label: string; Item: ListboxItem (manager, item bound); }]",
+          "params": [
+            {
+              "type": "Object",
+              "properties": [
+                {
+                  "name": "item",
+                  "type": "T"
+                },
+                {
+                  "name": "key",
+                  "type": "string"
+                },
+                {
+                  "name": "label",
+                  "type": "string"
+                },
+                {
+                  "name": "Item",
+                  "type": "ListboxItem (manager, item bound)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "selectedItem",
+          "yields": "[SelectedItemBlockArg<T>]",
+          "params": [
+            {
+              "type": "Object",
+              "properties": [
+                {
+                  "name": "item",
+                  "type": "T"
+                },
+                {
+                  "name": "key",
+                  "type": "string"
+                },
+                {
+                  "name": "label",
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "startContent",
+          "yields": "[]",
+          "params": []
+        }
+      ],
+      "deprecatedImports": ["@frontile/forms"]
+    },
+    {
+      "name": "Switch",
+      "import": "import { Switch } from 'frontile';",
+      "category": "forms",
+      "description": "A toggle control that allows users to switch between two states (on/off, enabled/disabled).",
+      "source": "src/components/forms/switch.gts",
+      "element": "HTMLInputElement",
+      "recipe": "switchInput",
+      "args": [
+        {
+          "name": "classes",
+          "type": "SlotsToClasses<\"base\" | \"startContent\" | \"endContent\" | \"label\" | \"labelContainer\" | \"wrapper\" | \"hiddenInput\" | \"thumb\">",
+          "required": false,
+          "default": null,
+          "description": "Custom classes to style different slots of the Switch component.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "color",
+          "type": "\"neutral\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "values": [
+            "neutral",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "primary",
+          "description": "The color of the Switch.",
+          "deprecatedAliases": [
+            {
+              "arg": "intent",
+              "values": {
+                "default": "neutral"
+              }
+            }
+          ]
+        },
+        {
+          "name": "defaultSelected",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Sets the initial selected state of the Switch when used in uncontrolled mode.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Help text rendered between the label and the control, and referenced by the\nids `describedBy` returns.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "errors",
+          "type": "string | string[]",
+          "required": false,
+          "default": null,
+          "description": "Validation messages for the field. A non-empty value also marks the control\ninvalid, and an array is joined with `; ` when displayed.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "intent",
+          "type": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "values": [
+            "default",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": null,
+          "description": "",
+          "deprecated": "Use `color`. `default` is now `neutral`.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Whether the Switch is disabled.\nWhen true, user interaction is prevented.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Marks the control invalid without supplying messages, for validation that is\nreported elsewhere.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Whether the field is required. Adds an asterisk to the label; it does not\nset the `required` attribute on the control itself.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isSelected",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Controls the current selected state of the Switch.\nWhen provided a boolean value, the component operates in a controlled mode.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The label text rendered above the control and associated with it via `for`.\nUse the `:label` block instead when the label needs markup.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The name attribute for the input element.\nUseful for form submissions.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onBlur",
+          "type": "() => void",
+          "required": false,
+          "default": null,
+          "description": "Callback triggered when the Switch loses focus (blur event).",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onChange",
+          "type": "((value: boolean, event: Event) => void) | ((value: boolean) => void)",
+          "required": false,
+          "default": null,
+          "description": "Callback triggered when the Switch value changes.\nReceives the new boolean value and, optionally, the triggering Event.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "values": ["sm", "md", "lg"],
+          "default": null,
+          "description": "The size of the Switch.",
+          "deprecatedAliases": []
+        }
+      ],
+      "variants": {
+        "isDisabled": {
+          "values": ["true"],
+          "default": "false"
+        },
+        "size": {
+          "values": ["sm", "md", "lg"],
+          "default": "md"
+        },
+        "color": {
+          "values": [
+            "neutral",
+            "primary",
+            "secondary",
+            "tertiary",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "default": "primary"
+        }
+      },
+      "slots": [
+        "base",
+        "startContent",
+        "endContent",
+        "label",
+        "labelContainer",
+        "wrapper",
+        "hiddenInput",
+        "thumb"
+      ],
+      "blocks": [
+        {
+          "name": "endContent",
+          "yields": "[]",
+          "params": []
+        },
+        {
+          "name": "startContent",
+          "yields": "[]",
+          "params": []
+        },
+        {
+          "name": "thumbContent",
+          "yields": "[{ isSelected: boolean; }]",
+          "params": [
+            {
+              "type": "Object",
+              "properties": [
+                {
+                  "name": "isSelected",
+                  "type": "boolean"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "deprecatedImports": ["@frontile/forms"]
+    },
+    {
+      "name": "Table",
+      "import": "import { Table } from 'frontile';",
+      "category": "collections",
+      "description": "Renders structured data automatically from `@columns` and `@items`, with sticky headers, sorting, column visibility, and scrollable containers.",
+      "source": "src/components/collections/table/table.gts",
+      "element": "HTMLTableElement",
+      "recipe": "table",
+      "args": [
+        {
+          "name": "classes",
+          "type": "SlotsToClasses<\"base\" | \"separator\" | \"wrapper\" | \"empty\" | \"table\" | \"toolbar\" | \"thead\" | \"tbody\" | \"tfoot\" | \"tr\" | \"th\" | \"sortButton\" | \"sortIcon\" | \"columnVisibilityButton\" | \"columnVisibilityIcon\" | \"td\" | \"skeleton\" | \"skeletonRow\">",
+          "required": false,
+          "default": null,
+          "description": "Custom CSS classes for different table elements (wrapper, table, th, td, etc.)",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "columns",
+          "type": "TColumns",
+          "required": true,
+          "default": null,
+          "description": "Array of column configurations for automatic table generation",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "disabledKeys",
+          "type": "string[]",
+          "required": false,
+          "default": null,
+          "description": "Array of keys that should be disabled from selection",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "emptyContent",
+          "type": "ContentValue",
+          "required": false,
+          "default": null,
+          "description": "Content to display when no data items are provided",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "footerColumns",
+          "type": "ColumnConfig<T>[]",
+          "required": false,
+          "default": null,
+          "description": "Array of column configurations for automatic footer generation",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "getKey",
+          "type": "(item: T) => string",
+          "required": false,
+          "default": null,
+          "description": "Function to extract unique key from an item. Defaults to using keyAndLabelForItem helper.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "initialSort",
+          "type": "SortItem<T>",
+          "required": false,
+          "default": null,
+          "description": "Initial sort descriptor to apply on mount. Only used for initial render, subsequent changes are ignored.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isLoading",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Enable loading state styling and behavior",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isScrollable",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Enable scrolling for the table container",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isStickyFooter",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Make the table footer sticky during vertical scrolling",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isStickyHeader",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Make the table header sticky during vertical scrolling",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isStriped",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "description": "Enable striped rows (alternating background colors)",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "items",
+          "type": "T[]",
+          "required": true,
+          "default": null,
+          "description": "Array of data items to display in the table",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "layout",
+          "type": "\"auto\" | \"fixed\"",
+          "required": false,
+          "values": ["auto", "fixed"],
+          "default": "auto",
+          "description": "Table layout algorithm - 'auto' sizes columns by content, 'fixed' uses first row for sizing.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "loadingColor",
+          "type": "\"default\" | \"primary\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "values": ["default", "primary", "success", "warning", "danger"],
+          "default": "default",
+          "description": "Color variant for loading animation.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(selectedKeys: Set<string>) => void",
+          "required": false,
+          "default": null,
+          "description": "Callback when selection changes",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onSort",
+          "type": "(items: T[], sortDescriptor: SortItem<T>) => T[]",
+          "required": false,
+          "default": null,
+          "description": "Function to sort items when sorting is triggered. Receives the items array and sort descriptor. Returns sorted items.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "selectedKeys",
+          "type": "any",
+          "required": false,
+          "default": null,
+          "description": "Set of selected item keys",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "selectionColor",
+          "type": "\"default\" | \"primary\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "values": ["default", "primary", "success", "warning", "danger"],
+          "default": "primary",
+          "description": "Color variant for selection highlight.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "selectionMode",
+          "type": "SelectionMode",
+          "required": false,
+          "values": ["none", "single", "multiple"],
+          "default": "none",
+          "description": "Selection mode - 'none' (default), 'single' (row clicks only), or 'multiple' (with checkboxes).",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "showSelectAll",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "description": "Show \"select all\" checkbox in header (only for multiple selection mode).",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "values": ["sm", "md", "lg"],
+          "default": "md",
+          "description": "Size variant for table cells and headers.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "skeletonRows",
+          "type": "number",
+          "required": false,
+          "default": null,
+          "description": "Number of placeholder rows to render while loading with no items. Omit or 0 for no skeleton.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "stickyKeys",
+          "type": "string[]",
+          "required": false,
+          "default": null,
+          "description": "Array of item keys that should be sticky during vertical scrolling",
+          "deprecatedAliases": []
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["sm", "md", "lg"],
+          "default": "md"
+        },
+        "isLoading": {
+          "values": ["true"],
+          "default": null
+        },
+        "loadingColor": {
+          "values": ["default", "primary", "success", "warning", "danger"],
+          "default": "default"
+        },
+        "selectionColor": {
+          "values": ["default", "primary", "success", "warning", "danger"],
+          "default": "primary"
+        },
+        "layout": {
+          "values": ["auto", "fixed"],
+          "default": "auto"
+        },
+        "striped": {
+          "values": ["true"],
+          "default": null
+        },
+        "isSticky": {
+          "values": ["true"],
+          "default": null
+        },
+        "stickyPosition": {
+          "values": ["left", "right", "top", "bottom"],
+          "default": null
+        },
+        "isScrollable": {
+          "values": ["true"],
+          "default": null
+        },
+        "hasStickyHeader": {
+          "values": ["true"],
+          "default": null
+        },
+        "isInStickyRow": {
+          "values": ["true"],
+          "default": null
+        }
+      },
+      "slots": [
+        "base",
+        "separator",
+        "wrapper",
+        "empty",
+        "table",
+        "toolbar",
+        "thead",
+        "tbody",
+        "tfoot",
+        "tr",
+        "th",
+        "sortButton",
+        "sortIcon",
+        "columnVisibilityButton",
+        "columnVisibilityIcon",
+        "td",
+        "skeleton",
+        "skeletonRow"
+      ],
+      "blocks": [
+        {
+          "name": "bodyBottom",
+          "yields": "[{ columns: Column<T>[]; Row: SimpleTableRow (styleFns, classes bound); Cell: SimpleTableCell (styleFns, classes bound); }]",
+          "params": [
+            {
+              "type": "Object",
+              "properties": [
+                {
+                  "name": "columns",
+                  "type": "Column<T>[]"
+                },
+                {
+                  "name": "Row",
+                  "type": "SimpleTableRow (styleFns, classes bound)"
+                },
+                {
+                  "name": "Cell",
+                  "type": "SimpleTableCell (styleFns, classes bound)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "bodyTop",
+          "yields": "[{ columns: Column<T>[]; Row: SimpleTableRow (styleFns, classes bound); Cell: SimpleTableCell (styleFns, classes bound); }]",
+          "params": [
+            {
+              "type": "Object",
+              "properties": [
+                {
+                  "name": "columns",
+                  "type": "Column<T>[]"
+                },
+                {
+                  "name": "Row",
+                  "type": "SimpleTableRow (styleFns, classes bound)"
+                },
+                {
+                  "name": "Cell",
+                  "type": "SimpleTableCell (styleFns, classes bound)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "cell",
+          "yields": "[{ column: Column<T>; value: ContentValue; row: Row<T>; For: CellFor<T, TColumns> (column, registry bound); Default: CellDefault<T> (column, registry bound); }]",
+          "params": [
+            {
+              "type": "Object",
+              "properties": [
+                {
+                  "name": "column",
+                  "type": "Column<T>"
+                },
+                {
+                  "name": "value",
+                  "type": "ContentValue"
+                },
+                {
+                  "name": "row",
+                  "type": "Row<T>"
+                },
+                {
+                  "name": "For",
+                  "type": "CellFor<T, TColumns> (column, registry bound)"
+                },
+                {
+                  "name": "Default",
+                  "type": "CellDefault<T> (column, registry bound)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "default",
+          "yields": "never",
+          "params": []
+        },
+        {
+          "name": "empty",
+          "yields": "[]",
+          "params": []
+        },
+        {
+          "name": "header",
+          "yields": "[{ column: Column<T>; isSortable: boolean; sortDirection: string; isSorted: boolean; onSort: () => void; }]",
+          "params": [
+            {
+              "type": "Object",
+              "properties": [
+                {
+                  "name": "column",
+                  "type": "Column<T>"
+                },
+                {
+                  "name": "isSortable",
+                  "type": "boolean"
+                },
+                {
+                  "name": "sortDirection",
+                  "type": "string"
+                },
+                {
+                  "name": "isSorted",
+                  "type": "boolean"
+                },
+                {
+                  "name": "onSort",
+                  "type": "() => void"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "loading",
+          "yields": "[{ columns: Column<T>[]; }]",
+          "params": [
+            {
+              "type": "Object",
+              "properties": [
+                {
+                  "name": "columns",
+                  "type": "Column<T>[]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "toolbar",
+          "yields": "[{ ColumnVisibility: ColumnVisibility<T> (tableInstance bound); }]",
+          "params": [
+            {
+              "type": "Object",
+              "properties": [
+                {
+                  "name": "ColumnVisibility",
+                  "type": "ColumnVisibility<T> (tableInstance bound)"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "deprecatedImports": ["@frontile/collections"]
+    },
+    {
+      "name": "Textarea",
+      "import": "import { Textarea } from 'frontile';",
+      "category": "forms",
+      "description": "A textarea component for multi-line text input, with support for labels, validation, sizing, and accessibility.",
+      "source": "src/components/forms/textarea.gts",
+      "element": "HTMLTextAreaElement",
+      "recipe": "textarea",
+      "args": [
+        {
+          "name": "classes",
+          "type": "SlotsToClasses<\"base\" | \"innerContainer\" | \"startContent\" | \"endContent\" | \"input\">",
+          "required": false,
+          "default": null,
+          "description": "Class names for each slot of the component, merged with the theme's.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "Help text rendered between the label and the control, and referenced by the\nids `describedBy` returns.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "errors",
+          "type": "string | string[]",
+          "required": false,
+          "default": null,
+          "description": "Validation messages for the field. A non-empty value also marks the control\ninvalid, and an array is joined with `; ` when displayed.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The id attribute of the textarea, also used to associate the label and\ndescription with it. One is generated when this is omitted.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isDisabled",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Whether the field is disabled. FormControl passes this through for styling;\nthe control it wraps is responsible for the `disabled` attribute.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isInvalid",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Marks the control invalid without supplying messages, for validation that is\nreported elsewhere.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "isRequired",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Whether the field is required. Adds an asterisk to the label; it does not\nset the `required` attribute on the control itself.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The label text rendered above the control and associated with it via `for`.\nUse the `:label` block instead when the label needs markup.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "default": null,
+          "description": "The name attribute of the underlying textarea, used when it is submitted as\npart of a form.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onBlur",
+          "type": "() => void",
+          "required": false,
+          "default": null,
+          "description": "Callback when onblur is triggered",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string, event: InputEvent) => void",
+          "required": false,
+          "default": null,
+          "description": "Callback when onchange is triggered",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "onInput",
+          "type": "(value: string, event: InputEvent) => void",
+          "required": false,
+          "default": null,
+          "description": "Callback when oninput is triggered",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "values": ["sm", "md", "lg"],
+          "default": "md",
+          "description": "The size of the textarea and its label.",
+          "deprecatedAliases": []
+        },
+        {
+          "name": "value",
+          "type": "string | number | boolean",
+          "required": false,
+          "default": null,
+          "description": "The value of the textarea. Pair with `onInput` or `onChange` to control it;\nleave it unset to let the element track its own value.",
+          "deprecatedAliases": []
+        }
+      ],
+      "variants": {
+        "size": {
+          "values": ["sm", "md", "lg"],
+          "default": "md"
+        },
+        "hasStartContent": {
+          "values": ["true"],
+          "default": null
+        },
+        "hasEndContent": {
+          "values": ["true"],
+          "default": null
+        },
+        "hasChips": {
+          "values": ["true"],
+          "default": null
+        },
+        "startContentPointerEvents": {
+          "values": ["auto", "none"],
+          "default": null
+        },
+        "endContentPointerEvents": {
+          "values": ["auto", "none"],
+          "default": null
+        }
+      },
+      "slots": [
+        "base",
+        "innerContainer",
+        "startContent",
+        "endContent",
+        "input"
+      ],
+      "blocks": [],
+      "deprecatedImports": ["@frontile/forms"]
+    }
+  ]
+}

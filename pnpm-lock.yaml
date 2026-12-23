@@ -191,6 +191,12 @@ importers:
       ember-source:
         specifier: ^7.5.0
         version: 7.5.0(@glimmer/component@2.2.1)
+      ember-template-lint:
+        specifier: ^7.9.4
+        version: 7.9.4
+      glimmer-docgen-typescript:
+        specifier: ^0.4.0
+        version: 0.4.0
       rollup:
         specifier: ^4.68.3
         version: 4.71.1
@@ -384,6 +390,9 @@ importers:
       '@rollup/plugin-babel':
         specifier: ^7.2.1
         version: 7.2.1(@babel/core@7.29.21)(rollup@4.71.1)
+      '@rollup/plugin-node-resolve':
+        specifier: ^16.1.0
+        version: 16.1.0(rollup@4.71.1)
       '@tailwindcss/typography':
         specifier: ^0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
@@ -405,6 +414,9 @@ importers:
       concurrently:
         specifier: ^10.1.0
         version: 10.1.0
+      content-tag:
+        specifier: ^4.3.0
+        version: 4.3.0
       decorator-transforms:
         specifier: ^2.4.0
         version: 2.4.0(@babel/core@7.29.21)
@@ -495,6 +507,9 @@ importers:
       remark-rehype:
         specifier: ^11.1.2
         version: 11.1.2
+      rollup:
+        specifier: ^4.68.3
+        version: 4.71.1
       stylelint:
         specifier: ^18.2.0
         version: 18.2.0
@@ -504,6 +519,9 @@ importers:
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
+      terser:
+        specifier: ^5.51.4
+        version: 5.51.4
       testem:
         specifier: ^3.21.5
         version: 3.21.5(@babel/core@7.29.21)(ejs@3.1.10)(handlebars@4.7.10)(underscore@1.13.8)

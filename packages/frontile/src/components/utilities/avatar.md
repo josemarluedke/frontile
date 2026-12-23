@@ -185,7 +185,7 @@ import { hash } from '@ember/helper';
   <Avatar
     @name='Jon Snow'
     @classes={{hash
-      base='bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white'
+      base='bg-gradient-to-r from-primary via-secondary to-tertiary text-on-primary'
     }}
   />
 </template>

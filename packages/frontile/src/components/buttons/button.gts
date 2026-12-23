@@ -133,6 +133,8 @@ export interface ButtonArgs {
 
   /**
    * The color of the button
+   *
+   * @defaultValue 'neutral'
    */
   color?:
     | 'neutral'
@@ -145,6 +147,8 @@ export interface ButtonArgs {
 
   /**
    * The size of the button
+   *
+   * @defaultValue 'md'
    */
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 

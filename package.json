@@ -13,6 +13,7 @@
     "test:scripts": "node --test scripts/__tests__/*.mjs",
     "lint:anatomy": "node scripts/check-anatomy.mjs",
     "lint:css": "node scripts/check-css.mjs",
+    "lint:demos": "node scripts/lint-demos.mjs",
     "lint:js": "eslint .",
     "start": "pnpm --filter test-app start",
     "test": "pnpm --filter test-app test",

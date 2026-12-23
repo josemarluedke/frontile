@@ -39,10 +39,12 @@
     "tailwind",
     "src/index.css",
     "src/styles",
-    "public"
+    "public",
+    "tokens"
   ],
   "scripts": {
-    "build": "rollup --config",
+    "build": "rollup --config && pnpm generate:tokens",
+    "generate:tokens": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-tokens.mjs",
     "lint": "concurrently 'npm:lint:*(!fix)' --names 'lint:'",
     "lint:fix": "concurrently 'npm:lint:*:fix' --names 'fix:'",
     "lint:hbs": "ember-template-lint . --no-error-on-unmatched-pattern",
@@ -54,7 +56,7 @@
     "start": "concurrently 'npm:start:*'",
     "start:js": "rollup --config --watch --no-watch.clearScreen",
     "start:types": "glint -d --watch",
-    "test": "echo 'A v2 addon does not have tests, run tests in test-app'"
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test 'tests/**/*.test.mjs'"
   },
   "dependencies": {
     "@embroider/addon-shim": "^1.11.0",

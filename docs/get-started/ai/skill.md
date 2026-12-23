@@ -40,7 +40,10 @@ An installed skill is a copy of a file, frozen at install time, while your `fron
 dependency moves independently. Any argument list written into it would eventually describe a
 version nobody has. So it states where to look instead: first
 `node_modules/frontile/declarations/**/*.d.ts`, which is exact for the version you installed,
-then the [Markdown mirrors](./llms-txt.md) for prose and examples.
+along with the [component manifest](./component-manifest.md) and the theme's design tokens
+(`node_modules/@frontile/theme/tokens/`), then the [Markdown mirrors](./llms-txt.md) for prose
+and examples. With no `node_modules` to read, as in a chat with no repository, it starts at
+the Markdown mirrors.
 
 What it does carry:
 
@@ -52,13 +55,15 @@ What it does carry:
 - **`.gts` conventions**, including the imports that are not where an agent expects them and
   the Tailwind `@source` lines that, when missing, leave every component unstyled.
 - **The pre-0.18 argument names**, for upgrades and for the older examples still circulating.
+- **A required last step**: run the app's UI gate, fix its errors, and explain its warnings.
+  See [Template Lint](./template-lint.md) for the gate itself.
 
 Reference files load on demand, so a question about colors does not pull in the migration
 guidance:
 
 ```
 skills/frontile/
-├── SKILL.md                          # Lookup order, common traps, routing table
+├── SKILL.md                          # Lookup order, common traps, routing, last step
 └── references/
     ├── api-naming.md                 # Current vs pre-0.18 argument names
     ├── colors.md                     # Semantic categories and levels
@@ -100,9 +105,32 @@ source, and is of no use in an app that consumes Frontile. To skip the prompt:
 npx skills add josemarluedke/frontile --skill frontile
 ```
 
+## Installed with the package
+
+The `frontile` npm package carries the same skill in `node_modules/frontile/skills/frontile`.
+Link it into your project instead of copying it, and the skill always matches the Frontile
+version you have installed: upgrading `frontile` upgrades the skill, with no separate update
+step.
+
+For Claude Code, from your project root:
+
+```bash
+mkdir -p .claude/skills
+ln -s ../../node_modules/frontile/skills/frontile .claude/skills/frontile
+```
+
+Commit the symlink. On a fresh clone it points at nothing until your package manager installs
+dependencies, which is harmless. Other agents work the same way: link the folder into the
+directory your agent reads skills from.
+
+This needs a Frontile release that ships the `skills` folder. If
+`node_modules/frontile/skills` does not exist, upgrade `frontile` or use `npx skills add`.
+
 ## Keeping it current
 
-Updates are manual. The CLI pulls; nothing is pushed to you:
+A linked skill updates with your `frontile` dependency; nothing below applies to it.
+
+Copies installed with `npx skills add` update manually. The CLI pulls; nothing is pushed to you:
 
 ```bash
 npx skills update
