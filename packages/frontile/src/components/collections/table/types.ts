@@ -64,6 +64,32 @@ export interface ColumnConfig<T = unknown> {
   skeleton?: SkeletonVariants['shape'];
 }
 
+export interface FooterCellContext<T = unknown> {
+  /** The footer column being rendered */
+  column: FooterColumnConfig<T>;
+  /** The items passed to the table */
+  items: T[];
+}
+
+export interface FooterCellSignature<T = unknown> {
+  Args: FooterCellContext<T>;
+}
+
+/**
+ * A cell of the footer row. It has no `row` to read from, unlike a body cell,
+ * so `value` and `Cell` receive all of the table's items instead.
+ */
+export interface FooterColumnConfig<T = unknown> {
+  /** Unique key for the footer cell */
+  key: string;
+  /** Text to display when neither `value` nor `Cell` is given */
+  name: string;
+  /** Optional function to compute the content of the cell */
+  value?: (ctx: FooterCellContext<T>) => ContentValue;
+  /** Custom component to render in the cell. Takes precedence over `value` */
+  Cell?: ComponentLike<FooterCellSignature<T>>;
+}
+
 export type ColumnKeys<T extends unknown[]> = T[number] extends {
   key: infer K;
 }

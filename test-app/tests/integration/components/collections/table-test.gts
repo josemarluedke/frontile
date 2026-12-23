@@ -6,6 +6,8 @@ import {
   Table,
   type ColumnConfig,
   type CellSignature,
+  type FooterColumnConfig,
+  type FooterCellSignature,
   type SortItem
 } from 'frontile';
 import { array, hash } from '@ember/helper';
@@ -973,6 +975,147 @@ module(
       assert.dom('[data-part="tfoot"]').hasClass('sticky');
       assert.dom('[data-part="tfoot"]').hasClass('bottom-0');
       assert.dom('[data-part="tfoot"]').hasClass('z-2');
+    });
+
+    // https://github.com/josemarluedke/frontile/issues/436
+    module('Footer cells', function () {
+      const columns = [
+        { key: 'name', name: 'Name' },
+        { key: 'count', name: 'Count' }
+      ] as const satisfies ColumnConfig<TestItem>[];
+
+      const people: TestItem[] = [
+        { id: '1', name: 'John', email: 'j@a.com', role: 'admin', count: 2 },
+        { id: '2', name: 'Jane', email: 'k@a.com', role: 'user', count: 3 }
+      ];
+
+      const sum = (items: TestItem[]) =>
+        items.reduce((total, item) => total + (item.count ?? 0), 0);
+
+      const cellFor = (key: string) =>
+        `[data-part="tfoot"] [data-part="th"][data-key="${key}"]`;
+
+      test('it renders a custom Cell with the column and items', async function (assert) {
+        const TotalCell: TOC<FooterCellSignature<TestItem>> = <template>
+          <strong data-test-id="total">{{@column.name}}: {{sum @items}}</strong>
+        </template>;
+
+        const footerColumns = [
+          { key: 'label', name: 'Summary' },
+          { key: 'total', name: 'Total', Cell: TotalCell }
+        ] as const satisfies FooterColumnConfig<TestItem>[];
+
+        await render(
+          <template>
+            <Table
+              @columns={{columns}}
+              @items={{people}}
+              @footerColumns={{footerColumns}}
+            />
+          </template>
+        );
+
+        assert.dom(cellFor('label')).hasText('Summary');
+        assert
+          .dom(`${cellFor('total')} [data-test-id="total"]`)
+          .hasText('Total: 5');
+      });
+
+      test('it renders the result of a value function', async function (assert) {
+        const footerColumns = [
+          {
+            key: 'total',
+            name: 'Total',
+            value: ({ column, items }) => `${column.key} ${sum(items)}`
+          }
+        ] as const satisfies FooterColumnConfig<TestItem>[];
+
+        await render(
+          <template>
+            <Table
+              @columns={{columns}}
+              @items={{people}}
+              @footerColumns={{footerColumns}}
+            />
+          </template>
+        );
+
+        assert.dom(cellFor('total')).hasText('total 5');
+      });
+
+      test('it renders a falsy value instead of the name', async function (assert) {
+        const footerColumns = [
+          { key: 'total', name: 'Total', value: ({ items }) => sum(items) }
+        ] as const satisfies FooterColumnConfig<TestItem>[];
+        const none: TestItem[] = [];
+
+        await render(
+          <template>
+            <Table
+              @columns={{columns}}
+              @items={{none}}
+              @footerColumns={{footerColumns}}
+            />
+          </template>
+        );
+
+        assert.dom(cellFor('total')).hasText('0');
+      });
+
+      test('it prefers Cell over value', async function (assert) {
+        const LabelCell: TOC<FooterCellSignature<TestItem>> = <template>
+          From Cell
+        </template>;
+        const footerColumns = [
+          {
+            key: 'total',
+            name: 'Total',
+            value: () => 'From value',
+            Cell: LabelCell
+          }
+        ] as const satisfies FooterColumnConfig<TestItem>[];
+
+        await render(
+          <template>
+            <Table
+              @columns={{columns}}
+              @items={{people}}
+              @footerColumns={{footerColumns}}
+            />
+          </template>
+        );
+
+        assert.dom(cellFor('total')).hasText('From Cell');
+      });
+
+      test('it updates when the items change', async function (assert) {
+        const TotalCell: TOC<FooterCellSignature<TestItem>> = <template>
+          {{sum @items}}
+        </template>;
+        const footerColumns = [
+          { key: 'cell', name: 'Total', Cell: TotalCell },
+          { key: 'value', name: 'Total', value: ({ items }) => sum(items) }
+        ] as const satisfies FooterColumnConfig<TestItem>[];
+        const items = cell(people);
+
+        await render(
+          <template>
+            <Table
+              @columns={{columns}}
+              @items={{items.current}}
+              @footerColumns={{footerColumns}}
+            />
+          </template>
+        );
+        assert.dom(cellFor('cell')).hasText('5');
+        assert.dom(cellFor('value')).hasText('5');
+
+        items.current = people.slice(0, 1);
+        await settled();
+
+        assert.dom(cellFor('cell')).hasText('2');
+        assert.dom(cellFor('value')).hasText('2');
+      });
     });
 
     // Styling and Class Tests
