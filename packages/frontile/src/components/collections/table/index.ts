@@ -2,6 +2,9 @@ export { Table, type TableSignature } from './table';
 export type {
   ColumnConfig,
   CellSignature,
+  FooterColumnConfig,
+  FooterCellContext,
+  FooterCellSignature,
   SortItem,
   SortDirection,
   Sort

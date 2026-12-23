@@ -7,9 +7,9 @@ subcategory: v0.19
 
 # Upgrading to v0.19
 
-v0.19 removes what v0.18 deprecated. It introduces nothing new to migrate to:
-every replacement already exists in 0.18.x, and the v0.18 guides below hold
-the actual mappings.
+v0.19 removes what v0.18 deprecated. Every replacement already exists in
+0.18.x, and the v0.18 guides below hold the actual mappings. One change has no
+deprecation warning: [Table footer columns](#table-footer-columns).
 
 ## The short version
 
@@ -25,6 +25,32 @@ argument that reaches production is silently ignored. The
 [v0.19 release notes](../../releases/v0.19.md#what-breaks-and-how-loudly) list
 what each one falls back to, including the two that change behavior:
 `FormFeedback @intent` and the notifications `appearance` option.
+
+## Table footer columns
+
+`@footerColumns` on Table now renders each column's `value` and `Cell`. Before
+v0.19 both were ignored and only `name` was shown. A footer cell has no row, so
+they receive `column` and `items`, not `row`.
+
+If you reuse your body columns as footer columns, a `value` or `Cell` that reads
+`row` throws. Give the footer its own columns:
+
+```ts
+import type { FooterColumnConfig } from 'frontile';
+
+footerColumns = [
+  { key: 'name', name: 'Total' },
+  {
+    key: 'price',
+    name: 'Price',
+    value: ({ items }) => items.reduce((sum, item) => sum + item.price, 0)
+  }
+] as const satisfies FooterColumnConfig<Product>[];
+```
+
+Footer columns annotated as `ColumnConfig<T>[]` need the type
+`FooterColumnConfig<T>[]`. See
+[Custom Footer Cells](../../../packages/frontile/src/components/collections/table.md#custom-footer-cells).
 
 ## Checklist
 
@@ -42,6 +68,8 @@ what each one falls back to, including the two that change behavior:
 - [ ] Any Modal, Drawer, Popover or other overlay used from a `.hbs` template is
       re-exported from your app or moved to `.gts`
       ([release notes](../../releases/v0.19.md#hbs-templates))
+- [ ] Table `@footerColumns` typed as `FooterColumnConfig`, with no `value` or
+      `Cell` that reads `row` ([Table footer columns](#table-footer-columns))
 - [ ] `@frontile/*` packages other than `@frontile/theme` removed from
       `package.json`
 - [ ] Test suite run in a development build, with no failed assertions

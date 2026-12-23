@@ -29,6 +29,7 @@ import { RowSelection } from '@universal-ember/table/plugins/row-selection';
 
 import type {
   ColumnConfig,
+  FooterColumnConfig,
   FrontilePluginOption,
   TableVariants,
   TableSlots,
@@ -70,8 +71,8 @@ interface TableSignature<
     stickyKeys?: string[];
     /** Make the table header sticky during vertical scrolling */
     isStickyHeader?: boolean;
-    /** Array of column configurations for automatic footer generation */
-    footerColumns?: ColumnConfig<T>[];
+    /** Array of configurations for the footer cells. Each renders its `Cell`, the result of its `value` function, or its `name`. */
+    footerColumns?: FooterColumnConfig<T>[];
     /** Make the table footer sticky during vertical scrolling */
     isStickyFooter?: boolean;
     /** Enable loading state styling and behavior */
@@ -207,6 +208,13 @@ function createCellContext<T>(column: Column<T>, row: Row<T>) {
     value: column.getValueForRow(row),
     registry
   };
+}
+
+function footerCellValue<T>(
+  column: FooterColumnConfig<T>,
+  items: T[]
+): ContentValue {
+  return column.value ? column.value({ column, items }) : column.name;
 }
 
 function columnIsSorted<T>(column: Column<T>): boolean {
@@ -865,7 +873,11 @@ class Table<
           <t.Footer @isSticky={{@isStickyFooter}}>
             {{#each @footerColumns as |column|}}
               <t.Column data-key={{column.key}}>
-                {{column.name}}
+                {{#if column.Cell}}
+                  <column.Cell @column={{column}} @items={{@items}} />
+                {{else}}
+                  {{footerCellValue column @items}}
+                {{/if}}
               </t.Column>
             {{/each}}
           </t.Footer>

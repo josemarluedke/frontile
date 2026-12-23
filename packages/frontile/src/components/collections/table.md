@@ -368,7 +368,7 @@ Display summary information with `@footerColumns`:
 
 ```gts preview
 import Component from '@glimmer/component';
-import { Table, type ColumnConfig } from 'frontile';
+import { Table, type ColumnConfig, type FooterColumnConfig } from 'frontile';
 import { products, type Product } from 'site/components/table-demo-data';
 
 export default class DemoComponent extends Component {
@@ -382,7 +382,7 @@ export default class DemoComponent extends Component {
     { key: 'label', name: 'Total Items' },
     { key: 'total', name: '$1,109.97' },
     { key: 'categories', name: '2 Categories' }
-  ] as const satisfies ColumnConfig[];
+  ] as const satisfies FooterColumnConfig<Product>[];
 
   <template>
     <div class='demo-stack demo-stack--wide'>
@@ -397,6 +397,65 @@ export default class DemoComponent extends Component {
 ```
 
 **Sticky Footer:** Add `@isStickyFooter={{true}}` to keep the footer visible.
+
+### Custom Footer Cells
+
+Footer columns take `value` and `Cell`, like body columns do. A footer cell has no row, so
+both receive the table's `items` and the footer `column`. When a column has both, `Cell`
+is rendered.
+
+```gts preview
+import Component from '@glimmer/component';
+import {
+  Chip,
+  Table,
+  type ColumnConfig,
+  type FooterCellSignature,
+  type FooterColumnConfig
+} from 'frontile';
+import { products, type Product } from 'site/components/table-demo-data';
+import type { TOC } from '@ember/component/template-only';
+
+function countCategories(items: Product[]) {
+  return new Set(items.map((item) => item.category)).size;
+}
+
+const CategoriesCell: TOC<FooterCellSignature<Product>> = <template>
+  <Chip @size='sm' @variant='outline'>
+    {{countCategories @items}}
+    {{@column.name}}
+  </Chip>
+</template>;
+
+export default class DemoComponent extends Component {
+  columns = [
+    { key: 'name', name: 'Product' },
+    { key: 'price', name: 'Price', value: (ctx) => `$${ctx.row.data.price}` },
+    { key: 'category', name: 'Category' }
+  ] as const satisfies ColumnConfig<Product>[];
+
+  footerColumns = [
+    { key: 'label', name: 'Total' },
+    {
+      key: 'price',
+      name: 'Price',
+      value: ({ items }) =>
+        `$${items.reduce((sum, item) => sum + item.price, 0).toFixed(2)}`
+    },
+    { key: 'category', name: 'categories', Cell: CategoriesCell }
+  ] as const satisfies FooterColumnConfig<Product>[];
+
+  <template>
+    <div class='demo-stack demo-stack--wide'>
+      <Table
+        @columns={{this.columns}}
+        @items={{products}}
+        @footerColumns={{this.footerColumns}}
+      />
+    </div>
+  </template>
+}
+```
 
 ## Loading State
 
@@ -1476,6 +1535,28 @@ interface CellSignature<T> {
     row: { data: T };
     column: ColumnConfig<T>;
     value?: ContentValue;
+  };
+}
+```
+
+### FooterColumnConfig
+
+```ts
+interface FooterColumnConfig<T = unknown> {
+  key: string;
+  name: string;
+  value?: (ctx: FooterCellContext<T>) => ContentValue;
+  Cell?: ComponentLike<FooterCellSignature<T>>;
+}
+```
+
+### FooterCellSignature
+
+```ts
+interface FooterCellSignature<T = unknown> {
+  Args: {
+    column: FooterColumnConfig<T>;
+    items: T[];
   };
 }
 ```
