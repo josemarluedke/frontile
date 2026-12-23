@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { validateFolder } from './validate.mjs';
+import { BUNDLE_BUDGET, validateFolder } from './validate.mjs';
 
 const index = {
   v: 3,
@@ -117,4 +117,26 @@ test('a data-frontile tag must name a known component with JSON args', () => {
   ).join('\n');
   assert.match(problems, /unknown component "Buton"/);
   assert.match(problems, /data-frontile-args.*JSON/);
+});
+
+test('components/bundle.js: header, namespace, script-safe, ASCII, budget', () => {
+  const header = `/* @ds-bundle: {"format":4,"namespace":"${index.namespace}"} */\n`;
+  assert.deepEqual(
+    validateFolder(folder({ 'components/bundle.js': `${header}var a=1;` })),
+    [],
+  );
+  const problems = (js) =>
+    validateFolder(folder({ 'components/bundle.js': js })).join('\n');
+  assert.match(problems('var a=1;'), /line 1 must be the/);
+  assert.match(
+    problems('/* @ds-bundle: {"format":4,"namespace":"Other"} */\nvar a;'),
+    /namespace "Other"/,
+  );
+  assert.match(problems(`${header}"</script>"`), /<\/script/);
+  assert.match(problems(`${header}"<!--"`), /<!--/);
+  assert.match(problems(`${header}"\u00e9"`), /ASCII/);
+  assert.match(
+    problems(`${header}${' '.repeat(BUNDLE_BUDGET)}`),
+    /over Frontile's \d+-byte budget/,
+  );
 });

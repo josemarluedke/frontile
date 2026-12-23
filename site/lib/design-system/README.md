@@ -7,7 +7,8 @@ deterministic: the same inputs give the same bytes.
 
 ## Running it
 
-It reads the prerendered docs site, so it needs the full build first:
+It reads the prerendered docs site and bundles Frontile's dist, so it needs the full build
+first:
 
 ```bash
 pnpm build
@@ -41,11 +42,12 @@ node site/lib/design-system/check.mjs <folder-holding-project>
 | `tokens.json`                    | `packages/theme/tokens/tokens.dtcg.json`, as the type's list-shaped families, with `meta` |
 | `tokens.css`                     | `tokens.json`, compiled as the type compiles it, with the `@font-face` rules              |
 | `fonts/*.woff2`                  | `@frontile/theme`'s bundled fonts                                                         |
-| `README.md`                      | The tokens: colour categories, `on-*` pairs, surfaces with no `on-*`, type roles, scales  |
+| `README.md`                      | Consuming (live components on a canvas), then the tokens: colour, type roles, scales      |
 | `components/<Name>/README.md`    | `manifest.json` (API), the `.md` lead paragraph, recipe size tokens, rendered markup      |
-| `components/<Name>/preview.html` | The docs page's demos, cut from the prerendered site, with the theme shim                 |
+| `components/<Name>/preview.html` | The docs page's demos: static renditions from the prerendered site, mounted live          |
 | `components/index.d.ts`          | `manifest.json`: one `<Name>Props` interface per component                                |
-| `components/bundle.css`          | A Tailwind build of `@frontile/theme` scanning only the previews and the Markdown         |
+| `components/bundle.js`           | Ember, every Frontile export and the canvas adapter, as one classic script (see Live)     |
+| `components/bundle.css`          | The full `@frontile/theme` build: Frontile's dist, the theme, previews, Markdown, layout  |
 | `components/Cover/preview.html`  | The cover                                                                                 |
 
 A component folder is named after the component its docs page documents; the other
@@ -71,6 +73,46 @@ argument, or whose first root belongs to another component (a closed Popover ren
 its trigger Button), is not tagged. A demo whose DOM does not line up with its template is
 kept, untagged, and reported as a note.
 
+### Live components: `components/bundle.js`
+
+`live/` builds the bundle. It is build tooling only: nothing in it is published to npm, and
+it depends on no React. One classic script assigns `window.Frontile` (the index's
+`namespace`):
+
+- `live/entry.js`: Ember's runtime and runtime template compiler, every Frontile export, and
+  a booted owner with the services Frontile looks up (notifications, layout regions) and a
+  router with the route names in `live/routes.mjs`.
+- `live/canvas-adapter.js`: one React wrapper per component, built on the canvas's own
+  `window.React`, so a Design canvas mounts `Frontile.Button` with `x-import`. A prop is an
+  `@arg` when `manifest.json` lists it for that component; a lowercase or `aria-`/`data-`
+  prop is an HTML attribute; any other prop is dropped with a console warning naming it.
+  Modal and Drawer take their parts as `Frontile.Modal.Header`, `.Body` and `.Footer`.
+- `live/bundle.mjs`: the Rollup build. Frontile's templates compile to wire format and
+  Embroider's macros are evaluated with the site as the app. The output is minified,
+  ASCII-only, carries the type's `/* @ds-bundle: … */` header and has no literal `</script`
+  or `<!--`.
+
+The build fails when `bundle.js` is over 2 MB (`BUNDLE_BUDGET` in `validate.mjs`; the type
+itself allows 6 MB), and prints its size on every run. The top README's Consuming section,
+generated in `readme.mjs`, tells a canvas how to install and use it, including copying
+`components/index.d.ts`, which the canvas's Properties panel reads for dropdowns.
+
+### Live previews
+
+Each demo is also compiled from its `gts preview` fence (`live/demos.mjs`): content-tag and
+Babel, as the docs site compiles it. Frontile, Ember and Glimmer imports stay imports and
+resolve at run time from the bundle (`Frontile.modules`); anything else the demo imports
+(the site's demo icons and helpers) is bundled into it. The preview writes each demo's
+static rendition followed by a script that mounts the live demo in its place; without the
+bundle, or if the demo fails, the static rendition stays. Which demos a preview holds is
+decided on the static renditions alone, so the static preview is unchanged; live scripts are
+then added while the preview stays under the type's 256 KB cap, and a demo whose script
+does not fit stays static (the build lists them). The README's rendered markup and its
+`data-frontile` tags are unchanged: they remain the reference for what props can't express.
+
+`live/canvas-test/Main.dc.html` is a canvas test board that exercises the live components on
+a Design canvas; its README says how to run it.
+
 ### Theme
 
 The artifact sets `data-theme` on the preview's `<html>`; Frontile themes with `.light` and
@@ -81,6 +123,8 @@ The artifact sets `data-theme` on the preview's `<html>`; Frontile themes with `
 - **Format:** paths, required files, size caps, the index marker, `tokens.json` names and
   values, preview markers and forbidden tags, `data-frontile` tags naming a real component
   with JSON args.
+- **Bundle:** `components/bundle.js` within the 2 MB budget, with the header and a namespace
+  matching the index, ASCII-only, no `</script` or `<!--`.
 - **Ship only what exists:** every class named in a Markdown file (`class="…"` attributes,
   and inline code shaped like a utility) must be defined in `bundle.css`. A few classes that
   Frontile's markup carries but no stylesheet defines are listed, with the reason, in
