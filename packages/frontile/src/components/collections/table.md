@@ -404,7 +404,7 @@ Footer columns take `value` and `Cell`, like body columns do. A footer cell has 
 both receive the table's `items` and the footer `column`. When a column has both, `Cell`
 is rendered.
 
-```gts preview
+```gts preview collapsible
 import Component from '@glimmer/component';
 import {
   Chip,
