@@ -114,7 +114,7 @@ importers:
         version: 4.4.0
       ember-auto-import:
         specifier: ^2.13.2
-        version: 2.13.2(@glint/template@1.11.2)(webpack@5.110.3(postcss@8.5.35))
+        version: 2.13.2(@glint/template@1.11.2)(webpack@5.110.3)
       ember-click-outside:
         specifier: ^6.1.1
         version: 6.1.1(@babel/core@7.29.7)
@@ -390,6 +390,9 @@ importers:
       '@rollup/plugin-babel':
         specifier: ^7.2.1
         version: 7.2.1(@babel/core@7.29.7)(rollup@4.68.3)
+      '@rollup/plugin-node-resolve':
+        specifier: ^16.1.0
+        version: 16.1.0(rollup@4.68.3)
       '@tailwindcss/typography':
         specifier: ^0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
@@ -411,6 +414,9 @@ importers:
       concurrently:
         specifier: ^10.1.0
         version: 10.1.0
+      content-tag:
+        specifier: ^4.3.0
+        version: 4.3.0
       decorator-transforms:
         specifier: ^2.4.0
         version: 2.4.0(@babel/core@7.29.7)
@@ -501,6 +507,9 @@ importers:
       remark-rehype:
         specifier: ^11.1.2
         version: 11.1.2
+      rollup:
+        specifier: ^4.68.3
+        version: 4.68.3
       stylelint:
         specifier: ^18.2.0
         version: 18.2.0
@@ -510,6 +519,9 @@ importers:
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
+      terser:
+        specifier: ^5.51.4
+        version: 5.51.4
       testem:
         specifier: ^3.21.5
         version: 3.21.5(@babel/core@7.29.7)(ejs@3.1.10)(handlebars@4.7.10)(underscore@1.13.8)
@@ -3362,9 +3374,6 @@ packages:
 
   '@types/eslint@8.56.12':
     resolution: {integrity: sha512-03ruubjWyOHlmljCVoxSuNDdmfZDzsrrz0P2LeJsOXr+ZwFQ+0yQIwNCwt/GYhV7Z31fgtXJTAEs+FYlEL851g==}
-
-  '@types/estree@1.0.10':
-    resolution: {integrity: sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g==}
 
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
@@ -12654,8 +12663,6 @@ snapshots:
       '@types/estree': 1.0.11
       '@types/json-schema': 7.0.15
 
-  '@types/estree@1.0.10': {}
-
   '@types/estree@1.0.11': {}
 
   '@types/fs-extra@5.1.0':
@@ -18808,7 +18815,7 @@ snapshots:
 
   rollup@4.68.3:
     dependencies:
-      '@types/estree': 1.0.10
+      '@types/estree': 1.0.11
     optionalDependencies:
       '@rollup/rollup-android-arm-eabi': 4.68.3
       '@rollup/rollup-android-arm64': 4.68.3

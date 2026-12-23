@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Team settings</title>
+    <script src="./support.js"></script>
+    <link rel="stylesheet" href="ds/frontile/tokens.css" />
+    <link rel="stylesheet" href="ds/frontile/components/bundle.css" />
+    <script src="ds/frontile/components/bundle.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet>
+        <style>
+          body {
+            margin: 0;
+          }
+        </style>
+      </helmet>
+      <div
+        style="
+          box-sizing: border-box;
+          max-width: 1040px;
+          margin: 0 auto;
+          padding: 48px 32px;
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          font-family: var(--font-body);
+          color: var(--color-neutral-strong);
+          background: var(--color-surface-app);
+          min-height: 720px;
+        "
+      >
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+          "
+        >
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <h1 style="margin: 0; font-size: 28px; font-weight: 600">
+              Team settings
+            </h1>
+            <p
+              style="
+                margin: 0;
+                font-size: 14px;
+                color: var(--color-neutral-firm);
+              "
+            >
+              {{summary}}
+            </p>
+          </div>
+          <div style="display: flex; gap: 12px">
+            <x-import
+              component-from-global-scope="Frontile.Button"
+              variant="outline"
+              color="danger"
+              disabled="{{ noSelection }}"
+              on-press="{{ askRemove }}"
+              >Remove selected</x-import
+            >
+            <x-import
+              component-from-global-scope="Frontile.Button"
+              color="primary"
+              on-press="{{ openInvite }}"
+              >Invite member</x-import
+            >
+          </div>
+        </div>
+
+        <x-import
+          component-from-global-scope="Frontile.Table"
+          columns="{{ columns }}"
+          items="{{ members }}"
+          get-key="{{ getKey }}"
+          selection-mode="single"
+          selected-keys="{{ selectedKeys }}"
+          on-selection-change="{{ onSelect }}"
+        ></x-import>
+
+        <div style="display: flex; align-items: center; gap: 12px">
+          <x-import
+            component-from-global-scope="Frontile.Switch"
+            label="Require two-factor sign-in"
+            is-selected="{{ twoFactor }}"
+            on-change="{{ onTwoFactor }}"
+          ></x-import>
+        </div>
+
+        <x-import
+          component-from-global-scope="Frontile.Modal"
+          is-open="{{ inviteOpen }}"
+          on-close="{{ closeInvite }}"
+          size="sm"
+        >
+          <x-import component-from-global-scope="Frontile.Modal.Header"
+            >Invite member</x-import
+          >
+          <x-import component-from-global-scope="Frontile.Modal.Body">
+            <div style="display: flex; flex-direction: column; gap: 16px">
+              <x-import
+                component-from-global-scope="Frontile.Input"
+                label="Email"
+                type="email"
+                is-required="{{ yes }}"
+                value="{{ email }}"
+                on-input="{{ onEmail }}"
+                errors="{{ emailErrors }}"
+              ></x-import>
+              <x-import
+                component-from-global-scope="Frontile.Select"
+                label="Role"
+                is-required="{{ yes }}"
+                items="{{ roles }}"
+                selected-key="{{ role }}"
+                on-selection-change="{{ onRole }}"
+                errors="{{ roleErrors }}"
+                placeholder="Choose a role"
+              ></x-import>
+            </div>
+          </x-import>
+          <x-import component-from-global-scope="Frontile.Modal.Footer">
+            <x-import
+              component-from-global-scope="Frontile.Button"
+              variant="plain"
+              on-press="{{ closeInvite }}"
+              >Cancel</x-import
+            >
+            <x-import
+              component-from-global-scope="Frontile.Button"
+              color="primary"
+              on-press="{{ sendInvite }}"
+              >Send invite</x-import
+            >
+          </x-import>
+        </x-import>
+
+        <x-import
+          component-from-global-scope="Frontile.Modal"
+          is-open="{{ confirmOpen }}"
+          on-close="{{ closeConfirm }}"
+          size="sm"
+        >
+          <x-import component-from-global-scope="Frontile.Modal.Header"
+            >Remove member?</x-import
+          >
+          <x-import component-from-global-scope="Frontile.Modal.Body">
+            <p style="margin: 0; font-size: 14px">{{ confirmText }}</p>
+          </x-import>
+          <x-import component-from-global-scope="Frontile.Modal.Footer">
+            <x-import
+              component-from-global-scope="Frontile.Button"
+              variant="plain"
+              on-press="{{ closeConfirm }}"
+              >Cancel</x-import
+            >
+            <x-import
+              component-from-global-scope="Frontile.Button"
+              color="danger"
+              on-press="{{ confirmRemove }}"
+              >Remove member</x-import
+            >
+          </x-import>
+        </x-import>
+
+        <x-import
+          component-from-global-scope="Frontile.NotificationsContainer"
+          placement="bottom-right"
+        ></x-import>
+      </div>
+    </x-dc>
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{"$preview":{"width":1280,"height":720}}'
+    >
+      class Component extends DCLogic {
+        constructor(props) {
+          super(props);
+          this.state = {
+            members: [
+              { id: 'm1', name: 'Priya Natarajan', email: 'priya@example.com', role: 'Owner', status: 'Active' },
+              { id: 'm2', name: 'Marcus Lee', email: 'marcus@example.com', role: 'Admin', status: 'Active' },
+              { id: 'm3', name: 'Ana Souza', email: 'ana@example.com', role: 'Member', status: 'Invited' },
+              { id: 'm4', name: 'Tom Becker', email: 'tom@example.com', role: 'Viewer', status: 'Deactivated' }
+            ],
+            selected: null,
+            inviteOpen: false,
+            confirmOpen: false,
+            email: '',
+            role: null,
+            tried: false,
+            twoFactor: true
+          };
+        }
+        emailError() {
+          const v = this.state.email.trim();
+          if (!v) return 'Enter an email address.';
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Enter a valid email address.';
+          if (this.state.members.some((m) => m.email.toLowerCase() === v.toLowerCase())) return 'This person is already on the team.';
+          return '';
+        }
+        renderVals() {
+          const s = this.state;
+          const sel = s.members.find((m) => m.id === s.selected);
+          const emailErr = s.tried ? this.emailError() : '';
+          const roleErr = s.tried && !s.role ? 'Choose a role.' : '';
+          return {
+            yes: true,
+            summary: s.members.length + ' members',
+            columns: [
+              { key: 'name', name: 'Name' },
+              { key: 'email', name: 'Email' },
+              { key: 'role', name: 'Role' },
+              { key: 'status', name: 'Status' }
+            ],
+            members: s.members,
+            roles: ['Admin', 'Member', 'Viewer'],
+            getKey: (m) => m.id,
+            selectedKeys: new Set(s.selected ? [s.selected] : []),
+            noSelection: !sel || sel.role === 'Owner',
+            onSelect: (keys) => this.setState({ selected: [...keys][0] || null }),
+            twoFactor: s.twoFactor,
+            onTwoFactor: (v) => this.setState({ twoFactor: v }),
+            inviteOpen: s.inviteOpen,
+            openInvite: () => this.setState({ inviteOpen: true, email: '', role: null, tried: false }),
+            closeInvite: () => this.setState({ inviteOpen: false }),
+            email: s.email,
+            onEmail: (v) => this.setState({ email: v }),
+            role: s.role,
+            onRole: (k) => this.setState({ role: k }),
+            emailErrors: emailErr ? [emailErr] : [],
+            roleErrors: roleErr ? [roleErr] : [],
+            sendInvite: () => {
+              this.setState({ tried: true }, () => {
+                if (this.emailError() || !this.state.role) return;
+                const email = this.state.email.trim();
+                const member = { id: 'm' + Date.now(), name: email.split('@')[0], email, role: this.state.role, status: 'Invited' };
+                this.setState({ members: [...this.state.members, member], inviteOpen: false });
+                window.Frontile.notify('Invitation sent to ' + email, { status: 'success' });
+              });
+            },
+            confirmOpen: s.confirmOpen,
+            confirmText: sel ? sel.name + ' will lose access to this team.' : '',
+            askRemove: () => this.setState({ confirmOpen: true }),
+            closeConfirm: () => this.setState({ confirmOpen: false }),
+            confirmRemove: () => {
+              const name = sel ? sel.name : 'Member';
+              this.setState({ members: s.members.filter((m) => m.id !== s.selected), selected: null, confirmOpen: false });
+              window.Frontile.notify(name + ' was removed', { status: 'success' });
+            }
+          };
+        }
+      }
+    </script>
+  </body>
+</html>

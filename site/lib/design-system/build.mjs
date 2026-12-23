@@ -7,10 +7,12 @@
 //
 // Inputs, all from the repository after a full build (`pnpm build`, then
 // `pnpm --filter site build`):
-//   - the prerendered docs site (site/dist) for the demos,
+//   - the prerendered docs site (site/dist) for the demos' static renditions,
+//   - the component .md files, whose demos are compiled to run live,
 //   - packages/frontile/manifest.json for every component's API,
 //   - packages/theme/tokens/tokens.dtcg.json for the tokens,
-//   - @frontile/theme's CSS and plugin for bundle.css.
+//   - @frontile/theme's CSS and plugin for bundle.css,
+//   - Frontile's dist and ember-source for bundle.js (see live/).
 //
 // Usage:
 //   node lib/design-system/build.mjs [--out dir] [--overlay dir] [--title T]
@@ -48,6 +50,10 @@ import {
   toArtifactTokens,
 } from './tokens.mjs';
 import { checkFolder } from './check.mjs';
+import { BUNDLE_BUDGET, EMBER_VERSION, buildBundle } from './live/bundle.mjs';
+import { ROUTES } from './live/routes.mjs';
+import { compileDemo } from './live/demos.mjs';
+import { LAYOUT_SAFELIST } from './live/safelist.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(here, '../../..');
@@ -192,7 +198,12 @@ export async function build({
     untagged: [],
     tagged: 0,
     droppedDemos: [],
+    live: 0,
+    staticOnly: [],
+    bundle: null,
   };
+  const demoImports = new Set();
+  let demoCache;
 
   // --- which page documents which components ------------------------------
   const pages = docsPages(siteDist);
@@ -256,6 +267,19 @@ export async function build({
         report.untagged.push(`${page.rel} demo ${i + 1}: ${r.error}`);
       return { heading: f.heading, ...r };
     });
+    // Each demo also runs live, compiled from its source; one that does not
+    // compile keeps its static rendition only.
+    for (const [i, d] of demos.entries()) {
+      const r = await compileDemo(fences[i].snippet, { cache: demoCache });
+      if (r.error) {
+        report.staticOnly.push(`${page.rel} demo ${i + 1}: ${r.error}`);
+        continue;
+      }
+      demoCache = r.cache;
+      d.live = r.code;
+      for (const id of r.imports) demoImports.add(id);
+      report.live++;
+    }
     const instances = demos.flatMap((d) => d.instances);
     report.pages++;
     report.demos += demos.length;
@@ -267,6 +291,10 @@ export async function build({
     if (preview.dropped)
       report.droppedDemos.push(
         `${folder}: ${preview.dropped} demo(s) over the preview budget`,
+      );
+    if (preview.staticOnly)
+      report.staticOnly.push(
+        `${folder}: ${preview.staticOnly} demo(s) static, their live scripts over the preview's cap`,
       );
     if (demos.length) files[`components/${folder}/preview.html`] = preview.html;
     const lead = leadParagraph(page.text);
@@ -352,6 +380,21 @@ export async function build({
       );
   }
 
+  // --- bundle.js: Ember, Frontile and the canvas adapter ---------------------
+  const bundle = await buildBundle({
+    args: Object.fromEntries(
+      manifest.components.map((c) => [c.name, c.args.map((a) => a.name)]),
+    ),
+    modules: [...demoImports].sort(),
+    frontileVersion: version,
+  });
+  files['components/bundle.js'] = bundle.code;
+  report.bundle = {
+    bytes: bundle.bytes,
+    gzipBytes: bundle.gzipBytes,
+    budget: BUNDLE_BUDGET,
+  };
+
   files['README.md'] = topReadme({
     title,
     version,
@@ -359,6 +402,12 @@ export async function build({
     tokens,
     components: folders,
     overlayReadme,
+    live: {
+      namespace: 'Frontile',
+      emberVersion: EMBER_VERSION,
+      bundleBytes: bundle.bytes,
+      routes: ROUTES,
+    },
   });
   files['tokens.json'] = `${JSON.stringify(tokens, null, 2)}\n`;
   files['tokens.css'] = compileTokensCss(tokens, title);
@@ -396,7 +445,17 @@ export async function build({
     2,
   )}\n`;
 
-  // --- bundle.css: utilities named in the previews and the Markdown ---------
+  // --- bundle.css: the full theme -------------------------------------------
+  // Every class Frontile's components can render (its dist, the theme's
+  // recipes), whatever the previews happen to show, so components that open
+  // (modals, popovers) and live demos are styled; the classes the previews and
+  // the Markdown name; and the layout safelist for pages built around them.
+  const scanned = (dir, keep) =>
+    listFiles(dir, (p) => keep.test(p) && !p.endsWith('.d.ts')).map((p) => ({
+      content: readFileSync(p, 'utf8'),
+      extension: p.split('.').pop(),
+    }));
+  const SCAN = /\.(js|mjs|ts|css)$/;
   const contents = Object.entries(files)
     .filter(
       ([p]) => /\.(md|html)$/.test(p) && p !== 'components/Cover/preview.html',
@@ -410,7 +469,13 @@ export async function build({
         .replace(/&#39;/g, "'")
         .replace(/&amp;/g, '&'),
       extension: p.endsWith('.md') ? 'md' : 'html',
-    }));
+    }))
+    .concat(
+      scanned(join(REPO, 'packages/frontile/dist'), SCAN),
+      scanned(join(REPO, 'packages/theme/src'), SCAN),
+      scanned(join(REPO, 'packages/theme/dist'), SCAN),
+      [{ content: LAYOUT_SAFELIST.join(' '), extension: 'html' }],
+    );
   files['components/bundle.css'] = await buildBundleCss({
     themeDir: join(REPO, 'packages/theme'),
     base: SITE,
@@ -452,6 +517,11 @@ async function main() {
   );
   for (const line of [...report.untagged, ...report.droppedDemos])
     console.log(`  note: ${line}`);
+  for (const line of report.staticOnly) console.log(`  static only: ${line}`);
+  const mb = (n) => `${(n / 1048576).toFixed(2)} MB`;
+  console.log(
+    `components/bundle.js: ${mb(report.bundle.bytes)} (${mb(report.bundle.gzipBytes)} gzipped; budget ${mb(report.bundle.budget)}); ${report.live} of ${report.demos} demos compiled live`,
+  );
   if (problems.length) {
     console.error(`\n${problems.length} problem(s):`);
     for (const p of problems) console.error(`  ${p}`);

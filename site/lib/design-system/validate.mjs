@@ -4,6 +4,13 @@
 const KB = 1024;
 const MB = 1024 * KB;
 
+/**
+ * components/bundle.js: the type allows 6 MB; Frontile's export fails above
+ * this budget, so page weight stays a deliberate choice.
+ */
+export const BUNDLE_BUDGET = 2 * MB;
+const BUNDLE_HEADER = /^\/\* @ds-bundle: (\{[^\n]*\}) \*\/\n/;
+
 const NAME = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/;
 const IDENT = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 const COLOR =
@@ -216,6 +223,45 @@ function checkTokens(raw, files, problems) {
   }
 }
 
+function checkBundle(files, problems) {
+  const js = text(files['components/bundle.js']);
+  const bytes = Buffer.byteLength(js);
+  if (bytes > 6 * MB)
+    problems.push(`components/bundle.js: ${bytes} bytes, over the type's 6 MB`);
+  else if (bytes > BUNDLE_BUDGET)
+    problems.push(
+      `components/bundle.js: ${bytes} bytes, over Frontile's ${BUNDLE_BUDGET}-byte budget`,
+    );
+  const header = BUNDLE_HEADER.exec(js);
+  let namespace;
+  try {
+    namespace = header && JSON.parse(header[1]).namespace;
+  } catch {
+    // reported below
+  }
+  if (!namespace)
+    problems.push(
+      'components/bundle.js: line 1 must be the /* @ds-bundle: {…} */ header',
+    );
+  else {
+    try {
+      const idx = JSON.parse(text(files['design-system.json']));
+      if (idx.namespace !== namespace)
+        problems.push(
+          `components/bundle.js: namespace "${namespace}" is not the index's "${idx.namespace}"`,
+        );
+    } catch {
+      // the index check reports it
+    }
+  }
+  if (/<\/script/i.test(js))
+    problems.push('components/bundle.js: contains "</script"');
+  if (js.includes('<!--'))
+    problems.push('components/bundle.js: contains "<!--"');
+  if (/[\u0080-\uffff]/.test(js))
+    problems.push('components/bundle.js: not ASCII-only');
+}
+
 function checkPreview(path, html, problems) {
   const first = html.split('\n')[0];
   const marker = /^<!-- @dsCard(?:\s+[^>]*)? -->$/.exec(first);
@@ -280,10 +326,7 @@ export function validateFolder(files, { components } = {}) {
     checkIndex(files['design-system.json'], problems);
   if ('tokens.json' in files)
     checkTokens(files['tokens.json'], files, problems);
-  if ('components/bundle.js' in files)
-    problems.push(
-      'components/bundle.js: Frontile ships static previews; no bundle',
-    );
+  if ('components/bundle.js' in files) checkBundle(files, problems);
 
   const sections = paths.filter(
     (p) =>

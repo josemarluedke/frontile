@@ -380,6 +380,72 @@ export function indexDts(components, version) {
   return out.join('\n');
 }
 
+/**
+ * How a Design canvas uses the live components in components/bundle.js:
+ * installing the files, mounting with x-import, props, overlays, toasts, and
+ * what props can't express.
+ */
+export function consumingSection({ version, live, fonts }) {
+  const mb = (n) => `${(n / 1048576).toFixed(1)} MB`;
+  return [
+    '## Consuming',
+    '',
+    `This system ships Frontile itself, not only pictures of it. \`components/bundle.js\` holds Ember ${live.emberVersion} and every Frontile v${version} component as one classic script that assigns \`window.${live.namespace}\`. On a Design canvas, mount the real components, with Frontile's own keyboard handling, focus, positioning and transitions, instead of drawing look-alikes. The component previews here run from the same bundle.`,
+    '',
+    `- **Mount them with \`x-import\`.** Each component is \`${live.namespace}.<Name>\`: \`<x-import component-from-global-scope="${live.namespace}.Button" color="primary">Save</x-import>\`. Underneath they are Ember components; the bundle wraps each one so the canvas can mount it with the React it already loads.`,
+    '- **Use live components for every control:** buttons, inputs, selects, switches, checkboxes, radios, tabs, modals, drawers, dropdowns, tooltips, popovers, tables, steppers, date pickers and toasts.',
+    '- **Keep static markup only for what Frontile lacks:** logos, icons and anything app-specific. Each component README\'s "Rendered markup" is the reference for what a component renders, `data-frontile` tags included. The screen\'s layout and copy stay plain artboard markup.',
+    '',
+    '### Install it on the canvas',
+    '',
+    `Install this system the way your canvas instructions say. Copy these files into the canvas's \`project/ds/frontile/\` folder, each at the path it has here. Copy them from this system; never retype the bundle (it is ${mb(live.bundleBytes)} of minified code):`,
+    '',
+    '- `project/tokens.css`, `project/tokens.json`',
+    '- `project/components/bundle.css`, `project/components/bundle.js`',
+    "- `project/components/index.d.ts`: the components' types. No artboard loads it, but the canvas's Properties panel reads it to offer a prop's allowed values (Button's `variant`) as a dropdown. Without it those props are free-text fields.",
+    `- ${fonts.map((f) => `\`project/${f}\``).join(', ')}: the fonts \`tokens.css\` declares (only the ones the design uses).`,
+    '',
+    'Each artboard that uses it loads them right after its `support.js` line, in this order:',
+    '',
+    '```html',
+    '<link rel="stylesheet" href="ds/frontile/tokens.css">',
+    '<link rel="stylesheet" href="ds/frontile/components/bundle.css">',
+    '<script src="ds/frontile/components/bundle.js"></script>',
+    '```',
+    '',
+    'Frontile needs no provider component around the artboard.',
+    '',
+    '### Props, children and events',
+    '',
+    '- **Props are the component\'s arguments,** from its README\'s Arguments table. Write the name without the `@`, in kebab-case: `@isRequired` is `is-required`, `@onSelectionChange` is `on-selection-change`. A plain string can be written as is (`color="primary"`); booleans, numbers, arrays, objects and functions go through a `{{ }}` hole from `renderVals()` (`is-open="{{ inviteOpen }}"`, `items="{{ roles }}"`).',
+    '- **An argument the component doesn\'t have is ignored,** with a console warning naming it. Check the README. For example, Button has no `@isDisabled`; disable it with the HTML attribute: `disabled="{{ noSelection }}"`.',
+    "- **Plain HTML attributes pass through** to the component's element: `aria-label`, `data-*`, `title`, and lowercase attributes such as `disabled` where the component has no argument of that name.",
+    "- **Children:** text becomes the component's content (a button's label). Markup and other `x-import`s inside a component render where its content goes.",
+    '- **Events:** callbacks are arguments too (`on-press`, `on-input`, `on-change`, `on-close`, `on-selection-change`). Return a handler from `renderVals()` that calls `this.setState(…)`, and pass the current value back in (`value="{{ email }}"` with `on-input="{{ onEmail }}"`).',
+    '',
+    '### Modals, drawers and toasts',
+    '',
+    `- **Modal and Drawer** take \`is-open\` and \`on-close\`, and their parts as separate \`x-import\`s inside: \`${live.namespace}.Modal.Header\`, \`${live.namespace}.Modal.Body\`, \`${live.namespace}.Modal.Footer\` (the same on \`${live.namespace}.Drawer\`). Anything placed directly inside the Modal, outside a part, is not shown. The overlay centres itself over the page with its backdrop, and Escape closes it.`,
+    `- **Toasts:** put one \`<x-import component-from-global-scope="${live.namespace}.NotificationsContainer" placement="bottom-right"></x-import>\` on the artboard. Then, in a handler, call \`window.${live.namespace}.notify('Invitation sent', { status: 'success' })\`. \`status\` is \`neutral\`, \`primary\`, \`success\`, \`warning\` or \`danger\`.`,
+    '',
+    "### What props can't express",
+    '',
+    "Some components take custom content per row or item (a Table cell template, a Select or Listbox item template, a Dropdown item with its own markup). Props can't carry those. Use the component's data-driven form instead: Table takes `columns` (`[{ key, name }]`) and `items`, and row actions become a selection (`selection-mode=\"single\"`) plus a button outside the table. Where that can't express the design, build that one piece as markup from this system's tokens, following the component README's rendered markup, and say so on the specs.",
+    '',
+    `Links (\`LinkTo\`, \`NavLink\`, \`Breadcrumbs\`) go nowhere; a \`route\` must be one of ${live.routes.map((r) => `\`${r}\``).join(', ')}. Prefer \`href\` where the component takes one.`,
+    '',
+    '### When something goes wrong',
+    '',
+    `- **The component shows an error card, or nothing:** \`ds/frontile/components/bundle.js\` didn't load (check the \`<script>\` path and that the file was copied), or the name after \`${live.namespace}.\` is misspelt. \`${live.namespace}.components\` lists every name.`,
+    "- **A prop has no effect:** the console names any argument the component doesn't have. Check the README's Arguments table, and pass booleans and lists through `{{ }}` holes, not as strings.",
+    '- **Properties shows a prop such as `variant` as a text field, not a dropdown:** `ds/frontile/components/index.d.ts` is missing. Copy it from this system, then reload the canvas.',
+    "- **A utility class has no effect:** `components/bundle.css` holds every class Frontile's components render, plus common layout utilities (display, flex and grid, alignment, spacing, sizing, overflow). Anything else (an arbitrary value in square brackets) isn't generated: use an inline `style`.",
+    "- **Components work but look unstyled:** `tokens.css` or `components/bundle.css` didn't load. Check the two `<link>` tags and that you copied both files.",
+    "- **Live components don't fit something the design needs:** say so on the specs, and only then build that piece as markup from the tokens.",
+    '',
+  ];
+}
+
 /** The top-level README, from tokens.json and the component list. */
 export function topReadme({
   title,
@@ -388,6 +454,7 @@ export function topReadme({
   tokens,
   components,
   overlayReadme,
+  live,
 }) {
   const colorNames = tokens.color.tokens.map((t) =>
     t.name.replace(/^color-/, ''),
@@ -424,8 +491,17 @@ export function topReadme({
   ];
   if (overlayReadme) out.push(overlayReadme.trim(), '');
   out.push(
-    'Generated from the `frontile` and `@frontile/theme` packages. Components are Ember (Glimmer) components imported from `frontile`; previews are static renditions of the docs demos, styled by `components/bundle.css`.',
+    live
+      ? 'Generated from the `frontile` and `@frontile/theme` packages. Components are Ember (Glimmer) components imported from `frontile`; previews run the docs demos live from `components/bundle.js`, styled by `components/bundle.css`.'
+      : 'Generated from the `frontile` and `@frontile/theme` packages. Components are Ember (Glimmer) components imported from `frontile`; previews are static renditions of the docs demos, styled by `components/bundle.css`.',
     '',
+    ...(live
+      ? consumingSection({
+          version,
+          live,
+          fonts: tokens.type.fonts.map((f) => f.file),
+        })
+      : []),
     '## Colour',
     '',
     'Colour tokens are semantic: a category and a level. Use them as Tailwind utilities (`bg-<name>`, `text-<name>`, `border-<name>`) or as CSS variables (`--color-<name>`). Every token has a light and a dark value.',

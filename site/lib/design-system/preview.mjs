@@ -1,9 +1,14 @@
 // preview.html documents: the artifact's frame preloads tokens.css,
-// bundle.css and the fonts, and sets `data-theme` on <html>. Frontile scopes
+// bundle.css, bundle.js and the fonts, and sets `data-theme` on <html>.
+// Each demo is written as its static rendition (the prerendered docs markup)
+// followed, when it compiled, by a script that mounts the live demo in its
+// place from bundle.js. Without the bundle the static rendition stays. Frontile scopes
 // its theme on `.light` / `.dark`, so every preview carries a shim mirroring
 // the one onto the other.
 
 export const PREVIEW_BUDGET = 240 * 1024;
+/** Static renditions plus live scripts; the type caps a preview at 256 KB. */
+export const PREVIEW_LIVE_BUDGET = 250 * 1024;
 
 export const THEME_SHIM = `<script>
 (function () {
@@ -31,23 +36,42 @@ const STYLE = `<style>
   h3 { margin: 0 0 8px; font-family: var(--font-label); font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--color-neutral-firm); }
 </style>`;
 
+/** The script that swaps a demo's static rendition for the live demo. */
+const mountScript = (code) =>
+  `<script>window.Frontile&&Frontile.mountDemo&&Frontile.mountDemo(document.currentScript.previousElementSibling,${code})</script>`;
+
 /**
- * @param {{group: string, title: string, demos: {heading: string|null, html: string}[]}} opts
+ * @param {{group: string, title: string, demos: {heading: string|null, html: string, live?: string}[]}} opts
+ *   `live` is the demo compiled by live/demos.mjs, when it compiled.
  * @returns {{html: string, dropped: number}}
  */
 export function componentPreview({ group, title, demos }) {
-  const head = (n) =>
-    `<!-- @dsCard group="${escapeHtml(group)}" height=480 subtitle="Static rendition of the ${escapeHtml(title)} docs demos (${n} of ${demos.length})" -->`;
-  const sections = [];
+  const head = (n, live) =>
+    `<!-- @dsCard group="${escapeHtml(group)}" height=480 subtitle="The ${escapeHtml(title)} docs demos (${n} of ${demos.length}), ${live === n ? 'live' : `${live} live`} from components/bundle.js" -->`;
+  // Which demos fit is decided on their static renditions alone, so the
+  // static preview is the same with or without the bundle. Live scripts are
+  // then added in order while the preview stays under the type's cap; a demo
+  // whose script would not fit stays static.
+  const statics = [];
   let size = 2048;
   for (const d of demos) {
-    const s = `<section>${d.heading ? `<h3>${escapeHtml(d.heading)}</h3>` : ''}<div>${d.html}</div></section>`;
-    if (size + s.length > PREVIEW_BUDGET && sections.length) break;
-    sections.push(s);
+    const s = `${d.heading ? `<h3>${escapeHtml(d.heading)}</h3>` : ''}<div>${d.html}</div>`;
+    if (size + s.length > PREVIEW_BUDGET && statics.length) break;
+    statics.push(s);
     size += s.length;
   }
+  let live = 0;
+  const sections = statics.map((s, i) => {
+    const script = demos[i].live ? mountScript(demos[i].live) : '';
+    if (script && size + script.length <= PREVIEW_LIVE_BUDGET) {
+      size += script.length;
+      live++;
+      return `<section>${s}${script}</section>`;
+    }
+    return `<section>${s}</section>`;
+  });
   const html = [
-    head(sections.length),
+    head(sections.length, live),
     '<!doctype html>',
     '<html>',
     '<head>',
@@ -63,7 +87,11 @@ export function componentPreview({ group, title, demos }) {
     '</html>',
     '',
   ].join('\n');
-  return { html, dropped: demos.length - sections.length };
+  return {
+    html,
+    dropped: demos.length - sections.length,
+    staticOnly: sections.length - live,
+  };
 }
 
 /**
